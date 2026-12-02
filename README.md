@@ -4,11 +4,13 @@
 [![License](https://img.shields.io/github/license/MichelKerkmeester/media-editor_image-video-audio-ffmpeg?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MichelKerkmeester/media-editor_image-video-audio-ffmpeg?style=for-the-badge&color=5ad4e6&labelColor=222222)](https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/commits/main)
 
-> Like it? https://buymeacoffee.com/michelkerkmeester
+> Like it? [Buy me a coffee](https://buymeacoffee.com/michelkerkmeester)
 
 &nbsp;
 
-## 1. 📝 SUMMARY
+## 1. 📝 OVERVIEW
+
+**[What you get](#2--what-you-get)** · **[Quick start](#3--quick-start)** · **[Naming and export](#5--naming-and-export)** · **[FAQ](#13--faq)**
 
 Ask Claude to resize a photo, cut a clip, pull the audio out of a video or build a streaming ladder, and it does the work on your own computer.
 
@@ -25,7 +27,7 @@ Works in Claude Desktop and in a claude.ai Project, and in any terminal agent, s
 - **40 Tools** - 8 image, 6 audio, 20 video and 6 media tools, from `image_resize` to `video_hls_ladder` and `media_rename`
 - **Readable Names** - Claude looks at the content, proposes a name such as `team-offsite-hero.webp` and asks before it writes
 - **A Tidy Export Folder** - one result lands straight in `media files/export/`, a batch of files goes into the one place you choose before anything is written, and an operation that writes several files gets a numbered folder
-- **Checks Without a Model** - 22 router fixtures, 110 differential checks and 91 server test files
+- **Checks Without a Model** - 22 router fixtures, 132 differential checks and 91 server test files
 
 &nbsp;
 
@@ -135,7 +137,7 @@ claude --plugin-dir "<path to>/runtime/claude-plugin"
 ### Claude Project
 
 1. Create a Project named **Media Editor** and paste `claude project/Custom Instructions.md` into its custom instructions
-2. Upload the six files in `claude project/knowledge/` with their filenames unchanged, after removing any older upload of the same document
+2. Upload the seven files in `claude project/knowledge/` with their filenames unchanged, after removing any older upload of the same document
 3. Open the Project in Claude Desktop with the extension switched on, so the tools run. On claude.ai in a browser the Project advises only
 
 ### Codex, OpenCode, Pi and Other Terminal Agents
@@ -180,7 +182,7 @@ bash benchmark/router/run_fixtures.sh
 
 ```text
 PASSED 22/22 fixtures
-PASSED 110/110 differential checks (22 inputs x 5 host states, 11 commands, 6 modes in parity)
+PASSED 132/132 differential checks (22 inputs x 6 host states, 11 commands, 6 modes in parity)
 ```
 
 &nbsp;
@@ -504,7 +506,7 @@ media files/export/[###] - [description]/
 `claude project/` carries the same system for a claude.ai Project, which never loads `SKILL.md`.
 
 - `Custom Instructions.md` is the kernel, v1.1.0, aligned to skill v1.1.0.0. Its eight sections end with Section 8, Router Code, and it is the routing authority inside the Project
-- `knowledge/` holds 6 files: the MEDIA framework, Interactive Intelligence, the image and the video and audio operation references, the tools reference and HLS conversion
+- `knowledge/` holds 7 files: the MEDIA framework, Interactive Intelligence, the image and the video and audio operation references, the tools reference, HLS conversion and the setup reference
 - `README.md` holds the upload steps, the parity rule and the smoke checks
 - `kernel-review.json` is a dated record of one kernel review, read by no tool
 
@@ -526,7 +528,7 @@ Every Knowledge file is a copy of its skill source. The router contract has no m
 
 | Command | What it checks | Result on this tree |
 |---|---|---|
-| `bash benchmark/router/run_fixtures.sh` | 22 route fixtures, then the differential against `router-contract.md` | `PASSED 22/22 fixtures` and `PASSED 110/110 differential checks` |
+| `bash benchmark/router/run_fixtures.sh` | 22 route fixtures, then the differential against `router-contract.md` | `PASSED 22/22 fixtures` and `PASSED 132/132 differential checks` |
 | `python3 benchmark/router/route_contract.py "<request>"` | One request through the oracle | The route object |
 | `bash benchmark/grader/check_report.sh <report-folder>` | Twin agreement between the skill and Project verdicts of a captured run | Exit 0 when every pair agrees |
 
@@ -534,15 +536,15 @@ The server has its own suites. In `runtime/`, `npm test` runs 91 vitest files ov
 
 #### What the Router Differential Proves
 
-`differential.py` lifts the router code out of `router-contract.md`, runs it and compares it with `route_contract.py` and the kernel copy on four guards: copy parity, table parity, behavior parity in five host states (the command, the command beside connected tools, connected tools, ffmpeg only and neither) and coverage of every command, mode and false prefix. Prose and code cannot drift apart without one of the four failing.
+`differential.py` lifts the router code out of `router-contract.md`, runs it and compares it with `route_contract.py` and the kernel copy on four guards: copy parity, table parity, behavior parity in six host states (the command, the command without ffmpeg, the command beside connected tools, connected tools, ffmpeg only and neither) and coverage of every command, mode and false prefix. Prose and code cannot drift apart without one of the four failing.
 
 #### The Manual Testing Playbook
 
 [The playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md) turns the contract into 32 conversations in 19 category folders, run against both the skill in Claude Code and the Project. They cover the identity handover, command routing, the tool check with the ffmpeg consent flow, one-question intake, the generation boundary, readable names, export without needless folders, HLS, Repair Mode and the route order with the `media-editor` command in Claude Code and the connected tools in Claude Desktop.
 
-#### The Captured Run
+#### The Captured Runs
 
-One run sits in `benchmark/reports/`: the 2026-09-17 run, Claude Sonnet 5 at medium effort, over the 16 scenarios of that day. It found that the skill asked for a file path it could have found, so the skill now lists `media files/import/` and the working directory before it asks.
+Two runs sit in `benchmark/reports/`. The newest, on 2026-10-05, ran all 32 scenarios, 19 skill and 13 Project, with Claude Sonnet 5.5 at medium effort, and all 32 passed. The first, on 2026-09-17, ran Claude Sonnet 5 at medium effort over the 16 scenarios of that day. It found that the skill asked for a file path it could have found, so the skill now lists `media files/import/` and the working directory before it asks.
 
 #### Maintainer Scripts
 
@@ -556,7 +558,7 @@ One run sits in `benchmark/reports/`: the 2026-09-17 run, Claude Sonnet 5 at med
 .
 ├── AGENTS.md                        CLI entry point, export protocol and command registry
 ├── INSTALL-GUIDE.md                 extension, plugin, standalone command and manual ffmpeg install
-├── USER-GUIDE.md                    Claude Desktop setup for the Media Editor Project
+├── USER-GUIDE.md                    setup, everyday requests, checks, updates and troubleshooting
 ├── README.md                        this guide
 ├── SYNC.md                          parity method and dated change records
 ├── LICENSE                          MIT license
@@ -594,35 +596,35 @@ One run sits in `benchmark/reports/`: the 2026-09-17 run, Claude Sonnet 5 at med
 
 ## 13. ❓ FAQ
 
-**Q: Which one should I install?**
+### Which one should I install?
 
 The Desktop extension if you chat in Claude Desktop, the plugin if you work in Claude Code, and the `media-editor` command on its own if you work in Codex, OpenCode, Pi or another terminal agent. The Project is optional on top of the extension, and it is the only part that does anything on claude.ai in a browser, where it advises.
 
-**Q: Do I need ffmpeg installed?**
+### Do I need ffmpeg installed?
 
 Not with the extension or the plugin, which bring their own. Without them, the skill uses ffmpeg and ffprobe from the path, and without either it hands back the command and says nothing ran.
 
-**Q: Do my files leave my machine?**
+### Do my files leave my machine?
 
 No. The tools run locally, open only the folders you allow and write only into the export folder.
 
-**Q: Why does it ask me about the file name?**
+### Why does it ask me about the file name?
 
 Because imported names rarely say what a file shows, and a rename you did not ask for is worse than a question. Name the result in your request, as in `save it as hero-800.webp`, and it will not ask.
 
-**Q: Why is my result not in a numbered folder anymore?**
+### Why is my result not in a numbered folder anymore?
 
 A folder for one file is clutter. One result goes straight into `media files/export/`, and an operation that writes several files still gets one folder. For a batch of files, the system asks once before writing whether they go straight into `media files/export/` or into one numbered folder, and every file lands there. Ask for a folder and you get one.
 
-**Q: Can it generate a new image, video or clip from a prompt?**
+### Can it generate a new image, video or clip from a prompt?
 
 No. It edits, converts, compresses and streams media that already exists. A generation request is refused and reframed into an editing operation where one applies.
 
-**Q: Why did it refuse WebP or AVIF?**
+### Why did it refuse WebP or AVIF?
 
 On the ffmpeg route the build carries no encoder for it. Check with `ffmpeg -encoders | grep -E "libwebp|libsvtav1"`, or use the tools, which encode both.
 
-**Q: Can it do color grading, effects or multi-track editing?**
+### Can it do color grading, effects or multi-track editing?
 
 No. Those are out of scope and get reframed into a supported operation, the same as a request to upload to a platform.
 
@@ -630,35 +632,35 @@ No. Those are out of scope and get reframed into a supported operation, the same
 
 ## 14. 🔧 TROUBLESHOOTING
 
-**The reply gives an ffmpeg command instead of editing**
+### The reply gives an ffmpeg command instead of editing
 
 Neither the `media-editor` command nor ffmpeg answered. Install the extension, the plugin or a standalone command, or install ffmpeg and confirm `ffmpeg -version` answers. In Claude Desktop, check that Media Editor is on under **+ > Connectors**.
 
-**"Unable to connect to extension server" in Claude Desktop**
+### "Unable to connect to extension server" in Claude Desktop
 
 An empty **Directory path** row under **Folders Media Editor may open** reads as a missing required setting. Remove every empty row, click **Save**, then switch the extension off and on.
 
-**Claude says it cannot rename a file**
+### Claude says it cannot rename a file
 
 The extension or plugin predates `media_rename`. Rebuild with `npm run bundle` or `npm run plugin`, reinstall, and start a new chat. The tool list should now include `media_rename`.
 
-**A tool returns `PATH_NOT_ALLOWED`**
+### A tool returns `PATH_NOT_ALLOWED`
 
 The file sits outside the allowed folders. Add its folder in the extension settings, move the file into `media files/import/`, start your terminal agent in the folder that holds it, or pass `--allowed-dir` with that folder. `media_rename` only renames files inside the export folder.
 
-**`media-editor health` says ffmpeg is missing**
+### `media-editor health` says ffmpeg is missing
 
 The bundled ffmpeg cannot run on this machine. Run `media-editor media_setup_ffmpeg --args '{}'`, read the planned download and agree to it.
 
-**The request routed to the wrong mode**
+### The request routed to the wrong mode
 
 A keyword outscored the one you meant. Check the route with `python3 benchmark/router/route_contract.py "<request>"`, then add the exact command.
 
-**`npm test` fails with `FFPROBE_NOT_FOUND` on a Mac with an Apple chip**
+### `npm test` fails with `FFPROBE_NOT_FOUND` on a Mac with an Apple chip
 
 The development `ffprobe-static` binary is Intel only. Run `npm run test:pinned`, which uses the pinned arm64 build.
 
-**A long transcode looks stuck**
+### A long transcode looks stuck
 
 Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds by default, so split or trim the file, or raise `MEDIA_EDITOR_TIMEOUT_SECONDS`.
 
@@ -668,7 +670,7 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 
 **Install and setup**
 
-- **[→ User Guide](USER-GUIDE.md)** - Claude Desktop setup for the Media Editor Project
+- **[→ User Guide](USER-GUIDE.md)** - setup, everyday requests, checks, updates and troubleshooting
 - **[→ Install Guide](INSTALL-GUIDE.md)** - extension, plugin, the standalone command for any terminal agent and manual ffmpeg install
 - **[→ Claude Code Plugin](runtime/claude-plugin/README.md)** - plugin install and use
 - **[→ MCP Server](runtime/README.md)** - build, test and configure the server
@@ -694,7 +696,7 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 - **[→ Interactive Intelligence](sk-media-editor/references/interactive-intelligence.md)** - the one-question flow and its templates
 - **[→ Router Contract](sk-media-editor/references/router-contract.md)** - the router as running Python
 - **[→ Manual Testing Playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md)** - the scenarios and their pass criteria
-- **[→ Latest Release Notes](sk-media-editor/changelog/v1.0.0.0.md)** - v1.0.0.0, readable names and a tidy export folder
+- **[→ Latest Release Notes](sk-media-editor/changelog/v1.1.0.0.md)** - v1.1.0.0, the skill moves off MCP and asks before it writes
 
 **Benchmark guides**
 
@@ -702,4 +704,5 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 - **[→ Reply Grader](benchmark/grader/README.md)** - twin comparison
 - **[→ Rule Parity Gate](benchmark/gates/README.md)** - maintainer check of rules across the two packages
 - **[→ Parity Wrappers](benchmark/parity/README.md)** - maintainer wrappers into the shared parity gate
+- **[→ Claude Sonnet 5.5 Run](benchmark/reports/2026-10-05--manual-testing-playbook--claude-sonnet-5-5-medium/README.md)** - 32 of 32 scenarios passed, with both graders' verdicts
 - **[→ Claude Sonnet 5 Run](benchmark/reports/2026-09-17--manual-testing-playbook--claude-sonnet-5-medium/README.md)** - verdicts, twin comparison and findings

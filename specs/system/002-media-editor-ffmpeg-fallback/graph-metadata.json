@@ -116,17 +116,17 @@
     ],
     "causal_summary": "The Media Editor skill''s Tool Verification Gate is unconditionally blocking for image and video/audio operations: \"When a required tool is unavailable, stop, report the connecti...",
     "created_at": "2026-10-13T12:53:42.093Z",
-    "last_save_at": "2026-11-02T15:31:21.917Z",
+    "last_save_at": "2026-12-02T11:02:30.942Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "tasks.md"
     ],
-    "source_fingerprint": "sha256:1c6f7f1e7703e50bc8c388f8b0dc754c18e9a8949f5f127478245bcc4b7be71d",
+    "source_fingerprint": "sha256:eb66795e2620068dce7aebc94a0151f4eeff7e48da563f00ecf5502ccf59c8b5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e78755e942a73aa7f13e4f06592c98aa16580fe2b11e1c708fc6e21e1e89423a",
+      "spec.md": "fa31a10078e0a9e7e0e885f8df3f9245809cf5f0e453dbc3b89ff40633f961e4",
       "tasks.md": "90fcc7321563ce19512df1b0d13641d4f4e1ea074f0326c7d8bfe62a93b34627"
     },
     "last_active_child_id": null,

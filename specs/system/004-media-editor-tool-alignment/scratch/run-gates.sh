@@ -2,8 +2,8 @@
 # Runs every gate in plan.md section 5 and saves output plus exit code.
 # Usage: run-gates.sh <outdir>
 set -u
-ROOT="~/MEGA/Development/AI Systems"
-ME="$ROOT/AI Systems/Media Editor"
+ME="$(cd "$(dirname "$0")/../../../.." && pwd)"
+ROOT="$(cd "$ME/../.." && pwd)"
 SL="$ROOT/AI Systems/z — Claude Project Sync Loop"
 OUT="$1"; mkdir -p "$OUT"; : > "$OUT/exit-codes.txt"
 export PYTHONPYCACHEPREFIX="$(mktemp -d)"

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "packet_id": "system/006-user-guide-and-readme",
+  "spec_folder": "system/006-user-guide-and-readme",
+  "parent_id": null,
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "media editor user guide",
+      "media editor readme alignment",
+      "media editor user guide plan",
+      "media editor user guide tasks",
+      "media editor user guide implementation summary"
+    ],
+    "key_topics": [
+      "media",
+      "editor",
+      "user",
+      "guide",
+      "readme",
+      "alignment",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary",
+      "operator",
+      "chose"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      "claude project/README.md",
+      "specs/system/001-media-editor-alignment/003-skill-md-alignment/harness.py",
+      "specs/system/004-media-editor-tool-alignment/scratch/run-gates.sh"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "claude project/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "harness.py",
+        "kind": "file",
+        "path": "specs/system/001-media-editor-alignment/003-skill-md-alignment/harness.py",
+        "source": "derived"
+      },
+      {
+        "name": "run-gates.sh",
+        "kind": "script",
+        "path": "specs/system/004-media-editor-tool-alignment/scratch/run-gates.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Media Editor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement On",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Desktop",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Anyone",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Human Voice Rules",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Prompt Improver",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 1: Setup",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase 2: Implementation",
+        "kind": "heading",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "On 2026-12-02 the operator chose a user guide for every public repository, the README shared parts aligned and the existing guides aligned to the house style",
+    "created_at": "2026-12-02T10:29:33.291Z",
+    "last_save_at": "2026-12-02T11:03:57.014Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:9c1a4108cdc356078acd9e591362ba2dfbc30b01f85a9af200eb51c4c6a77cad",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2d1ff5763f1e42da71fd6343766d396c4ec120e57d7ae3f85f48c8252edba731",
+      "plan.md": "4beff57d63a79a4c2e6afa99bc789379b4e482e32a7c707fd6c2d40ed9742841",
+      "tasks.md": "af5631a43f918b539d6619298e9ddaeed65272ed4810d6911d946386a2aaebfb",
+      "implementation-summary.md": "975f43a8868ef6fa58fa6d89ff21415f39cf311e82455350bb671be05719d433"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "specFolder": "system/006-user-guide-and-readme",
+  "description": "On 2026-12-02 the operator chose a user guide for every public repository, the README shared parts aligned and the existing guides aligned to the",
+  "keywords": [
+    "operator",
+    "chose",
+    "user",
+    "guide",
+    "every",
+    "public",
+    "repository",
+    "readme",
+    "shared",
+    "parts",
+    "aligned",
+    "existing",
+    "guides"
+  ],
+  "lastUpdated": "2026-12-02T10:29:33.291Z",
+  "specId": "006",
+  "folderSlug": "user-guide-and-readme",
+  "parentChain": [
+    "system"
+  ],
+  "memorySequence": 1,
+  "memoryNameHistory": [
+    "02-12-26_11-29__media-editor-user-guide-and-readme-alignment-the.md"
+  ],
+  "level": "1"
+}

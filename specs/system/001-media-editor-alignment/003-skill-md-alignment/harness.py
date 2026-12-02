@@ -26,9 +26,8 @@ from pathlib import Path
 
 SPEC_DIR = Path(__file__).resolve().parent
 BEFORE_SNAPSHOT = SPEC_DIR / "SKILL.md.before"
-LIVE_SKILL = Path(
-    "~/MEGA/Development/AI_Systems/Barter/Media Editor/sk-media-editor/SKILL.md"
-)
+REPO_ROOT = SPEC_DIR.parents[3]
+LIVE_SKILL = REPO_ROOT / "sk-media-editor" / "SKILL.md"
 FIXTURES_PATH = SPEC_DIR / "fixtures.json"
 
 STUB_PRIMITIVES = '''
@@ -170,9 +169,7 @@ def confirm_unpatched_crash(fence_src: str, skill_root: Path) -> str:
 def main():
     which = sys.argv[1] if len(sys.argv) > 1 else "before"
     fixtures = json.loads(FIXTURES_PATH.read_text())
-    real_root = Path(
-        "~/MEGA/Development/AI_Systems/Barter/Media Editor/sk-media-editor"
-    )
+    real_root = REPO_ROOT / "sk-media-editor"
 
     if which == "before":
         md_text = BEFORE_SNAPSHOT.read_text()
