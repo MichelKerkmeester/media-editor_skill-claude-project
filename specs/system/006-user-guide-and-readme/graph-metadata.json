@@ -32,15 +32,17 @@
       "chose"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "implementation-summary.md",
       "claude project/README.md",
+      ".git/pre-rewrite-2026-12-02.bundle",
       "specs/system/001-media-editor-alignment/003-skill-md-alignment/harness.py",
-      "specs/system/004-media-editor-tool-alignment/scratch/run-gates.sh"
+      "specs/system/004-media-editor-tool-alignment/scratch/run-gates.sh",
+      "runtime/package-lock.json"
     ],
     "entities": [
       {
@@ -74,6 +76,12 @@
         "source": "derived"
       },
       {
+        "name": "pre-rewrite-2026-12-02.bundle",
+        "kind": "file",
+        "path": ".git/pre-rewrite-2026-12-02.bundle",
+        "source": "derived"
+      },
+      {
         "name": "harness.py",
         "kind": "file",
         "path": "specs/system/001-media-editor-alignment/003-skill-md-alignment/harness.py",
@@ -83,6 +91,12 @@
         "name": "run-gates.sh",
         "kind": "script",
         "path": "specs/system/004-media-editor-tool-alignment/scratch/run-gates.sh",
+        "source": "derived"
+      },
+      {
+        "name": "package-lock.json",
+        "kind": "config",
+        "path": "runtime/package-lock.json",
         "source": "derived"
       },
       {
@@ -174,23 +188,11 @@
         "kind": "heading",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase 2: Implementation",
-        "kind": "heading",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Summary",
-        "kind": "proper_noun",
-        "path": "implementation-summary.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "On 2026-12-02 the operator chose a user guide for every public repository, the README shared parts aligned and the existing guides aligned to the house style",
     "created_at": "2026-12-02T10:29:33.291Z",
-    "last_save_at": "2026-12-02T11:03:57.014Z",
+    "last_save_at": "2026-12-02T11:15:57.484Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -199,13 +201,13 @@
       "tasks.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9c1a4108cdc356078acd9e591362ba2dfbc30b01f85a9af200eb51c4c6a77cad",
+    "source_fingerprint": "sha256:e592bde9d1bc12131c8324b5a9b2a60376a6e9dfe634e391dd897185756ddca2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "2d1ff5763f1e42da71fd6343766d396c4ec120e57d7ae3f85f48c8252edba731",
+      "spec.md": "3dc25a52ebb26d9700e34f01385c49029eb9c5f473f3733f58c9550e2a7943b4",
       "plan.md": "4beff57d63a79a4c2e6afa99bc789379b4e482e32a7c707fd6c2d40ed9742841",
-      "tasks.md": "af5631a43f918b539d6619298e9ddaeed65272ed4810d6911d946386a2aaebfb",
-      "implementation-summary.md": "975f43a8868ef6fa58fa6d89ff21415f39cf311e82455350bb671be05719d433"
+      "tasks.md": "308d68d64eda685f9aed62a2c5d0fb2cb240b905b0079130e8875484de14b2b8",
+      "implementation-summary.md": "8262f083fa878767d05ca100c6f37a51900f54b242de817521c3e984dd9e9c11"
     },
     "last_active_child_id": null,
     "last_active_at": null

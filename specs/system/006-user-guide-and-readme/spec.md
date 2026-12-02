@@ -74,7 +74,7 @@ The README said 110 checks over 5 host states. The fixtures file lists a sixth s
 ### Out of Scope
 - A "Make it yours" section. The README's configuration facts sit in other sections, and gathering them into a table would add a section the README does not have today.
 - Fixing the other README lines that trail the tree (one captured run where two exist, release notes pointing at v1.0.0.0 where v1.1.0.0 is newest). They are not figures a check prints.
-- A commit or a push before the operator says yes to it.
+- A commit or a push before the operator says yes to it. The yes came on 2026-12-02.
 - The bare user name in captured `ls` output and the coffee link. It is the public GitHub handle, not a path.
 
 ### Files to Change

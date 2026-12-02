@@ -58,7 +58,8 @@ contextType: "documentation"
 - [x] T012 Replace the home folder path in tracked text files and the two scripts. Verify: a `git grep` for the home folder path and its scratch-path form finds no match, `py_compile` and `bash -n` pass.
 - [x] T013 Delete the archive (`specs/system/004-media-editor-tool-alignment/scratch/pre-change.tar`). Verify: `git status` shows it deleted.
 - [x] T014 Repair derived metadata and validate the touched packets. Verify: `validate.sh --strict --recursive` prints `RESULT: PASSED` for 001, 002, 004, 005 and 006.
-- [ ] T015 Commit, rewrite history with `git filter-repo` and force-push, after the operator's yes. Verify: a fresh clone of GitHub holds no `pre-change.tar` and no home folder path in any commit.
+- [x] T015 Commit, rewrite history with `git filter-repo` and force-push, after the operator's yes. Verify: a fresh mirror clone of GitHub holds no `pre-change.tar` and no home folder path in any branch or tag commit.
+- [x] T016 Update node-forge and cross-spawn in `runtime/package-lock.json`, lockfile only. Verify: `npm audit --package-lock-only` lists only zod under `@anthropic-ai/mcpb`.
 - [x] T010 Run the repository's own check. Verify: `bash benchmark/router/run_fixtures.sh` prints `PASSED 22/22 fixtures` and `PASSED 132/132 differential checks`.
 <!-- /ANCHOR:phase-3 -->
 
@@ -67,7 +68,7 @@ contextType: "documentation"
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]` (T015 waits for the operator)
+- [x] All tasks marked `[x]`
 - [x] No `[B]` blocked tasks remaining
 - [x] Manual verification passed: both files validate and the router fixtures pass
 <!-- /ANCHOR:completion -->

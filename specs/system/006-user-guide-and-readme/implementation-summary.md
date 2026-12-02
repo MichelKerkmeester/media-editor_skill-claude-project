@@ -92,6 +92,7 @@ The guide follows the HolyArrs, Muesli and Prompt Improver guides. It keeps ever
 | An em dash and semicolon grep on the guide and the README diff | No match |
 | `bash benchmark/router/run_fixtures.sh` | `PASSED 22/22 fixtures` and `PASSED 132/132 differential checks` |
 | Home path grep over tracked files | 0 matches |
+| Fresh mirror clone of GitHub after the force-push | 0 archive paths and 0 home path files across branch and tag commits |
 | `validate.sh --strict --recursive` on 001, 002, 004, 005, 006 | `RESULT: PASSED` on each. 002 needed `repair-derived.cjs --apply` after its `spec.md` changed |
 <!-- /ANCHOR:verification -->
 
@@ -102,7 +103,8 @@ The guide follows the HolyArrs, Muesli and Prompt Improver guides. It keeps ever
 
 1. **Corrected figures.** The README said 110 differential checks over 5 host states and a Project of six Knowledge files. The check prints 132 over 6 host states, and `claude project/knowledge/` holds 7 files.
 2. **Captured runs and release notes.** The README said one captured run and linked v1.0.0.0 as the latest release notes. It now names both runs in `benchmark/reports/`, links the 2026-10-05 run, and links v1.1.0.0, the newest file in `sk-media-editor/changelog/`.
-3. **History still holds the paths until the rewrite.** The working tree is clean of them. Old commits on GitHub keep the archive and the paths until the filter-repo rewrite and force-push run.
+3. **GitHub pull request refs keep the old commits.** History was rewritten with `git filter-repo` and force-pushed on 2026-12-02, main and both tags. A fresh mirror clone shows no archive and no home path on any branch or tag. The nine read-only `refs/pull/*/head` refs still reach four commits with the archive, and only GitHub Support can purge them. A backup bundle of the old history sits at `.git/pre-rewrite-2026-12-02.bundle` in the local clone.
+5. **zod advisory stays open.** `@anthropic-ai/mcpb` 2.1.2, its newest release, pins zod 3.25.76, which GHSA-mrhx-c7xc-m3w5 covers. No lockfile update fixes it.
 4. **No session pointer.** The save writer adds a `session_ref` with the absolute workspace path. It is removed by hand, because this packet ships in a public repository.
 <!-- /ANCHOR:limitations -->
 
