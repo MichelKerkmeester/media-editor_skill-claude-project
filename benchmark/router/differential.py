@@ -302,6 +302,7 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
     failures: List[str] = []
 
     def compare(label: str, expected: Any, actual: Any) -> None:
+        """Record a failure when the skill's table differs from the contract's."""
         if expected != actual:
             failures.append(f"table parity {label}: skill {expected!r}, contract {actual!r}")
 

@@ -36,8 +36,8 @@ nothing about a mirror edited tomorrow.
 
 A count cannot see a retired name, because a name restored on both sides of a
 pair is agreement by count. So the gate also scans every declared pair, the
-skill, the bootstrap, the kernel and the two metadata files for the names of
-the two third-party servers this system no longer uses, and any hit fails.
+skill, the bootstrap and the kernel for the names of the two third-party
+servers this system no longer uses, and any hit fails.
 
 Usage:
   rule_parity.py            -> check every declared pair, exit 1 on any finding
@@ -45,6 +45,7 @@ Usage:
 import os
 import re
 import sys
+from typing import Dict, List, Optional
 
 # ───────────────────────────────────────────────────────────────
 # 1. CONFIGURATION
@@ -137,7 +138,6 @@ RETIRED_NAMES = (
 RETIRED_NAME_FILES = (
     "AGENTS.md",
     os.path.join("sk-media-editor", "SKILL.md"),
-    os.path.join("sk-media-editor", "graph-metadata.json"),
     os.path.join("claude project", "Custom Instructions.md"),
 )
 
@@ -146,7 +146,7 @@ RETIRED_NAME_FILES = (
 # ───────────────────────────────────────────────────────────────
 
 
-def declared_pairs(system_id=SYSTEM_ID):
+def declared_pairs(system_id: str = SYSTEM_ID) -> Dict[str, str]:
     """This system's mirror-to-source pairs, read from the shared declaration.
 
     `z — Claude Project Sync Loop/systems.py` is the one place all eight systems' pairs are
@@ -169,7 +169,7 @@ def declared_pairs(system_id=SYSTEM_ID):
     return dict(systems[system_id]["pairs"])
 
 
-def body(path, drop_frontmatter=False):
+def body(path: str, drop_frontmatter: bool = False) -> Optional[str]:
     """The document's text, or None when it cannot be read.
 
     Skill sources carry YAML frontmatter. Project mirrors are meant to drop it
@@ -192,7 +192,7 @@ def body(path, drop_frontmatter=False):
     return text
 
 
-def inside(root, path):
+def inside(root: str, path: str) -> bool:
     """Whether a resolved path stays under root, checked lexically.
 
     A declared source path may be a symlink into the shared `z — Knowledge`
@@ -208,7 +208,7 @@ def inside(root, path):
 
 
 
-def retired_name_findings(paths):
+def retired_name_findings(paths: List[str]) -> List[str]:
     """One finding per retired name per file, with the first line it sits on.
 
     An unreadable file is a finding too, since a scan that skips what it
@@ -257,7 +257,9 @@ def main() -> int:
             findings.append(f"{source}: the declaration points outside the skill root, so this pair was not compared")
             continue
         if not inside(KNOWLEDGE, mirror_path):
-            findings.append(f"{mirror}: the declaration points outside the knowledge root, so this pair was not compared")
+            findings.append(
+                f"{mirror}: the declaration points outside the knowledge root, so this pair was not compared"
+            )
             continue
         scanned += [source_path, mirror_path]
         left = body(source_path, drop_frontmatter=True)

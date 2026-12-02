@@ -11,7 +11,7 @@
 #   0 - The shared receipt writer passed the gate's own checks
 #   1 - The shared receipt writer rejected the line or refused SYNC.md
 #   2 - The run was refused before anything was checked
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")" || exit 2
 
 exec python3 "../../../z — Claude Project Sync Loop/write_receipt.py" "$(cd ../.. && pwd)" "$@"

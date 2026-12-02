@@ -10,7 +10,7 @@
 #   0 - The shared residency check holds on every statement
 #   1 - The shared residency check reported a finding
 #   2 - The run was refused before anything was checked
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")" || exit 2
 
 exec bash "../../../z — Claude Project Sync Loop/run_residency.sh" media-editor

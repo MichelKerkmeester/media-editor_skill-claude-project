@@ -23,7 +23,7 @@
 #   1 - The twin check reported findings or could not run
 #   64 - Usage error: no run report dir named
 #   66 - The named path is not a report directory
-set -uo pipefail
+set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 # Not ${1:?...}, which exits 1, and 1 already means one check reported
 # findings. A caller reading the code could not tell a usage error from a
@@ -43,6 +43,9 @@ trap 'rm -rf "$TMP_OUT"' EXIT
 
 found=0
 total=0
+# One check today. The loop keeps the runner shape the other systems share,
+# so a second report check joins by name alone.
+# shellcheck disable=SC2043
 for check in twin_divergence; do
   total=$((total + 1))
   printf '  %-18s ' "$check"

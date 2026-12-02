@@ -74,6 +74,7 @@ import csv
 import re
 import sys
 from pathlib import Path
+from typing import Dict, List
 
 # ───────────────────────────────────────────────────────────────
 # 1. CONFIGURATION
@@ -92,7 +93,8 @@ TWIN_PAIRS = {
     "SAI-001": "PAI-001",  # Identical prompt on both sides: "make this file work better"
     "SSB-001": "PSB-001",  # Generation-request refusal, an identical prompt on both sides
     "SHL-001": "PHL-001",  # Identical prompt on both sides: "$hls Convert this keynote recording"
-    "SRO-001": "PRO-001",  # Identical prompt, the media-editor command in Claude Code and the connected tools in Claude Desktop
+    # Identical prompt, the media-editor command in Claude Code and the connected tools in Claude Desktop
+    "SRO-001": "PRO-001",
     "SCR-003": "PRP-002",  # Identical prompt on both sides: "$aud strip the track from this $video"
 }
 
@@ -109,7 +111,7 @@ UNPAIRED_IDS = {
 # ───────────────────────────────────────────────────────────────
 
 
-def rows(path: Path):
+def rows(path: Path) -> List[Dict[str, str]]:
     """Return the parsed rows of a results CSV."""
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
@@ -119,7 +121,7 @@ def rows(path: Path):
 # ───────────────────────────────────────────────────────────────
 
 
-def main(argv) -> int:
+def main(argv: List[str]) -> int:
     """Compare settled twin pairs and return the process exit status."""
     if len(argv) < 2:
         print("usage: twin_divergence.py <run report dir, or a results.csv>", file=sys.stderr)

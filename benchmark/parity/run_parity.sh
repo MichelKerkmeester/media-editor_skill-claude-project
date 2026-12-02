@@ -13,7 +13,7 @@
 #   0 - The shared parity gate holds on every rule
 #   1 - The shared parity gate reported a finding
 #   2 - The run was refused before anything was checked
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")" || exit 2
 
 exec python3 "../../../z — Claude Project Sync Loop/validate_parity.py" media-editor "$@"

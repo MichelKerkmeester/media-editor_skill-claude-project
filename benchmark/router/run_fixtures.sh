@@ -21,6 +21,9 @@
 #   0 - Every check passed
 #   1 - At least one check failed
 #   2 - The run was refused before anything was checked
+
+# -e stays off: each check's exit status is collected and combined below,
+# so a failing check must not end the run.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 2
 

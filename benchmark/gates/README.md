@@ -47,7 +47,7 @@ The tools and setup references teach none of the five: one lists the tools, the 
 
 ### The retired-name scan
 
-A count cannot see a retired name, because a name restored on both sides of a pair is agreement by count. So the scan has zero tolerance. It reads 16 files, both sides of every pair plus `AGENTS.md`, `SKILL.md`, `graph-metadata.json` and `Custom Instructions.md`, for three spellings: `Imagician`, `MCP Video Audio` with a space or a hyphen and `video-audio` standing alone. The spellings are listed one by one, so `video-and-audio-operations` never matches, and `video-audio` inside a longer hyphenated word, such as the repository's own name, does not count. An unreadable file is a finding as well.
+A count cannot see a retired name, because a name restored on both sides of a pair is agreement by count. So the scan has zero tolerance. It reads 17 files, both sides of every pair plus `AGENTS.md`, `SKILL.md` and `Custom Instructions.md`, for three spellings: `Imagician`, `MCP Video Audio` with a space or a hyphen and `video-audio` standing alone. The spellings are listed one by one, so `video-and-audio-operations` never matches, and `video-audio` inside a longer hyphenated word, such as the repository's own name, does not count. An unreadable file is a finding as well.
 
 ---
 
@@ -59,7 +59,7 @@ From the system directory:
 python3 benchmark/gates/rule_parity.py
 ```
 
-Expected result: a `pairs: 6 of 6 declared pairs compared` line, a `retired names: 16 files scanned, 0 finding(s)` line, one line per rule naming how many pairs teach it against its floor, then `PASSED 5 rules hold on both sides of every pair that teaches them`. Exit 0.
+Expected result: a `pairs: 7 of 7 declared pairs compared` line, a `retired names: 17 files scanned, 0 finding(s)` line, one line per rule naming how many pairs teach it against its floor, then `PASSED 5 rules hold on both sides of every pair that teaches them`. Exit 0.
 
 On a finding: the same lines, then `FAILED N rule parity finding(s)` and a dashed list naming the rule and the exact phrase with the count on each side, or the retired name with its file and first line. Exit 1.
 

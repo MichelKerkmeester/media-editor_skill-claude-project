@@ -12,7 +12,7 @@
 #   0 - The shared carrier query walk found nothing blocked
 #   1 - The shared carrier query walk reported a block
 #   2 - The run was refused before anything was checked
-set -uo pipefail
+set -euo pipefail
 cd "$(dirname "$0")" || exit 2
 
 exec python3 "../../../z — Claude Project Sync Loop/carrier_query.py" walk --range origin/main..HEAD "$@"

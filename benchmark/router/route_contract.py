@@ -271,7 +271,8 @@ def _check_duplicate_json_keys(path: str) -> List[str]:
     json.load silently keeps the last duplicate, which would let a typo'd
     override pass; scan per object so the manifest cannot drift silently.
     """
-    def _pairs(pairs):
+    def _pairs(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+        """Build one JSON object from its key-value pairs, refusing a repeated key."""
         seen = {}
         for k, v in pairs:
             if k in seen:
