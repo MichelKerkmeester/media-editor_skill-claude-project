@@ -1,3 +1,5 @@
+<div align="center">
+
 # Media Editor - Image, Video & Audio with FFmpeg
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/media-editor_image-video-audio-ffmpeg?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/stargazers)
@@ -6,11 +8,13 @@
 
 <a href="https://www.buymeacoffee.com/michelkerkmeester"><img src="https://raw.githubusercontent.com/MichelKerkmeester/skilled-agent-harness_spec-driven-loops/main/.github/buy-me-a-coffee.png" alt="Buy me a coffee" width="184" /></a>
 
+**[What you get](#2--what-you-get)** · **[Quick start](#3--quick-start)** · **[Naming and export](#5--naming-and-export)** · **[FAQ](#13--faq)**
+
+</div>
+
 &nbsp;
 
 ## 1. 📝 OVERVIEW
-
-**[What you get](#2--what-you-get)** · **[Quick start](#3--quick-start)** · **[Naming and export](#5--naming-and-export)** · **[FAQ](#13--faq)**
 
 Ask Claude to resize a photo, cut a clip, pull the audio out of a video or build a streaming ladder, and it does the work on your own computer.
 
