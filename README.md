@@ -1,6 +1,6 @@
 <div align="center">
 
-# Media Editor - Image, Video & Audio with FFmpeg
+# Media Editor - Skill & Claude Project
 
 [![GitHub Stars](https://img.shields.io/github/stars/MichelKerkmeester/media-editor_image-video-audio-ffmpeg?style=for-the-badge&logo=github&color=fce566&labelColor=222222)](https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/stargazers)
 [![License](https://img.shields.io/github/license/MichelKerkmeester/media-editor_image-video-audio-ffmpeg?style=for-the-badge&color=7bd88f&labelColor=222222)](LICENSE)
