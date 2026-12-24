@@ -1,6 +1,6 @@
 ---
 title: "sk-media-editor Router"
-description: "Sibling router for sk-media-editor: the phase detection, the command table, the resource domains and the loading levels a reader parses first."
+description: "Sibling router for sk-media-editor: the phase detection, the wish and signal tables, the resource domains and the loading levels a reader parses first."
 trigger_phrases:
   - "sk-media-editor router"
   - "sk-media-editor routing"
@@ -31,38 +31,41 @@ The router answers one question: given a request, which skill-local resources lo
 
 ### Phase detection
 
-Resolve the route in a fixed order, then load only what the bound mode needs.
+Resolve the route in a fixed order, then load only what the bound mode needs. The request is read in plain words, in English or Dutch. The patterns are the floor, not the ceiling: when the sentence clearly means something the patterns miss, follow the meaning and keep every hard rule.
 
-1. **Tokenize and match exactly.** Extract complete `$token`s and match them against the command table. Only a whole token counts, so `$img` never fires inside a longer word and a bare alias is never a substring hit
-2. **One primary mode, command wins.** An explicit command selects the mode outright and overrides every natural-language signal, so `$audio from this video` binds AUDIO, not VIDEO. With two commands, the first one in the text wins. With no command, score keywords on word boundaries (`photo` matches "a photo" but never "photography") and take the single highest-scoring mode. No second mode loads a second resource pack
+1. **Read plain words on word boundaries.** Match whole words with their common inflections, so `photo` matches "a photo" but never "photography" and `mov` never fires inside "move". A negated word switches nothing on, so "no audio please" and "niet kapot" route on what remains
+2. **One primary mode, a stated wish wins.** A wish said in so many words selects the mode outright and overrides every other signal, so "extract the audio from this video" binds AUDIO, not VIDEO. With two wishes, the earliest one in the text wins. With no wish, score the signal words and take the single highest-scoring mode, with table order breaking a tie. File names are the strongest signal a user gives. A stated wish outranks the file. No second mode loads a second resource pack
 3. **Check the route.** Run `media-editor health` once and, when it answers, use the command. Otherwise confirm `ffmpeg -version` answers and run ffmpeg. When neither is available, advise: give the exact command, where the result lands and what to check, and say plainly that nothing ran
-4. **Disambiguate once when unsure.** A request with no command and no keyword hit routes to Interactive Mode: ask one comprehensive question covering media type, file, goal and output, then wait. Never invent the media type
+4. **Disambiguate once when unsure.** A request with no wish and no signal routes to Interactive Mode: ask one comprehensive question that offers the abilities in plain words and covers the file, the goal and the output, then wait. Never invent the media type, never ask the user to pick a mode by name and never ask for a command
 5. **Load the lane.** Load the ALWAYS set plus the bound mode's resources only, discovered and guarded at call time
 
 ### Smart Router Pseudocode
 
-`references/router-contract.md` carries this router as running Python, the exact algorithm `benchmark/router/route_contract.py` is checked against: the command and keyword tables, the tool group and local fallback each mode binds, the command-then-ffmpeg-then-advice route check and guarded resource loading through `discover_markdown_resources`, `_guard_in_skill` and the `UNKNOWN_FALLBACK_CHECKLIST` an unmatched request gets. It is ON_DEMAND, read only when a request needs the precise behavior rather than the rule.
+`references/router-contract.md` carries this router as running Python, the exact algorithm `benchmark/router/route_contract.py` is checked against: the wish patterns and signal tables with their weights, the tool group and local fallback each mode binds, the command-then-ffmpeg-then-advice route check and guarded resource loading through `discover_markdown_resources`, `_guard_in_skill` and the `UNKNOWN_FALLBACK_CHECKLIST` an unmatched request gets. It is ON_DEMAND, read only when a request needs the precise behavior rather than the rule.
 
 ---
 
 ## 3. MACHINE ROUTER
 
-The machine-readable projection of the intent model above, moved verbatim from `SKILL.md`: the command table, the resource domains and the loading levels. This section is the last in the file.
+The machine-readable projection of the intent model above, moved verbatim from `SKILL.md`: the detection order, the resource domains and the loading levels. This section is the last in the file.
 
 ### Primary detection signal
 
 Detect the media task before loading references.
 
 ```text
-$image | $img            -> Image Mode  -> image_* tools, else ffmpeg
-$video | $vid            -> Video Mode  -> video_* tools, else ffmpeg
-$audio | $aud            -> Audio Mode  -> audio_* tools, else ffmpeg
-$hls                     -> HLS Mode    -> video_hls_ladder, else ffmpeg
-$repair | $r             -> Repair Mode -> media_probe then media_repair, else ffprobe then ffmpeg
-$interactive | $int      -> Interactive -> one question, then the bound mode's route
-two commands             -> the first one in the text wins
-no command, keyword hit  -> semantic detection by media type
-ambiguous                -> Interactive Mode (one comprehensive question)
+a stated wish (extract the sound, cut the first 10 seconds, a still from this video,
+              make it streamable, repair this file, help me choose)
+               -> that mode, source explicit
+a file name (.png .jpg .webp .mp4 .mov .mp3 .wav .m3u8 and kin)
+               -> that media type, source semantic
+topic and operation words
+               -> the highest word-boundary score wins, source semantic
+two stated wishes
+               -> the earliest one in the text wins
+a negated word -> switches nothing on
+no wish and no signal at all
+               -> Interactive Mode (one comprehensive question in plain words)
 ```
 
 ### Resource domains

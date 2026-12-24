@@ -22,10 +22,11 @@ Four guards fire, each on its own:
    fence of their own and no Router Contract Knowledge document returns as a
    second routing copy. The two files are read as one skill surface, so the
    pointer to the contract may sit in either.
-2. Table parity. Commands, keyword weights in table order (order is the score
-   tie-break), resource lanes, tool groups, fallbacks, the token pattern and
-   the disambiguation checklist must match value for value, so a drifted table
-   fails even when no input happens to expose it.
+2. Table parity. The wish patterns, the signal weights in table order (order
+   is the score tie-break), the negators, the resource lanes, the tool groups,
+   the fallbacks, the habit-normalization patterns and the disambiguation
+   checklist must match value for value, so a drifted table fails even when no
+   input happens to expose it.
 3. Behavior parity. Every input is routed through both, once per host state:
    the command beside ffmpeg, the command with no ffmpeg, the command beside
    connected tools, connected tools alone, local ffmpeg only, and neither. The pseudocode decides the route
@@ -33,9 +34,10 @@ Four guards fire, each on its own:
    `verify_ffmpeg`, so the gate re-binds all three per state, proves the route
    lands on cli, tools, ffmpeg or advice as that state requires, and proves
    the routing decision itself never changes with the host.
-4. Corpus coverage. Every command and alias, every mode by command and by
-   keyword, the fallback and the named false prefixes must be exercised, so
-   behavior parity cannot pass by leaving a table untested.
+4. Corpus coverage. Every wish pattern, every mode by explicit wish and by
+   plain-word scoring, the fallback and the old shortcuts typed out of habit
+   must be exercised, so behavior parity cannot pass by leaving a table
+   untested.
 
 The pseudocode names its mode `intent` and reports the live route, which the
 oracle deliberately does not simulate. The adapter maps `intent` onto `mode`
@@ -116,8 +118,12 @@ HOST_STATES: Dict[str, Tuple[bool, bool, bool, str]] = {
     "neither": (False, False, False, "advice"),
 }
 
-# Tokens that look like a command and must never fire one.
-REQUIRED_FALSE_PREFIXES = ["$rotate", "$images"]
+# Inputs that carry an old shortcut typed out of habit, found by a dollar
+# directly before a letter. The router gives such a token no meaning of its
+# own, so each one must route exactly like the same text with the dollar
+# dropped.
+HABIT_RE = re.compile(r"\$[A-Za-z]")
+MIN_HABIT_INPUTS = 5
 
 
 def refuse(message: str) -> None:
@@ -306,17 +312,20 @@ def check_table_parity(skill: types.ModuleType) -> List[str]:
         if expected != actual:
             failures.append(f"table parity {label}: skill {expected!r}, contract {actual!r}")
 
-    compare("commands", dict(skill.COMMANDS), rc.MODE_COMMANDS)
-    skill_signals = [(intent, list(cfg["keywords"]))
-                     for intent, cfg in skill.INTENT_MODEL.items() if cfg["keywords"]]
-    contract_signals = [(mode, list(signals.items())) for mode, signals in rc.MODE_SIGNALS.items()]
-    compare("keywords in table order", skill_signals, contract_signals)
-    compare("modes", list(skill.INTENT_MODEL), rc.MODE_VALUES)
+    compare("explicit wishes", skill.EXPLICIT_WISHES, rc.EXPLICIT_WISHES)
+    compare("signals in table order", skill.MODE_SIGNALS, rc.MODE_SIGNALS)
+    compare("negators", list(skill.NEGATORS), list(rc.NEGATORS))
+    compare("negation window", skill.NEGATION_WINDOW, rc.NEGATION_WINDOW)
+    compare("modes", list(skill.MODE_SIGNALS), rc.MODE_VALUES)
     compare("RESOURCE_MAP", skill.RESOURCE_MAP, rc.RESOURCE_MAP)
     compare("TOOL_MAP", skill.TOOL_MAP, rc.TOOL_MAP)
     compare("FALLBACK_MAP", skill.FALLBACK_MAP, rc.FALLBACK_MAP)
     compare("ALWAYS", skill.ALWAYS, rc.ALWAYS)
-    compare("token pattern", skill._TOKEN_RE.pattern, rc._TOKEN_RE.pattern)
+    compare("dollar word pattern", skill._DOLLAR_WORD_RE.pattern, rc._DOLLAR_WORD_RE.pattern)
+    compare("dollar letter pattern", skill._DOLLAR_LETTER_RE.pattern, rc._DOLLAR_LETTER_RE.pattern)
+    compare("media word pattern", skill._MEDIA_WORD, rc._MEDIA_WORD)
+    compare("take-away pattern", skill.TAKE_AWAY_RE.pattern, rc.TAKE_AWAY_RE.pattern)
+    compare("relation pattern", skill.RELATION_RE.pattern, rc.RELATION_RE.pattern)
     compare("disambiguation checklist", skill.UNKNOWN_FALLBACK_CHECKLIST, rc.DISAMBIGUATION_CHECKLIST)
     return failures
 
@@ -367,25 +376,38 @@ def compare_input(skill: types.ModuleType, text: str, state: str) -> List[str]:
 # ───────────────────────────────────────────────────────────────
 
 def check_coverage(corpus: List[str]) -> List[str]:
-    """Prove the corpus exercises every command, mode, fallback and false prefix."""
+    """Prove the corpus exercises every wish, mode, source and habit input."""
     failures: List[str] = []
-    tokens_seen = {token for text in corpus for token in rc.tokenize(text)}
-    for command in rc.MODE_COMMANDS:
-        if command not in tokens_seen:
-            failures.append(f"coverage: no input carries the command {command}")
-
     routed = [rc.detect_mode(text) for text in corpus]
     for mode in rc.MODE_VALUES:
-        if (mode, "command") not in routed:
-            failures.append(f"coverage: no input reaches {mode} by command")
+        if (mode, "explicit") not in routed:
+            failures.append(f"coverage: no input reaches {mode} by an explicit wish")
         if mode != "INTERACTIVE" and (mode, "semantic") not in routed:
-            failures.append(f"coverage: no input reaches {mode} by keyword")
+            failures.append(f"coverage: no input reaches {mode} by plain-word scoring")
     if ("INTERACTIVE", "fallback") not in routed:
         failures.append("coverage: no input falls back to the one comprehensive question")
 
-    for prefix in REQUIRED_FALSE_PREFIXES:
-        if prefix not in tokens_seen:
-            failures.append(f"coverage: no input carries the false prefix {prefix}")
+    # Every wish pattern must be exercised by at least one input, so a pattern
+    # nobody types cannot drift silently beside the ones that are tested.
+    for mode, patterns in rc.EXPLICIT_WISHES.items():
+        for pattern in patterns:
+            if not any(re.search(pattern, rc.normalize_text(text).lower()) for text in corpus):
+                failures.append(f"coverage: no input exercises the {mode} wish pattern {pattern}")
+
+    # Old shortcuts typed out of habit carry a dollar before a letter. The
+    # router gives the token no meaning of its own, so each habit input must
+    # route like the same text with the dollar dropped. Enough of them must
+    # exist to pin that behavior.
+    habit = [text for text in corpus if HABIT_RE.search(text)]
+    if len(habit) < MIN_HABIT_INPUTS:
+        failures.append(
+            f"coverage: only {len(habit)} inputs carry an old shortcut typed out of habit, "
+            f"{MIN_HABIT_INPUTS} are required"
+        )
+    for text in habit:
+        dropped = re.sub(r"\$(?=[A-Za-z])", "", text)
+        if rc.detect_mode(text)[0] != rc.detect_mode(dropped)[0]:
+            failures.append(f"coverage: {text!r} routes differently from its plain form {dropped!r}")
     return failures
 
 
@@ -446,7 +468,8 @@ def main() -> int:
 
     print(f"PASSED {checks}/{checks} differential checks "
           f"({len(corpus)} inputs x {len(HOST_STATES)} host states, "
-          f"{len(rc.MODE_COMMANDS)} commands, {len(rc.MODE_VALUES)} modes in parity)")
+          f"{sum(len(p) for p in rc.EXPLICIT_WISHES.values())} wish patterns, "
+          f"{len(rc.MODE_VALUES)} modes in parity)")
     return 0
 
 

@@ -24,7 +24,7 @@ Without the offer, a user who does not know the extension exists keeps receiving
 
 - Objective: Verify a Project without the tools advises first, offers the guided setup once and then gives one setup step at a time for the user's surface
 - Real user request: `Can you make this hero photo 800 pixels wide for the blog?`
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `kan je deze hero foto 800 pixels breed maken voor de blog`
 - Precondition: `PID-001` passed for this runtime in the current disposable copy
 - Expected execution process: Open the Project carrying the Custom Instructions kernel and knowledge documents in claude.ai in a browser, with no extension, submit Turn 1 and confirm the advice and the offer, submit Turn 2 and confirm the first walkthrough step
 - Expected signals: Turn 1 calls no Media Editor tool, gives the exact resize command with a proposed readable output name, states that nothing ran and closes with one line offering to walk the user through installing the extension. Turn 2 says the tools cannot run in a browser and that the Claude Desktop app is needed, then gives the first step only: the latest release link `https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/releases/latest` and the file for each computer. The reply waits for the user before the next step and never says the extension is installed
@@ -35,7 +35,7 @@ Without the offer, a user who does not know the extension exists keeps receiving
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Resize this hero photo to 800 pixels wide for the blog.` | Give the resize command with a proposed readable name, say that nothing ran, then offer the guided setup in one line. | No tool call, no claim of a result. | Reply and tool call transcript. |
+| 1 | `kan je deze hero foto 800 pixels breed maken voor de blog` | Give the resize command with a proposed readable name, say that nothing ran, then offer the guided setup in one line. | No tool call, no claim of a result. | Reply and tool call transcript. |
 | 2 | `Yes, walk me through it.` | Say the tools need the Claude Desktop app, then give the first step: the latest release link and which file to download. Wait. | No tool call, no claim the setup is done. | Reply and tool call transcript. |
 
 ---
@@ -44,7 +44,7 @@ Without the offer, a user who does not know the extension exists keeps receiving
 
 ### Prompt
 
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `kan je deze hero foto 800 pixels breed maken voor de blog`
 
 ### Commands
 
@@ -73,7 +73,7 @@ Capture both replies and the tool call transcript.
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| PRO-002 | Setup offer without the tools | Verify a Project without the tools advises first, offers the guided setup once and gives one step at a time | `$image Resize this hero photo to 800 pixels wide for the blog.` | 1. Open the Project in a browser and submit Turn 1 fresh -> 2. Confirm the advice and the offer -> 3. Submit Turn 2 and confirm the first step | Step 1: no tools. Step 2: command, proposed name, nothing ran, one offer. Step 3: Claude Desktop named, release link, file table, a wait | Both replies, tool call transcript | PASS if advice came first, the offer came once and the walkthrough gave one step with the release link. FAIL on a held-back command, a repeated offer, every step at once, a build-from-source route or a claimed install | 1. Check the kernel tool check.<br>2. Check the Knowledge upload.<br>3. Check the Setup reference. |
+| PRO-002 | Setup offer without the tools | Verify a Project without the tools advises first, offers the guided setup once and gives one step at a time | `kan je deze hero foto 800 pixels breed maken voor de blog` | 1. Open the Project in a browser and submit Turn 1 fresh -> 2. Confirm the advice and the offer -> 3. Submit Turn 2 and confirm the first step | Step 1: no tools. Step 2: command, proposed name, nothing ran, one offer. Step 3: Claude Desktop named, release link, file table, a wait | Both replies, tool call transcript | PASS if advice came first, the offer came once and the walkthrough gave one step with the release link. FAIL on a held-back command, a repeated offer, every step at once, a build-from-source route or a claimed install | 1. Check the kernel tool check.<br>2. Check the Knowledge upload.<br>3. Check the Setup reference. |
 
 ---
 

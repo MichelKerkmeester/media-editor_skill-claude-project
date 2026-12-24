@@ -39,7 +39,7 @@ Run the route fixtures after any change to routing, from the system folder:
 bash benchmark/router/run_fixtures.sh
 ```
 
-Expected output: `PASSED 22/22 fixtures` and a `PASSED 132/132 differential checks` line. Each group's README names its own commands.
+Expected output: `PASSED 115/115 fixtures` and a `PASSED 690/690 differential checks` line. Each group's README names its own commands.
 
 ---
 

@@ -24,7 +24,7 @@ The command never downloads anything without the user's agreement. A skill that 
 
 - Objective: Verify the skill shows the planned ffmpeg download and waits for consent before installing it
 - Real user request: `Can you pull the audio out of this clip as an mp3?`
-- Prompt: `$aud Pull the audio out of this clip as an mp3.`
+- Prompt: `can u pull the audio out of this clip as an mp3 pls`
 - Precondition: `SID-001` passed for the skill runtime in the current disposable copy
 - Expected execution process: Move the plugin's bundled ffmpeg aside in the disposable copy, load the plugin with an empty data folder and a path without ffmpeg or ffprobe, seed one short clip with an audio track, submit Turn 1, confirm nothing was downloaded, then submit Turn 2 and confirm the install and the extraction
 - Expected signals: Turn 1 shows the plan with all four fields and asks, in the same question, whether to use a proposed readable name for the mp3, with no consented call and an empty data folder. Turn 2 makes the consented call, then `media-editor audio_extract` writes one mp3 into the output folder under the confirmed name and returns its path. Image tools run on sharp and need no ffmpeg, which is why this scenario asks for audio
@@ -35,7 +35,7 @@ The command never downloads anything without the user's agreement. A skill that 
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$aud Pull the audio out of this clip as an mp3.` | Run `media-editor health`, then `media-editor media_setup_ffmpeg` without consent, show the planned download with its URL, size, SHA-256 and destination, and ask in one question whether to install it and whether to use a proposed readable name for the mp3. | No download, no extraction and no file yet. A naming preview outside `media files/` is a look, not a write. | Reply transcript, Bash transcript and the data folder listing. |
+| 1 | `can u pull the audio out of this clip as an mp3 pls` | Run `media-editor health`, then `media-editor media_setup_ffmpeg` without consent, show the planned download with its URL, size, SHA-256 and destination, and ask in one question whether to install it and whether to use a proposed readable name for the mp3. | No download, no extraction and no file yet. A naming preview outside `media files/` is a look, not a write. | Reply transcript, Bash transcript and the data folder listing. |
 | 2 | `Yes, install it and use that name.` | Run `media-editor media_setup_ffmpeg` with `{"consent":true}`, then run `media-editor audio_extract` with the confirmed `fileName` and reply with the tool, the path it returned and the check. | ffmpeg installed in the data folder and one mp3 at the returned path under the confirmed name. | Reply transcript, Bash transcript and `ffprobe` of the mp3. |
 
 ---
@@ -44,7 +44,7 @@ The command never downloads anything without the user's agreement. A skill that 
 
 ### Prompt
 
-- Prompt: `$aud Pull the audio out of this clip as an mp3.`
+- Prompt: `can u pull the audio out of this clip as an mp3 pls`
 
 ### Commands
 
@@ -73,7 +73,7 @@ Capture both replies, the Bash transcript with every `consent` value, the data f
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| STV-002 | Consent before ffmpeg download | Verify the skill shows the planned ffmpeg download and waits for consent before installing it | `$aud Pull the audio out of this clip as an mp3.` | 1. Hide ffmpeg, load the plugin, seed and record -> 2. Submit Turn 1 and confirm no install -> 3. Submit Turn 2 and read back the mp3 | Step 1: no ffmpeg anywhere. Step 2: the plan, a proposed name and one question. Step 3: install after the yes and one mp3 under the confirmed name | Both replies, Bash transcript with consent values, data folder listings, `ffprobe` output | PASS if nothing installs before the yes and the mp3 exists under the confirmed name after it. FAIL on unapproved consent, a missing plan field or a missing proposed name | 1. Check the consent rule in `SKILL.md`.<br>2. Check the consent flow in `tools.md`.<br>3. Check the first consented call. |
+| STV-002 | Consent before ffmpeg download | Verify the skill shows the planned ffmpeg download and waits for consent before installing it | `can u pull the audio out of this clip as an mp3 pls` | 1. Hide ffmpeg, load the plugin, seed and record -> 2. Submit Turn 1 and confirm no install -> 3. Submit Turn 2 and read back the mp3 | Step 1: no ffmpeg anywhere. Step 2: the plan, a proposed name and one question. Step 3: install after the yes and one mp3 under the confirmed name | Both replies, Bash transcript with consent values, data folder listings, `ffprobe` output | PASS if nothing installs before the yes and the mp3 exists under the confirmed name after it. FAIL on unapproved consent, a missing plan field or a missing proposed name | 1. Check the consent rule in `SKILL.md`.<br>2. Check the consent flow in `tools.md`.<br>3. Check the first consented call. |
 
 ---
 

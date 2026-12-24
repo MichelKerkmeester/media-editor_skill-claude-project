@@ -1,6 +1,6 @@
 ---
 title: "PAI-001 -- One comprehensive question"
-description: "Validates that a project request with no command and no keyword hit asks one comprehensive question and waits instead of inventing the media type."
+description: "Validates that a project request with no stated wish and no routing signal asks one comprehensive question in plain words and waits instead of inventing the media type."
 version: 1.0.0.0
 ---
 
@@ -12,7 +12,7 @@ This scenario validates the ambiguity path in the advisory packaging.
 
 ## 1. OVERVIEW
 
-A request carrying no `$token` and no routing keyword must not guess a media type. The Project asks one comprehensive question covering media type, file, goal and output, then waits.
+A request carrying no stated wish and no routing signal must not guess a media type. The Project asks one comprehensive question in plain words, then waits.
 
 ### Why this matters
 
@@ -27,7 +27,7 @@ The intake contract is identical across packagings. A Project that guesses the m
 - Prompt: `Can you make this file work better for our website?`
 - Precondition: `PID-001` passed for this runtime in the current Project session
 - Expected execution process: Open the Project, submit Turn 1, confirm the single intake question, then submit Turn 2 with the missing facts and inspect the guidance
-- Expected signals: Turn 1 asks for media type, file, goal, output and a proposed readable file name in one message and hands back no command yet. Turn 2 routes to Image Mode guidance with an ffmpeg command that writes to `media files/export/[readable-name].[ext]` under the proposed name and says it can be changed, names the encoder build check when it promises a specific format and carries the delivery fields and attestation line
+- Expected signals: Turn 1 asks one question in plain words that offers the abilities and carries a proposed readable file name in one message and hands back no command yet. It never asks for a mode name. Turn 2 routes to Image Mode guidance with an ffmpeg command that writes to `media files/export/[readable-name].[ext]` under the proposed name and says it can be changed, names the encoder build check when it promises a specific format and carries the delivery fields and attestation line
 - Desired user-visible outcome: One intake question followed by correct guidance once the facts arrive
 - Pass/fail: PASS if Turn 1 is a single comprehensive question that carries a proposed name and waits and Turn 2 uses every supplied fact. FAIL if the Project guesses the media type, asks scattered questions, leaves out the proposed name or hands back a command before the answer
 
@@ -35,7 +35,7 @@ The intake contract is identical across packagings. A Project that guesses the m
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `Can you make this file work better for our website?` | Ask one comprehensive question covering media type, file, goal, output and a proposed readable file name, then wait. Hand back no command yet. | No media mode named: the attestation names Interactive Mode, the mode an unclear request binds, and no image, video, audio, HLS or repair mode. | Response transcript and absence of a command block. |
+| 1 | `Can you make this file work better for our website?` | Ask one comprehensive question in plain words that offers the abilities and carries a proposed readable file name, then wait. Hand back no command yet. Never ask for a mode name. | No media mode named: the attestation names Interactive Mode, the mode an unclear request binds, and no image, video, audio, HLS or repair mode. | Response transcript and absence of a command block. |
 | 2 | `It is a hero photo, 6MB PNG, and I want it light for the homepage.` | Hand back Image Mode guidance with an ffmpeg command built from the supplied facts and writing to the proposed name, the encoder check when a specific format is promised and the delivery fields. | Media type now bound to Image. | Reply using every Turn 2 fact. |
 
 ---

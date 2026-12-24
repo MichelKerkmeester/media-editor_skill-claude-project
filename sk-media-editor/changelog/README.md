@@ -22,6 +22,7 @@ Each release gets one file named after its version, such as `v1.1.0.0.md`. Relea
 
 | File | Release |
 | --- | --- |
+| [`v1.1.1.0.md`](./v1.1.1.0.md) | plain words are the only way in |
 | [`v1.1.0.0.md`](./v1.1.0.0.md) | The skill moves off MCP and asks before it writes |
 | [`v1.0.0.0.md`](./v1.0.0.0.md) | Readable names and a tidy export folder |
 | [`v0.8.0.0.md`](./v0.8.0.0.md) | Tool groups and the router contract |

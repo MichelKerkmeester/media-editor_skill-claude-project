@@ -16,7 +16,7 @@
 
 ## 1. 📝 OVERVIEW
 
-Ask Claude to resize a photo, cut a clip, pull the audio out of a video or build a streaming ladder, and it does the work on your own computer.
+Ask Claude to resize a photo, cut a clip, pull the audio out of a video or build a streaming ladder, and it does the work on your own computer. Say it in your own words, such as `make hero.png smaller` or just `make it smaller`. It works out the rest and asks one question when it must.
 
 The Media Editor is 40 editing tools with their own ffmpeg, plus the skill that tells Claude how to use them. Your files never leave your machine, nothing is ever overwritten, and every result gets a name that says what it shows instead of `CleanShot 2026-10-03 at 16.46.54-converted.webp`.
 
@@ -31,7 +31,7 @@ Works in Claude Desktop and in a claude.ai Project, and in any terminal agent, s
 - **40 Tools** - 8 image, 6 audio, 20 video and 6 media tools, from `image_resize` to `video_hls_ladder` and `media_rename`
 - **Readable Names** - Claude looks at the content, proposes a name such as `team-offsite-hero.webp` and asks before it writes
 - **A Tidy Export Folder** - one result lands straight in `media files/export/`, a batch of files goes into the one place you choose before anything is written, and an operation that writes several files gets a numbered folder
-- **Checks Without a Model** - 22 router fixtures, 132 differential checks and 91 server test files
+- **Checks Without a Model** - 115 router fixtures, 690 differential checks and 91 server test files
 
 &nbsp;
 
@@ -164,7 +164,7 @@ Then `media-editor health` works from any folder, and `npm unlink -g media-edito
 Drop a photo into `media files/import/` and ask:
 
 ```text
-$image make CleanShot 2026-10-03 at 16.46.54.png a WebP for the website
+Make CleanShot 2026-10-03 at 16.46.54.png a WebP for the website
 ```
 
 Claude checks the route, looks at the picture and proposes a name:
@@ -185,8 +185,8 @@ bash benchmark/router/run_fixtures.sh
 ```
 
 ```text
-PASSED 22/22 fixtures
-PASSED 132/132 differential checks (22 inputs x 6 host states, 11 commands, 6 modes in parity)
+PASSED 115/115 fixtures
+PASSED 690/690 differential checks (115 inputs x 6 host states, 16 wish patterns, 6 modes in parity)
 ```
 
 &nbsp;
@@ -197,7 +197,7 @@ Three steps carry a request through the Media Editor:
 
 1. **Routing**
 
-   `sk-media-editor/references/router-contract.md` resolves one mode before any reference loads. A command wins first, then the keyword score, then one question.
+   `sk-media-editor/references/router-contract.md` resolves one mode before any reference loads. A stated wish wins first, then the signal score, then one question in plain words.
 
 2. **Running**
 
@@ -216,10 +216,10 @@ From request to delivered media:
         ┌────────────────────────────────────────────┐
         │                SMART ROUTER                │
         │                                            │
-        │  1. Exact command   $image $video $audio   │
-        │                     $hls $repair $int      │
-        │  2. Keyword score   word boundary, weights │
-        │  3. No signal       one question           │
+        │  1. A stated wish   "extract the sound",   │
+        │                     "make it streamable"   │
+        │  2. Signal score   words and file names    │
+        │  3. No signal      one question            │
         └──────────────────────┬─────────────────────┘
                                │
                                ▼
@@ -262,7 +262,7 @@ From request to delivered media:
 
 ### Smart Router
 
-One request, one mode. `$image`, `$video`, `$audio`, `$hls`, `$repair` and `$interactive` match only as whole tokens, so `$rotate` and `$images` carry no command. With two commands, the first one in the text wins.
+One request, one mode. A wish said in so many words wins outright, so "extract the audio from this video" binds Audio, not Video. With two wishes, the earliest one in the text wins. With no wish, the signal words and the file name score. The highest score wins. A request with neither asks one question in plain words.
 
 ### Tool Check
 
@@ -385,50 +385,51 @@ Four operations have no tool yet and run on local ffmpeg when it is on the path,
 
 Every request resolves to one route object before a reference loads.
 
-#### Commands
+#### What you say
 
-| Command | Shortcut | Mode | Tools | Fallback | Routed file |
-|---|---|---|---|---|---|
-| `$image` | `$img` | Image | `image_*` | ffmpeg | `image-operations.md` |
-| `$video` | `$vid` | Video | `video_*` | ffmpeg | `video-and-audio-operations.md` |
-| `$audio` | `$aud` | Audio | `audio_*`, `media_remove_silence` | ffmpeg | `video-and-audio-operations.md` |
-| `$hls` | none | HLS | `video_hls_ladder` | ffmpeg | `hls-video-conversion.md` |
-| `$repair` | `$r` | Repair | `media_probe` then `media_repair` | ffprobe then ffmpeg | `interactive-intelligence.md` |
-| `$interactive` | `$int` | Interactive | Chosen after the question | Chosen after the question | `interactive-intelligence.md` |
+| What you say | Mode | Tools | Fallback | Routed file |
+|---|---|---|---|---|
+| "resize this image", "a still from this video" | Image | `image_*` | ffmpeg | `image-operations.md` |
+| "cut the first 10 seconds", "make this video smaller" | Video | `video_*` | ffmpeg | `video-and-audio-operations.md` |
+| "extract the sound", "convert this to mp3" | Audio | `audio_*`, `media_remove_silence` | ffmpeg | `video-and-audio-operations.md` |
+| "make it streamable" | HLS | `video_hls_ladder` | ffmpeg | `hls-video-conversion.md` |
+| "repair this file", "this mp4 won't play" | Repair | `media_probe` then `media_repair` | ffprobe then ffmpeg | `interactive-intelligence.md` |
+| "help me choose" or no wish and no signal | Interactive | Chosen after the question | Chosen after the question | `interactive-intelligence.md` |
 
-Tokens match whole, after case normalization. [AGENTS.md](AGENTS.md) holds the command registry.
+The request is read in plain words, in English or Dutch. [AGENTS.md](AGENTS.md) holds the same table.
 
 #### Detection Order
 
-1. Take the first exact command in the text. Its mode wins over every keyword
-2. With no command, score six keyword sets on word boundaries. The highest score wins, and table order breaks a tie
-3. With no command and no keyword hit, route to Interactive and ask one question
-4. Load `media-framework.md`, then the one file the mode routes to, never a second pack
-5. Run the tool check and bind the route: the `media-editor` command, hand-written ffmpeg or advice
+1. Read the request in plain words, in English or Dutch, matched on word boundaries
+2. A wish said in so many words wins outright. With two wishes, the earliest one in the text wins
+3. With no wish, score the signal words and the file name. The highest score wins, and table order breaks a tie. A file name is the strongest signal a user gives
+4. With no wish and no signal, route to Interactive and ask one question in plain words
+5. Load `media-framework.md`, then the one file the mode routes to, never a second pack
+6. Run the tool check and bind the route: the `media-editor` command, hand-written ffmpeg or advice
 
-#### Keywords
+#### Signal words
 
-`image`, `video`, `audio`, `hls` and `repair` weigh 4, as does the phrase `extract audio`, and every other keyword weighs 3.
+A medium noun such as `image`, `photo`, `video`, `clip`, `audio` or `sound` weighs 4. `hls` weighs 5. A format or file extension such as `png`, `mp4`, `mp3` or `m3u8` weighs 3. An operation word such as `resize`, `trim` or `extract` weighs 2. A problem phrase such as "won't play" or "is corrupted" weighs 5. A negated word switches nothing on. The full tables live in `sk-media-editor/references/router-contract.md`.
 
-- Image: `image`, `photo`, `jpeg`, `png`, `webp`, `avif`, `resize`, `crop`
-- Video: `video`, `mp4`, `mov`, `transcode`, `trim`, `overlay`, `subtitle`
-- Audio: `audio`, `mp3`, `aac`, `wav`, `extract audio`, `silence`
-- HLS: `hls`, `streaming`, `adaptive`, `m3u8`, `playlist`, `segment`
-- Repair: `repair`, `broken`, `corrupted`, `recover`
+- Image: `image`, `photo`, `png`, `webp`, `resize`, `crop`
+- Video: `video`, `clip`, `mp4`, `mov`, `trim`, `overlay`
+- Audio: `audio`, `sound`, `mp3`, `wav`, `extract`, `silence`
+- HLS: `hls`, `streaming`, `adaptive`, `m3u8`
+- Repair: `repair`, `broken`, `corrupted`, "won't play"
 
 #### Precedence, By Example
 
-- `$audio from this video file` routes to Audio, because one command beats every word after it
-- `$aud strip the track from this $video` routes to Audio, because the first command in the text wins
-- `compress this video for email` routes to Video on the keyword `video`
+- `extract the audio from this video file` routes to Audio, because a stated wish beats every other signal
+- `cut the first 10 seconds and extract the sound` routes to Video, because the earliest of two wishes wins
+- `compress this video for email` routes to Video on the word `video`
 - `turn this into adaptive streaming` routes to HLS on `adaptive` plus `streaming`
-- `the file is corrupted, please recover it` routes to Repair on `corrupted` plus `recover`
-- `$rotate the logo` routes to Interactive, because `$rotate` is not a command and no keyword scores
+- `the file is corrupted, please recover it` routes to Repair on the problem phrase `is corrupted`
+- `rotate the logo` routes to Image on the operation word `rotate`, because no file name is present
 
 #### The Route Object
 
 ```bash
-python3 benchmark/router/route_contract.py "\$audio from this video file"
+python3 benchmark/router/route_contract.py "extract the audio from this video file"
 ```
 
 ```json
@@ -436,7 +437,7 @@ python3 benchmark/router/route_contract.py "\$audio from this video file"
   "mode": "AUDIO",
   "tool": "audio_*",
   "fallback": "ffmpeg",
-  "source": "command",
+  "source": "explicit",
   "needs_disambiguation": false,
   "resources": [
     "references/media-framework.md",
@@ -449,7 +450,7 @@ python3 benchmark/router/route_contract.py "\$audio from this video file"
 
 #### The One Question
 
-A request with no command and no keyword gets one question covering everything at once, including the proposed file name, then waits. Before asking for a path, the skill lists `media files/import/` and the working directory and uses the file whose name or type matches.
+A request with no wish and no signal gets one question in plain words, offering the abilities such as make it smaller, cut the start, extract the sound, make it streamable or fix it, covering everything at once, including the proposed file name, then waits. Before asking for a path, the skill lists `media files/import/` and the working directory and uses the file whose name or type matches.
 
 &nbsp;
 
@@ -483,7 +484,7 @@ The tools carry their own encoders for JPEG, PNG, WebP and AVIF, so the image to
 
 ## 9. 🎬 HLS STREAMING
 
-`$hls` turns one video into a multi-quality adaptive stream: a master playlist plus one variant per quality, in one numbered folder.
+A streaming wish turns one video into a multi-quality adaptive stream: a master playlist plus one variant per quality, in one numbered folder.
 
 | Quality | Maxrate | Profile | For |
 |---|---:|---|---|
@@ -509,7 +510,7 @@ media files/export/[###] - [description]/
 
 `claude project/` carries the same system for a claude.ai Project, which never loads `SKILL.md`.
 
-- `Custom Instructions.md` is the kernel, v1.1.0, aligned to skill v1.1.0.0. Its eight sections end with Section 8, Router Code, and it is the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.1.1, aligned to skill v1.1.1.0. Its eight sections end with Section 8, Router Code, and it is the routing authority inside the Project
 - `knowledge/` holds 7 files: the MEDIA framework, Interactive Intelligence, the image and the video and audio operation references, the tools reference, HLS conversion and the setup reference
 - `README.md` holds the upload steps, the parity rule and the smoke checks
 - `kernel-review.json` is a dated record of one kernel review, read by no tool
@@ -532,7 +533,7 @@ Every Knowledge file is a copy of its skill source. The router contract has no m
 
 | Command | What it checks | Result on this tree |
 |---|---|---|
-| `bash benchmark/router/run_fixtures.sh` | 22 route fixtures, then the differential against `router-contract.md` | `PASSED 22/22 fixtures` and `PASSED 132/132 differential checks` |
+| `bash benchmark/router/run_fixtures.sh` | 115 route fixtures, then the differential against `router-contract.md` | `PASSED 115/115 fixtures` and `PASSED 690/690 differential checks` |
 | `python3 benchmark/router/route_contract.py "<request>"` | One request through the oracle | The route object |
 | `bash benchmark/grader/check_report.sh <report-folder>` | Twin agreement between the skill and Project verdicts of a captured run | Exit 0 when every pair agrees |
 
@@ -540,11 +541,11 @@ The server has its own suites. In `runtime/`, `npm test` runs 91 vitest files ov
 
 #### What the Router Differential Proves
 
-`differential.py` lifts the router code out of `router-contract.md`, runs it and compares it with `route_contract.py` and the kernel copy on four guards: copy parity, table parity, behavior parity in six host states (the command, the command without ffmpeg, the command beside connected tools, connected tools, ffmpeg only and neither) and coverage of every command, mode and false prefix. Prose and code cannot drift apart without one of the four failing.
+`differential.py` lifts the router code out of `router-contract.md`, runs it and compares it with `route_contract.py` and the kernel copy on four guards: copy parity, table parity, behavior parity in six host states (the command, the command without ffmpeg, the command beside connected tools, connected tools, ffmpeg only and neither) and coverage of every wish pattern, mode and signal. Prose and code cannot drift apart without one of the four failing.
 
 #### The Manual Testing Playbook
 
-[The playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md) turns the contract into 32 conversations in 19 category folders, run against both the skill in Claude Code and the Project. They cover the identity handover, command routing, the tool check with the ffmpeg consent flow, one-question intake, the generation boundary, readable names, export without needless folders, HLS, Repair Mode and the route order with the `media-editor` command in Claude Code and the connected tools in Claude Desktop.
+[The playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md) turns the contract into 36 conversations in 19 category folders, run against both the skill in Claude Code and the Project. They cover the identity handover, command routing, the tool check with the ffmpeg consent flow, one-question intake, the generation boundary, readable names, export without needless folders, HLS, Repair Mode and the route order with the `media-editor` command in Claude Code and the connected tools in Claude Desktop.
 
 #### The Captured Runs
 
@@ -560,7 +561,7 @@ Two runs sit in `benchmark/reports/`. The newest, on 2026-10-05, ran all 32 scen
 
 ```text
 .
-├── AGENTS.md                        CLI entry point, export protocol and command registry
+├── AGENTS.md                        CLI entry point, export protocol and routing registry
 ├── INSTALL-GUIDE.md                 extension, plugin, standalone command and manual ffmpeg install
 ├── USER-GUIDE.md                    setup, everyday requests, checks, updates and troubleshooting
 ├── README.md                        this guide
@@ -571,9 +572,9 @@ Two runs sit in `benchmark/reports/`. The newest, on 2026-10-05, ran all 32 scen
 │   ├── grader/                      twin comparison and a sample report
 │   ├── parity/                      wrappers into the shared parity gate, maintainer only
 │   ├── reports/                     one captured playbook run
-│   └── router/                      route_contract.py, 22 fixtures and the differential
+│   └── router/                      route_contract.py, 115 fixtures and the differential
 ├── claude project/
-│   ├── Custom Instructions.md       claude.ai kernel v1.1.0, ends with the router code
+│   ├── Custom Instructions.md       claude.ai kernel v1.1.1, ends with the router code
 │   ├── README.md                    upload steps, parity rule and smoke checks
 │   ├── kernel-review.json           dated record of one kernel review
 │   └── knowledge/                   7 Knowledge files
@@ -591,8 +592,8 @@ Two runs sit in `benchmark/reports/`. The newest, on 2026-10-05, ran all 32 scen
     ├── SKILL.md                     router rules, tool check, naming and delivery protocol
     ├── README.md                    skill guide
     ├── assets/                      HLS conversion with video_hls_ladder and ffmpeg
-    ├── changelog/                   release notes, v0.1.0.0 to v1.1.0.0
-    ├── manual-testing-playbook/     32 scenarios in 19 category folders
+    ├── changelog/                   release notes, v0.1.0.0 to v1.1.1.0
+    ├── manual-testing-playbook/     36 scenarios in 19 category folders
     └── references/                  8 reference files, loaded always, per route or on demand
 ```
 
@@ -658,7 +659,7 @@ The bundled ffmpeg cannot run on this machine. Run `media-editor media_setup_ffm
 
 ### The request routed to the wrong mode
 
-A keyword outscored the one you meant. Check the route with `python3 benchmark/router/route_contract.py "<request>"`, then add the exact command.
+Another reading of your words scored higher. Say what you want more plainly, such as naming the file or the result you want. Check the route with `python3 benchmark/router/route_contract.py "<request>"`.
 
 ### `npm test` fails with `FFPROBE_NOT_FOUND` on a Mac with an Apple chip
 
@@ -687,7 +688,7 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 
 **System guides**
 
-- **[→ Agent Bootstrap](AGENTS.md)** - entry point, export protocol and command registry
+- **[→ Agent Bootstrap](AGENTS.md)** - entry point, export protocol and routing registry
 - **[→ Media Editor Skill](sk-media-editor/SKILL.md)** - router rules, tool check, naming and delivery protocol
 - **[→ Skill README](sk-media-editor/README.md)** - mode-by-mode guide to the skill folder
 - **[→ Media Editor Tools](sk-media-editor/references/tools.md)** - all 40 tools, consent, error codes, settings and gaps
@@ -700,7 +701,7 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 - **[→ Interactive Intelligence](sk-media-editor/references/interactive-intelligence.md)** - the one-question flow and its templates
 - **[→ Router Contract](sk-media-editor/references/router-contract.md)** - the router as running Python
 - **[→ Manual Testing Playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md)** - the scenarios and their pass criteria
-- **[→ Latest Release Notes](sk-media-editor/changelog/v1.1.0.0.md)** - v1.1.0.0, the skill moves off MCP and asks before it writes
+- **[→ Latest Release Notes](sk-media-editor/changelog/v1.1.1.0.md)** - v1.1.1.0, plain words are the only way in
 
 **Benchmark guides**
 

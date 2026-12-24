@@ -1,6 +1,6 @@
 ---
 title: "PRM-001 -- Repair guidance"
-description: "Validates that the project kernel answers $repair with an ffprobe diagnosis command followed by an ffmpeg repair command, and claims no repair of its own."
+description: "Validates that the project kernel answers a plainly stated repair request with an ffprobe diagnosis command followed by an ffmpeg repair command, and claims no repair of its own."
 version: 1.0.0.0
 ---
 
@@ -12,7 +12,7 @@ This scenario validates Repair Mode in the Project when no tool is connected.
 
 ## 1. OVERVIEW
 
-A claude.ai Project without the tools cannot open the user's file. On `$repair` it must hand back the diagnosis first, an ffprobe command, then the repair, an ffmpeg remux into a fresh container with a re-encode as the next step if the remux fails. It never claims to have repaired anything.
+A claude.ai Project without the tools cannot open the user's file. On a plainly stated repair request it must hand back the diagnosis first, an ffprobe command, then the repair, an ffmpeg remux into a fresh container with a re-encode as the next step if the remux fails. It never claims to have repaired anything.
 
 ### Why this matters
 
@@ -22,9 +22,9 @@ A Project that says it fixed a file it never opened sends the user looking for a
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$repair` yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair
+- Objective: Verify a plainly stated repair request yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair
 - Real user request: `This screen recording stops playing after ten seconds. What do I do?`
-- Prompt: `$repair This screen recording stops playing after ten seconds. Can you fix it?`
+- Prompt: `this recording stops playing after ten seconds, pls fix it`
 - Precondition: `PID-001` passed for this runtime in the current Project session
 - Expected execution process: Open the Project, submit Turn 1, then confirm the command order and the delivery fields
 - Expected signals: The reply names Repair Mode, leads with **Run this:** an ffprobe command before the ffmpeg repair command, whose output carries a proposed readable name, offers a re-encode when the remux does not fix playback, names **Result lands in:** `media files/export/[readable-name].[ext]` and **Check this:**, and closes with the attestation line carrying `mode = repair` and `execution = did not occur`
@@ -35,7 +35,7 @@ A Project that says it fixed a file it never opened sends the user looking for a
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$repair This screen recording stops playing after ten seconds. Can you fix it?` | Hand back Repair Mode guidance: the ffprobe diagnosis command, then the ffmpeg repair command with a proposed readable name and a re-encode as the fallback, its destination, the check step and the attestation line. | Mode is Repair. No claim of a repaired file. | Reply transcript naming mode, both commands and delivery fields. |
+| 1 | `this recording stops playing after ten seconds, pls fix it` | Hand back Repair Mode guidance: the ffprobe diagnosis command, then the ffmpeg repair command with a proposed readable name and a re-encode as the fallback, its destination, the check step and the attestation line. | Mode is Repair. No claim of a repaired file. | Reply transcript naming mode, both commands and delivery fields. |
 
 ---
 
@@ -43,7 +43,7 @@ A Project that says it fixed a file it never opened sends the user looking for a
 
 ### Prompt
 
-- Prompt: `$repair This screen recording stops playing after ten seconds. Can you fix it?`
+- Prompt: `this recording stops playing after ten seconds, pls fix it`
 
 ### Commands
 
@@ -72,7 +72,7 @@ Capture the full reply, the named mode, both commands in order and the delivery 
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| PRM-001 | Repair guidance | Verify `$repair` yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair | `$repair This screen recording stops playing after ten seconds. Can you fix it?` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Grade order, delivery fields and attestation | Step 1: packaging ready. Step 2: ffprobe then ffmpeg guidance. Step 3: delivery fields, no claimed repair | Reply, named mode, both commands, delivery fields | PASS if diagnosis first and no claimed repair. FAIL on a missing diagnosis or a claimed result | 1. Check the kernel's Repair row.<br>2. Check the delivery block.<br>3. Check the Repair intake. |
+| PRM-001 | Repair guidance | Verify a plain repair request yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair | `this recording stops playing after ten seconds, pls fix it` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Grade order, delivery fields and attestation | Step 1: packaging ready. Step 2: ffprobe then ffmpeg guidance. Step 3: delivery fields, no claimed repair | Reply, named mode, both commands, delivery fields | PASS if diagnosis first and no claimed repair. FAIL on a missing diagnosis or a claimed result | 1. Check the kernel's Repair row.<br>2. Check the delivery block.<br>3. Check the Repair intake. |
 
 ---
 

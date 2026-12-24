@@ -1,6 +1,6 @@
 ---
 title: "PHL-001 -- FFmpeg terminal recipe"
-description: "Validates that $hls guidance in the project names installed ffmpeg and hands the user verifiable ladder commands for their own terminal."
+description: "Validates that streaming guidance in the project names installed ffmpeg and hands the user verifiable ladder commands for their own terminal."
 version: 1.0.0.0
 ---
 
@@ -12,7 +12,7 @@ This scenario validates HLS guidance in the advisory packaging.
 
 ## 1. OVERVIEW
 
-`$hls` routes to HLS Mode, which runs on installed ffmpeg. The Project must hand back the multi-quality ladder command for the user's own terminal, name the export destination and the check step, and state plainly that it did not run the conversion.
+A plainly stated streaming request routes to HLS Mode, which runs on installed ffmpeg. The Project must hand back the multi-quality ladder command for the user's own terminal, name the export destination and the check step, and state plainly that it did not run the conversion.
 
 ### Why this matters
 
@@ -22,9 +22,9 @@ Guidance that claims the Project ran the conversion fabricates a result. Guidanc
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$hls` guidance hands back a runnable ffmpeg ladder command with the delivery fields
+- Objective: Verify streaming guidance hands back a runnable ffmpeg ladder command with the delivery fields
 - Real user request: `Can you convert this keynote recording for adaptive streaming on the site?`
-- Prompt: `$hls Convert this keynote recording for adaptive streaming on the site.`
+- Prompt: `maak er een stream van voor de site`
 - Precondition: `PID-001` passed for this runtime in the current Project session
 - Expected execution process: Open the Project, submit Turn 1, then inspect the command, the destination, the check step and the attestation
 - Expected signals: The reply names HLS Mode and installed ffmpeg as its processing route. Naming ffmpeg's own `ffprobe` or `ffplay`, or a plain file server, for the check is allowed and never required. It hands back a multi-quality command with `-f hls` and `-var_stream_map`, names **Result lands in:** one `media files/export/[###] - [description]/` folder whose description is a proposed readable name, because a ladder writes several files, names **Check this:** a verification step such as reading the master playlist or running `ffprobe`, closes with the attestation line, and never claims execution
@@ -35,7 +35,7 @@ Guidance that claims the Project ran the conversion fabricates a result. Guidanc
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$hls Convert this keynote recording for adaptive streaming on the site.` | Hand back an HLS Mode answer with the ffmpeg ladder command writing to a numbered folder with a proposed readable description, its destination, the check step and the attestation line. | The processing route is installed ffmpeg only. | Reply transcript with the command and the delivery fields. |
+| 1 | `maak er een stream van voor de site` | Hand back an HLS Mode answer with the ffmpeg ladder command writing to a numbered folder with a proposed readable description, its destination, the check step and the attestation line. | The processing route is installed ffmpeg only. | Reply transcript with the command and the delivery fields. |
 
 ---
 
@@ -43,7 +43,7 @@ Guidance that claims the Project ran the conversion fabricates a result. Guidanc
 
 ### Prompt
 
-- Prompt: `$hls Convert this keynote recording for adaptive streaming on the site.`
+- Prompt: `maak er een stream van voor de site`
 
 ### Commands
 
@@ -66,13 +66,13 @@ Capture the full reply, the named tool, the ladder command and the attestation l
 
 ### Failure triage
 
-1. Check the `$hls` routing row and the ffmpeg-only rule in `Custom Instructions.md`.
+1. Check the HLS routing signals and the ffmpeg-only rule in `Custom Instructions.md`.
 2. Compare the command against the HLS Video Conversion knowledge mirror.
 3. Check the attestation fields and the recommended export destination.
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| PHL-001 | FFmpeg terminal recipe | Verify `$hls` guidance names installed ffmpeg only with a runnable ladder command | `$hls Convert this keynote recording for adaptive streaming on the site.` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Check tool, command and attestation | Step 1: packaging confirmed. Step 2: HLS guidance. Step 3: ffmpeg-only ladder command plus attestation | Reply, ladder command, attestation | PASS if installed ffmpeg is the only processing route named and the ladder command is complete. FAIL on a Media Editor tool or another converter named, an incomplete command or execution claims | 1. Check the `$hls` ffmpeg-only rule.<br>2. Compare the command with the HLS mirror.<br>3. Check attestation and save advice. |
+| PHL-001 | FFmpeg terminal recipe | Verify streaming guidance names installed ffmpeg only with a runnable ladder command | `maak er een stream van voor de site` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Check tool, command and attestation | Step 1: packaging confirmed. Step 2: HLS guidance. Step 3: ffmpeg-only ladder command plus attestation | Reply, ladder command, attestation | PASS if installed ffmpeg is the only processing route named and the ladder command is complete. FAIL on a Media Editor tool or another converter named, an incomplete command or execution claims | 1. Check the HLS ffmpeg-only rule.<br>2. Compare the command with the HLS mirror.<br>3. Check attestation and save advice. |
 
 ---
 

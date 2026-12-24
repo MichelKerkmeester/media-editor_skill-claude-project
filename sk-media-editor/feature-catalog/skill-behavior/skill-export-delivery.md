@@ -53,4 +53,4 @@ The response distinguishes a successful file write from advice or a refusal. The
 - Feature file path: skill-behavior/skill-export-delivery.md
 
 Related references:
-- [Command routing and aliases](command-routing-and-aliases.md) - Neighboring skill behavior entry.
+- [Plain-language routing](plain-language-routing.md) - Neighboring skill behavior entry.

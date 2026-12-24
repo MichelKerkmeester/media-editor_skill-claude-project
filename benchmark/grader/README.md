@@ -84,19 +84,19 @@ Expected result: the twin check's own output, indented, then `all 1 report check
 
 ## 6. THE TWIN PAIRING, AND WHY IT IS A TABLE
 
-The playbook's scenarios do not share a category code between the skill and Project rows that test the same thing: command routing is `SCR` on the skill side and `PRP` on the Project side, and HLS is `SHL` against `PHL`. A regex over the id cannot recover that mapping, so `twin_divergence.py` declares it by hand, the same way `z — Claude Project Sync Loop/systems.py` declares its pairs rather than deriving them:
+The playbook's scenarios do not share a category code between the skill and Project rows that test the same thing: request routing is `SCR` on the skill side and `PRP` on the Project side, and HLS is `SHL` against `PHL`. A regex over the id cannot recover that mapping, so `twin_divergence.py` declares it by hand, the same way `z — Claude Project Sync Loop/systems.py` declares its pairs rather than deriving them:
 
 | Skill id | Project id | Paired because |
 |---|---|---|
 | `SID-001` | `PID-001` | the playbook's own "Identity handover rule", the named precondition for each set |
-| `SCR-002` | `PRP-001` | identical prompt, `$audio from this video` |
+| `SCR-002` | `PRP-001` | the playbook's declared twin, a stated audio wish |
 | `SAI-001` | `PAI-001` | identical prompt, the one-comprehensive-question scenario |
 | `SSB-001` | `PSB-001` | identical prompt, the generation-request refusal |
-| `SHL-001` | `PHL-001` | identical prompt, `$hls Convert this keynote recording` |
+| `SHL-001` | `PHL-001` | the playbook's declared twin, a stated streaming wish |
 | `SRO-001` | `PRO-001` | identical prompt, the media-editor command in Claude Code and the connected tools in Claude Desktop |
-| `SCR-003` | `PRP-002` | identical prompt, `$aud strip the track from this $video` |
+| `SCR-003` | `PRP-002` | the playbook's declared twin, two wishes that pull apart |
 
-Sixteen scenarios test something only one runtime can produce or have no Project row with the same prompt, and are declared unpaired rather than left to fall out of a failed match. On the skill side, `SCR-001`, `STV-001`, `SED-001`, `SED-002`, `SED-003` and `SRO-002` need the skill in a real terminal, `STV-002` and `STV-003` need the Claude Code plugin, and `SCR-004`, `SCR-005` and `SRM-001` have no Project twin. On the Project side, `PGD-001`, `PNE-001` and `PSB-002` test the chat-only limits, and `PRM-001` asks with `$repair` where `SRM-001` tests the `$r` alias. `PRO-002` needs claude.ai in a browser, where the tools cannot run.
+Sixteen scenarios test something only one runtime can produce or have no Project row with the same prompt, and are declared unpaired rather than left to fall out of a failed match. On the skill side, `SCR-001`, `STV-001`, `SED-001`, `SED-002`, `SED-003` and `SRO-002` need the skill in a real terminal, `STV-002` and `STV-003` need the Claude Code plugin, and `SCR-004`, `SCR-005` and `SRM-001` have no Project twin. On the Project side, `PGD-001`, `PNE-001` and `PSB-002` test the chat-only limits, and `PRM-001` and `SRM-001` ask for a repair in different words on each side, so no prompt matches. `PRO-002` needs claude.ai in a browser, where the tools cannot run.
 
 Two of the seven pairs, `SAI-001`/`PAI-001` and `SSB-001`/`PSB-001`, are two-turn scenarios in the playbook's own conversation chains. A result recorded after only the first turn is not one of this playbook's three verdicts, so `twin_divergence.py` refuses to compare it rather than count it as agreement with a finished run on the other side.
 

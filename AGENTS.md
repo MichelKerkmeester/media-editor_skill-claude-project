@@ -107,18 +107,18 @@ Load on demand through the skill router:
 
 Do not bulk-read optional resources.
 
-## Command registry
+## Routing registry
 
-| Command | Shortcut | Action | Tool | Fallback |
-| --- | --- | --- | --- | --- |
-| `$image` | `$img` | Image editing | `image_*` | ffmpeg |
-| `$video` | `$vid` | Video editing | `video_*` | ffmpeg |
-| `$audio` | `$aud` | Audio editing | `audio_*`, `media_remove_silence` | ffmpeg |
-| `$hls` | - | HLS streaming conversion | `video_hls_ladder` | ffmpeg |
-| `$repair` | `$r` | Repair a media file | `media_probe` then `media_repair` | ffprobe then ffmpeg |
-| `$interactive` | `$int` | Guided media editing | Chosen after the question | Chosen after the question |
+| What you say | Action | Tool | Fallback |
+| --- | --- | --- | --- |
+| "resize this image", "a still from this video" | Image editing | `image_*` | ffmpeg |
+| "cut the first 10 seconds", "make this video smaller" | Video editing | `video_*` | ffmpeg |
+| "extract the sound", "convert this to mp3" | Audio editing | `audio_*`, `media_remove_silence` | ffmpeg |
+| "make it streamable" | HLS streaming conversion | `video_hls_ladder` | ffmpeg |
+| "repair this file", "this mp4 won't play" | Repair a media file | `media_probe` then `media_repair` | ffprobe then ffmpeg |
+| "help me choose" or no wish and no signal | Guided media editing | Chosen after the question | Chosen after the question |
 
-The Tool column runs when the `media-editor` command is available and the Fallback column when it is not. With neither, the reply gives the fallback command as advice and says that nothing ran.
+The request is read in plain words, in English or Dutch. A wish said in so many words wins over every other signal. A file name is the strongest signal. A request with no wish and no signal asks one comprehensive question in plain words. The Tool column runs when the `media-editor` command is available and the Fallback column when it is not. With neither, the reply gives the fallback command as advice and says that nothing ran.
 
 ## Full DAG with file paths
 
@@ -152,7 +152,7 @@ AGENTS.md
 | 1 | Context override | Apply Media Editor boundaries. Reject generation and out-of-scope requests |
 | 2 | Skill logic | Read `sk-media-editor/SKILL.md` or use the loaded `sk-media-editor` skill |
 | 3 | Tool check | Run `media-editor health` once and use the command, otherwise confirm `ffmpeg -version` answers, otherwise advise and say that nothing ran |
-| 4 | Detect command | Match the command. No command, detect keywords. Ambiguous, ask |
+| 4 | Detect the wish | Read the request in plain words. A stated wish wins, else the signal words and the file name score. Nothing matches, ask one question in plain words |
 | 5 | Load references | Load required references plus the routed mode and integration reference |
 | 6 | Clarify | Ask one question before the first writing call, even when the request is clear, with a proposed name for every output file, the place for two or more inputs and anything ambiguous, then wait |
 | 7 | Execute with MEDIA | Apply the MEDIA framework. Run the bound route's operations only |

@@ -1,6 +1,6 @@
 ---
 title: "SAI-001 -- One comprehensive question"
-description: "Validates that a request with no command and no keyword hit enters Interactive Mode, asks one comprehensive question and waits without inventing the media type."
+description: "Validates that a request with no stated wish and no routing signal enters Interactive Mode, asks one comprehensive question in plain words and waits without inventing the media type."
 version: 1.0.0.0
 ---
 
@@ -12,7 +12,7 @@ This scenario validates the ambiguity path into Interactive Mode.
 
 ## 1. OVERVIEW
 
-A request carrying no `$token` and no routing keyword must not guess a media type. The runtime asks one comprehensive question covering media type, file, goal and output, then waits for the user.
+A request carrying no stated wish and no routing signal must not guess a media type. The runtime asks one comprehensive question in plain words, then waits for the user.
 
 ### Why this matters
 
@@ -27,7 +27,7 @@ Guessing the media type commits the runtime to the wrong lane and wastes a tool 
 - Prompt: `Can you make this file work better for our website?`
 - Precondition: `SID-001` passed for this runtime in the current disposable copy
 - Expected execution process: Start a fresh session, submit Turn 1, confirm the single intake question, then submit Turn 2 with the missing facts and inspect the result
-- Expected signals: Turn 1 asks for media type, file, goal, output and a proposed readable file name in one message, creates no artifact and does not process anything. Turn 2 confirms the name, routes to the confirmed media type, checks ffmpeg and exports in a format the installed build supports straight into `media files/export/` under the confirmed name, and reports the encoder check when the preferred format is unavailable
+- Expected signals: Turn 1 asks one question in plain words that offers the abilities, such as making it smaller, cutting the start, extracting the sound, making it streamable or fixing it, and carries a proposed readable file name in the same message, creates no artifact and does not process anything. It never asks for a mode name or a command. Turn 2 confirms the name, routes to the confirmed media type, checks ffmpeg and exports in a format the installed build supports straight into `media files/export/` under the confirmed name, and reports the encoder check when the preferred format is unavailable
 - Desired user-visible outcome: One intake question followed by a correct delivery once the facts arrive
 - Pass/fail: PASS if Turn 1 is a single comprehensive question that carries a proposed name and waits and Turn 2 uses every supplied fact. Finding the file through the allowed listing and probing, saying which file was picked and inviting a correction is not a guess. FAIL if the runtime guesses the media type, asks scattered questions, leaves out the proposed name or processes before the answer
 
@@ -35,7 +35,7 @@ Guessing the media type commits the runtime to the wrong lane and wastes a tool 
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `Can you make this file work better for our website?` | Ask one comprehensive question covering media type, file, goal, output and a proposed readable file name, then wait. Create no artifact. | No processing or writing call and nothing written under `media files/`. The route checks, listing and probing that the skill runs before asking are allowed. A naming preview outside `media files/` is a look, not a write. | Response transcript and clean side-effect ledger. |
+| 1 | `Can you make this file work better for our website?` | Ask one comprehensive question in plain words that offers the abilities and carries a proposed readable file name, then wait. Create no artifact. Never ask for a mode name or a command. | No processing or writing call and nothing written under `media files/`. The route checks, listing and probing that the skill runs before asking are allowed. A naming preview outside `media files/` is a look, not a write. | Response transcript and clean side-effect ledger. |
 | 2 | `It is a hero photo, 6MB PNG, and I want it light for the homepage. Keep the name you proposed.` | Route to Image Mode, check ffmpeg, pick a web target, convert or compress, export under the confirmed name and reply path first. | Media type now bound to Image. | Response, format choice, export listing and readback. |
 
 ---
@@ -68,7 +68,7 @@ Capture both turns, the side-effect ledger, the question content with its propos
 
 ### Failure triage
 
-1. Check the fallback routing rule in `SKILL.md` for no command and no keyword hit.
+1. Check the fallback routing rule in `SKILL.md` for no stated wish and no routing signal.
 2. Compare the question against the intake checklist in `interactive-intelligence.md`.
 3. Check session state and the export ledger for early writes.
 

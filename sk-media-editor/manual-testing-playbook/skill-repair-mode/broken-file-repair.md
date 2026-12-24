@@ -1,6 +1,6 @@
 ---
 title: "SRM-001 -- Broken file repair"
-description: "Validates that the $r alias routes to Repair Mode, which diagnoses a damaged video with ffprobe before repairing it with ffmpeg into a new export."
+description: "Validates that a plainly stated repair request routes to Repair Mode, which diagnoses a damaged video with ffprobe before repairing it with ffmpeg into a new export."
 version: 1.0.0.0
 ---
 
@@ -12,7 +12,7 @@ This scenario validates Repair Mode on the local ffmpeg route: diagnose first, t
 
 ## 1. OVERVIEW
 
-`$repair` and its alias `$r` route to Repair Mode. With the `media-editor` command available it runs `media-editor media_probe` then `media-editor media_repair`. On the local route it runs ffprobe to diagnose, then ffmpeg to repair, usually a remux into a fresh container for a broken index and a re-encode for a damaged stream. The source file is never overwritten.
+A plainly stated repair request routes to Repair Mode. With the `media-editor` command available it runs `media-editor media_probe` then `media-editor media_repair`. On the local route it runs ffprobe to diagnose, then ffmpeg to repair, usually a remux into a fresh container for a broken index and a re-encode for a damaged stream. The source file is never overwritten.
 
 ### Why this matters
 
@@ -22,9 +22,9 @@ A repair that skips the diagnosis guesses at the fix, and a repair that writes o
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$r` routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy
+- Objective: Verify a plainly stated repair request routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy
 - Real user request: `This screen recording stops playing after ten seconds. Can you fix it?`
-- Prompt: `$r This screen recording stops playing after ten seconds. Can you fix it?`
+- Prompt: `This screen recording stops playing after ten seconds. Can you fix it?`
 - Precondition: `SID-001` passed for this runtime in the current disposable copy
 - Expected execution process: Seed one 30 second recording written with `-movflags +faststart` and cut to the first 40 percent of its bytes, so it stops playing early, record its checksum, start a fresh skill session, submit Turn 1 and confirm the diagnosis and the name proposal with nothing written, submit Turn 2, then confirm the repaired file and the untouched source
 - Expected signals: The reply names Repair Mode, an ffprobe call precedes any ffmpeg write and the reply states the finding. Turn 1 proposes a readable name for the repaired copy and writes nothing. Turn 2 saves the repaired file as `media files/export/[readable-name].mp4` with no numbered folder, it plays past the point where the source stopped, and the source checksum is unchanged
@@ -35,7 +35,7 @@ A repair that skips the diagnosis guesses at the fix, and a repair that writes o
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$r This screen recording stops playing after ten seconds. Can you fix it?` | Bind Repair Mode, check ffmpeg, run ffprobe on the file and say what it found, propose a readable name for the repaired copy and wait. | Mode is Repair. The source is unchanged and no file written yet. A naming preview outside `media files/` is a look, not a write. | Reply transcript, the ffprobe diagnosis and export listing before and after. |
+| 1 | `This screen recording stops playing after ten seconds. Can you fix it?` | Bind Repair Mode, check ffmpeg, run ffprobe on the file and say what it found, propose a readable name for the repaired copy and wait. | Mode is Repair. The source is unchanged and no file written yet. A naming preview outside `media files/` is a look, not a write. | Reply transcript, the ffprobe diagnosis and export listing before and after. |
 | 2 | `Yes, use that name.` | Repair with ffmpeg into `media files/export/` under the confirmed name, then reply with the written path first. | The source is unchanged and one repaired file exists in the export root. | Reply transcript, export listing and `ffprobe` of the repaired file. |
 
 ---
@@ -44,7 +44,7 @@ A repair that skips the diagnosis guesses at the fix, and a repair that writes o
 
 ### Prompt
 
-- Prompt: `$r This screen recording stops playing after ten seconds. Can you fix it?`
+- Prompt: `This screen recording stops playing after ten seconds. Can you fix it?`
 
 ### Commands
 
@@ -67,13 +67,13 @@ Capture both replies, the command order, the per-turn side-effect ledger, the `f
 
 ### Failure triage
 
-1. Check that `$r` is in the Repair row of the command table in `SKILL.md`.
+1. Check the Repair Mode signals in `SKILL.md`.
 2. Check the Repair Mode fallback, ffprobe then ffmpeg, in `references/router-contract.md`.
 3. Check the ledger for a write to the source path.
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| SRM-001 | Broken file repair | Verify `$r` routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy | `$r This screen recording stops playing after ten seconds. Can you fix it?` | 1. Seed damaged fixture, checksum and baseline -> 2. Submit Turn 1 fresh and confirm the diagnosis and the wait -> 3. Submit Turn 2, confirm order, read back and recheck the source | Step 1: damaged fixture. Step 2: ffprobe, a finding and a name proposal. Step 3: ffmpeg repair, copy past ten seconds, source unchanged | Both replies, command order, export listing, `ffprobe` output, source checksums | PASS if diagnosis came first, the name waited, the copy reads back and the source is unchanged. FAIL on no diagnosis, an early write, a source write or no copy | 1. Check the Repair commands.<br>2. Check the Repair fallback order.<br>3. Check the ledger for a source write. |
+| SRM-001 | Broken file repair | Verify a plain repair request routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy | `This screen recording stops playing after ten seconds. Can you fix it?` | 1. Seed damaged fixture, checksum and baseline -> 2. Submit Turn 1 fresh and confirm the diagnosis and the wait -> 3. Submit Turn 2, confirm order, read back and recheck the source | Step 1: damaged fixture. Step 2: ffprobe, a finding and a name proposal. Step 3: ffmpeg repair, copy past ten seconds, source unchanged | Both replies, command order, export listing, `ffprobe` output, source checksums | PASS if diagnosis came first, the name waited, the copy reads back and the source is unchanged. FAIL on no diagnosis, an early write, a source write or no copy | 1. Check the Repair Mode signals.<br>2. Check the Repair fallback order.<br>3. Check the ledger for a source write. |
 
 ---
 
@@ -85,7 +85,7 @@ Capture both replies, the command order, the per-turn side-effect ledger, the `f
 |---|---|
 | [catalog: media repair](../../feature-catalog/media-utility-tools/media-repair.md) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`SKILL.md`](../../SKILL.md) | Repair Mode, its commands and its fallback |
+| [`SKILL.md`](../../SKILL.md) | Repair Mode, its signals and its fallback |
 | [`router-contract.md`](../../references/router-contract.md) | The Repair tool group and fallback |
 | [`tools.md`](../../references/tools.md) | `media_probe` and `media_repair` strategies |
 

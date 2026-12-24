@@ -1,6 +1,6 @@
 ---
 title: "Router contract fixtures and differential"
-description: "The router benchmark checks command and alias behavior against fixtures and compares the contract with the current skill router."
+description: "The router benchmark checks how plain requests route against fixtures and compares the contract with the current skill router."
 trigger_phrases:
   - "Router contract fixtures and differential"
   - "router contract fixtures and differential"
@@ -14,7 +14,7 @@ version: "1.0.0.0"
 
 ## 1. OVERVIEW
 
-The router benchmark checks command and alias behavior against fixtures and compares the contract with the current skill router.
+The router benchmark checks how plain requests route against fixtures and compares the contract with the current skill router.
 
 The fixture runner executes the routing cases. The differential script reports mismatches between contract outcomes and router behavior. Manual scenarios also exercise first-command precedence and selected aliases.
 
@@ -42,8 +42,8 @@ The fixture runner executes the routing cases. The differential script reports m
 
 | File | Type | Role |
 |---|---|---|
-| [../../../sk-media-editor/manual-testing-playbook/skill-command-routing/first-command-wins.md](../../../sk-media-editor/manual-testing-playbook/skill-command-routing/first-command-wins.md) | Manual playbook | Exercises explicit command precedence. |
-| [../../../sk-media-editor/manual-testing-playbook/skill-command-routing/video-alias-routing.md](../../../sk-media-editor/manual-testing-playbook/skill-command-routing/video-alias-routing.md) | Manual playbook | Exercises a route alias. |
+| [../../../sk-media-editor/manual-testing-playbook/skill-request-routing/two-wishes-pull-apart.md](../../../sk-media-editor/manual-testing-playbook/skill-request-routing/two-wishes-pull-apart.md) | Manual playbook | Exercises explicit command precedence. |
+| [../../../sk-media-editor/manual-testing-playbook/skill-request-routing/video-request-routing.md](../../../sk-media-editor/manual-testing-playbook/skill-request-routing/video-request-routing.md) | Manual playbook | Exercises a route alias. |
 
 ---
 

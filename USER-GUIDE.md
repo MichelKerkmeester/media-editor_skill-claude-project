@@ -112,17 +112,17 @@ Create the Project as in step 6 of the Claude Desktop setup. No local tool can r
 
 ## 3. THE EASIEST WAY: ASK CLAUDE
 
-Open Claude in the media folder and say what you want. Claude reads `AGENTS.md`, picks a mode and runs the tools. Start with a mode command, or write it in plain words and let the router pick.
+Open Claude in the media folder and say what you want in plain words, in English or Dutch. For example: `make hero.png smaller`, `cut the first 10 seconds of talk.mp4` or just `make it smaller`. Claude reads `AGENTS.md`, works out the rest and asks one question when it must.
 
 - `Resize photo.jpg in media files/import to 800 pixels wide as WebP.` resizes one photo
-- `$image make CleanShot 2026-10-03 at 16.46.54.png a WebP for the website` converts a screenshot and proposes a name
+- `Make CleanShot 2026-10-03 at 16.46.54.png a WebP for the website` converts a screenshot and proposes a name
 - `compress this video for email` routes to Video
-- `$audio from this video file` pulls the audio out of a video
-- `turn this into adaptive streaming` builds a streaming ladder, with `$hls` as the exact command
-- `the file is corrupted, please recover it` routes to Repair, with `$repair` as the exact command
+- `extract the audio from this video file` pulls the audio out of a video
+- `turn this into adaptive streaming` builds a streaming ladder
+- `the file is corrupted, please recover it` asks for a repair
 - `save it as hero-800.webp` names the result yourself, and then Claude does not ask
 
-The commands are `$image`, `$video`, `$audio`, `$hls`, `$repair` and `$interactive`. A command wins over every keyword, and with two commands the first one in the text wins. With no command and no keyword, Claude asks one question and waits. The command table is in the [README](./README.md#7--modes-and-routing).
+A wish said in so many words wins over every other signal. A file name is the strongest hint. With two wishes the earliest one wins. When nothing matches, Claude asks one question in plain words and waits. The table of what you say and what you get is in the [README](./README.md#7--modes-and-routing).
 
 Claude edits, converts, compresses and streams media that already exists. It does not generate a new image, video or clip from a prompt.
 
@@ -153,8 +153,8 @@ Before it writes, Claude looks at the content and proposes a plain name such as 
    It should print:
 
    ```text
-   PASSED 22/22 fixtures
-   PASSED 132/132 differential checks (22 inputs x 6 host states, 11 commands, 6 modes in parity)
+   PASSED 115/115 fixtures
+   PASSED 690/690 differential checks (115 inputs x 6 host states, 16 wish patterns, 6 modes in parity)
    ```
 
 The router check covers routing only. Step 2 is the real test.
@@ -166,7 +166,7 @@ The router check covers routing only. Step 2 is the real test.
 1. Pull the newest files, or download the matching file from the [latest release](https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/releases/latest).
 2. Rebuild what you use. Run `npm run bundle` in `runtime` for the extension, `npm run plugin` for the Claude Code plugin, or `npm run build` for the standalone command. Then reinstall the extension and start a new chat.
 3. Run the checks in section 5 again.
-4. Read the newest file in `sk-media-editor/changelog/` to see what changed. The latest is `v1.1.0.0.md`.
+4. Read the newest file in `sk-media-editor/changelog/` to see what changed. The latest is `v1.1.1.0.md`.
 5. If you use a Project, replace its custom instructions with the new `claude project/Custom Instructions.md` and re-upload every changed file in `claude project/knowledge/` under the same filename.
 
 ---
@@ -184,16 +184,16 @@ The router check covers routing only. Step 2 is the real test.
 | The install fails or the tools never start | The file does not match your computer | Check the table in section 2 and install the matching file |
 | A result cannot be edited again | The output folder is not inside a listed folder | Set **Output folder** to `media files/export`, inside your listed `media files` folder |
 | Claude says it cannot rename a file | The extension or plugin predates `media_rename` | Rebuild with `npm run bundle` or `npm run plugin`, reinstall and start a new chat |
-| The request routed to the wrong mode | A keyword outscored the one you meant | Add the exact command, such as `$video`. To see a route, run `python3 benchmark/router/route_contract.py "<request>"` |
+| The request routed to the wrong mode | Another reading of your words scored higher | Say what you want more plainly, such as naming the file or the result. To see a route, run `python3 benchmark/router/route_contract.py "<request>"` |
 | A long transcode looks stuck | Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds by default | Split or trim the file, or raise `MEDIA_EDITOR_TIMEOUT_SECONDS` |
-| `PROCESS_FAILED` | The input may be damaged | Ask Claude to run `media_probe` on it, and send a damaged file to `$repair` |
+| `PROCESS_FAILED` | The input may be damaged | Ask Claude to run `media_probe` on it, and ask Claude to repair a damaged file |
 
 ---
 
 ## 8. RELATED RESOURCES
 
 - [README.md](./README.md): what the Media Editor is, how it routes and its 40 tools
-- [AGENTS.md](./AGENTS.md): the entry point, export protocol and command registry your agent follows
+- [AGENTS.md](./AGENTS.md): the entry point, export protocol and routing registry your agent follows
 - [INSTALL-GUIDE.md](./INSTALL-GUIDE.md): Building the extension, the Claude Code plugin, the standalone command for any terminal agent and a manual ffmpeg install
 - [claude project/README.md](./claude%20project/README.md): What the Media Editor Project contains and how to update it
 - [runtime/README.md](./runtime/README.md): The server behind the tools, its 40 tools and settings

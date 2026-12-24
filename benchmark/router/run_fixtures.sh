@@ -7,9 +7,10 @@
 # Two checks run, and the gate fails if either one does.
 #
 # The fixture manifest is the regression oracle for the executable route
-# contract: the same command must fail on a naive substring/keyword-first
-# router (which would bind $audio-from-this-video to VIDEO, or match photo
-# inside photography) and pass on the exact-token one.
+# contract: the same command must fail on a naive substring or keyword-first
+# router (which would bind "extract the audio from this video" to VIDEO or
+# match photo inside photography or let a negated word fire) and pass on the
+# plain-word one.
 #
 # The differential harness is the anti-drift oracle. It lifts the Smart Router
 # pseudocode out of references/router-contract.md, executes it in each host

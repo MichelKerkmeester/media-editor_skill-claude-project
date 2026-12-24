@@ -3,10 +3,10 @@ name: sk-media-editor
 description: "Use to convert, compress, resize, crop, trim, transcode or stream existing images, video and audio, instead of cwebp or ffmpeg."
 when_to_use: "Any request to convert, compress, resize, crop, trim, transcode, extract audio from or stream existing image, video or audio files, such as convert these PNGs to webp. Use this skill instead of running cwebp, ffmpeg, sips or ImageMagick directly, because it asks for file names and a folder before writing anything. It runs the media-editor command, otherwise local ffmpeg."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
-version: 1.1.0.0
+version: 1.1.1.0
 ---
 
-<!-- Keywords: media-editor, image-editing, video-editing, audio-editing, hls-streaming, ffmpeg, ffprobe, export-first, $image, $video, $audio, $hls, $repair, $interactive, resize this image, compress this video, extract the audio, make this video stream -->
+<!-- Keywords: media-editor, image-editing, video-editing, audio-editing, hls-streaming, ffmpeg, ffprobe, export-first, resize this image, compress this video, extract the audio, make this video stream, make hero.png smaller, cut the first 10 seconds -->
 
 # Media Editor
 
@@ -40,14 +40,16 @@ Use this skill when the request asks to edit, optimize or convert existing media
 - Repair or diagnose a broken media file
 - Batch-process a folder of images with consistent settings
 
-### Command triggers
+### Stated wishes
 
-- `$image` and `$img` route to Image Mode: the `image_*` tools, else ffmpeg, with the image operations reference
-- `$video` and `$vid` route to Video Mode: the `video_*` tools, else ffmpeg, with the video and audio operations reference
-- `$audio` and `$aud` route to Audio Mode: the `audio_*` tools and `media_remove_silence`, else ffmpeg, with the video and audio operations reference
-- `$hls` routes to HLS Mode: `video_hls_ladder`, else ffmpeg, with the HLS conversion asset
-- `$repair` and `$r` route to Repair Mode: `media_probe` then `media_repair`, else ffprobe diagnosis then ffmpeg repair
-- `$interactive` and `$int` route to Interactive Mode
+A wish said in so many words routes to its mode outright, in English or Dutch:
+
+- "resize this image", "a still from this video" route to Image Mode: the `image_*` tools, else ffmpeg, with the image operations reference
+- "cut the first 10 seconds", "make this video smaller" route to Video Mode: the `video_*` tools, else ffmpeg, with the video and audio operations reference
+- "extract the sound", "convert this to mp3" route to Audio Mode: the `audio_*` tools and `media_remove_silence`, else ffmpeg, with the video and audio operations reference
+- "make it streamable" routes to HLS Mode: `video_hls_ladder`, else ffmpeg, with the HLS conversion asset
+- "repair this file", "this mp4 won't play" route to Repair Mode: `media_probe` then `media_repair`, else ffprobe diagnosis then ffmpeg repair
+- "help me choose" or a request with no wish and no signal routes to Interactive Mode
 
 ### Natural-language triggers
 
@@ -73,7 +75,7 @@ Refuse or reframe those requests into supported media editing operations when us
 
 ## 2. SMART ROUTING
 
-These rules summarize the router in `references/router-contract.md`: exact `$token` commands win over word-boundary keyword scoring, one primary mode loads one resource lane, and a request with no command and no keyword hit asks one comprehensive question.
+These rules summarize the router in `references/router-contract.md`: a wish said in so many words wins over word-boundary signal scoring, one primary mode loads one resource lane and a request with no wish and no signal asks one comprehensive question in plain words. The request is read in plain words, in English or Dutch, matched on word boundaries with their common inflections. File names are the strongest signal a user gives. A stated wish outranks the file and the topic. A negated word switches nothing on. The patterns are the floor, not the ceiling: when the sentence clearly means something the patterns miss, follow the meaning and keep every hard rule. Two wishes that pull against each other never produce a question about modes: the earliest wish or the highest score takes the normal default and the reply names it.
 
 Every operation takes the first route that is available: the `media-editor` command, then locally installed ffmpeg, then advice with the exact command when neither can run.
 
@@ -88,7 +90,7 @@ Read [`ROUTER.md`](./ROUTER.md) before selecting skill-local resources, and open
 MEDIA is the single thinking system: Measure, Evaluate, Decide, Implement, Analyze. Full systematic analysis stays internal, concise progress shows externally.
 
 ```text
-STEP 1: Detect command or media type
+STEP 1: Read the request in plain words and detect the wish or the media type
 STEP 2: Check the route: `media-editor health`, otherwise `ffmpeg -version`, otherwise advise and say that nothing ran
 STEP 3: Measure the source media and the target use case
 STEP 4: Evaluate format and quality options, select the optimal balance
@@ -127,14 +129,14 @@ Never promise a capability the route cannot deliver. An encoder or filter that t
 
 ### Operating modes
 
-| Mode | Command | Media Editor tools | Local fallback | Use when |
+| Mode | Reads | Media Editor tools | Local fallback | Use when |
 | --- | --- | --- | --- | --- |
-| Interactive | default, `$int` | Chosen after the question | Chosen after the question | Guided discovery for ambiguous requests |
-| Image | `$image` / `$img` | `image_*` | ffmpeg | Resize, convert, compress, crop, rotate |
-| Video | `$video` / `$vid` | `video_*` | ffmpeg | Transcode, trim, overlay, concatenate |
-| Audio | `$audio` / `$aud` | `audio_*`, `media_remove_silence` | ffmpeg | Extract, convert, normalize, remove silence |
-| HLS | `$hls` | `video_hls_ladder` | ffmpeg | Multi-quality adaptive streaming |
-| Repair | `$repair` / `$r` | `media_probe` then `media_repair` | ffprobe then ffmpeg | Diagnose and fix a broken media file |
+| Interactive | default, a request with no wish and no signal | Chosen after the question | Chosen after the question | Guided discovery for ambiguous requests |
+| Image | a stated image wish, image words, image file names | `image_*` | ffmpeg | Resize, convert, compress, crop, rotate |
+| Video | a stated video wish, video words, video file names | `video_*` | ffmpeg | Transcode, trim, overlay, concatenate |
+| Audio | a stated audio wish, audio words, audio file names | `audio_*`, `media_remove_silence` | ffmpeg | Extract, convert, normalize, remove silence |
+| HLS | a stated streaming wish, streaming words, `.m3u8` | `video_hls_ladder` | ffmpeg | Multi-quality adaptive streaming |
+| Repair | a stated repair wish, problem words | `media_probe` then `media_repair` | ffprobe then ffmpeg | Diagnose and fix a broken media file |
 
 With the command available each mode runs its tools through it, and `references/tools.md` lists every tool with its parameters. Without it each mode runs its local fallback. Audio trim, loudness normalization and CRF compression have no tool yet, so they always run on ffmpeg, or as advice when ffmpeg is missing too.
 
@@ -226,7 +228,7 @@ Export is blocking. Save every processed result to `media files/export/` before 
 ### Routing checks
 
 - Correct mode selected: image, video, audio, hls, repair or interactive
-- Explicit commands override natural-language scoring
+- A stated wish overrides the signal scoring
 - Route checked before any operation: `media-editor health`, otherwise `ffmpeg -version`
 - Mode reference and matching integration reference loaded, bulk reads avoided
 - Ambiguous requests enter Interactive Mode with one comprehensive question

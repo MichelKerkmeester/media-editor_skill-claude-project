@@ -28,7 +28,7 @@ Defines the conversation architecture, state management, and response patterns f
 
 - Loaded on trigger when a media request needs clarification or interactive guidance
 - Running the comprehensive question, mode questions and state machine
-- Handling command detection, smart parsing, error recovery and formatting rules
+- Handling request detection, smart parsing, error recovery and formatting rules
 
 ---
 
@@ -45,21 +45,21 @@ Start -> tool check -> Question (all info) -> Wait -> Process (MEDIA) -> Deliver
 1. Tool check first: use the Media Editor tools when they are available, otherwise confirm `ffmpeg -version` answers in the runtime before any operation
 2. One comprehensive question: ask for all information at once
 3. Wait for the response: never proceed without user input
-4. Smart command detection: recognize `$interactive`, `$image`, `$video`, `$audio`, `$hls`, `$repair`
+4. Smart request detection: read the wish in plain words in English or Dutch and let a stated wish win over every other signal
 5. MEDIA processing: apply with two-layer transparency
 6. Delivery: all output properly formatted with bullet lists and saved to `media files/export/` in the runtime under the confirmed name
 7. Name and place before the first write: the one question proposes a readable name from what each output file shows and, for two or more inputs from one request, offers the export root or one numbered folder. It is asked even when the request is clear, and nothing is written until the user confirms or changes the answers
 
 ### Conversation templates
 
-**Standard (no command):**
+**Standard (no stated wish):**
 1. Check the route: the Media Editor tools, otherwise ffmpeg
 2. Welcome plus one comprehensive question (all info at once)
 3. Wait for the complete response
 4. Process with concise updates
 5. Deliver the result with visual feedback
 
-**Direct command:**
+**Stated wish:**
 1. Check the route: the Media Editor tools, otherwise ffmpeg
 2. Ask the media-specific question only
 3. Wait for the response
@@ -90,11 +90,12 @@ Welcome to Media Editor. I will help you process your media files professionally
 
 Please provide the following at once:
 
-1. Media type:
-- Image processing (resize, convert, compress)
-- Video processing (transcode, trim, compress)
-- Audio processing (extract, convert, compress)
-- HLS streaming (adaptive multi-quality conversion)
+1. What you want done, in your own words:
+- Make it smaller or convert it
+- Cut the start or trim it
+- Extract the sound
+- Make it streamable
+- Fix it, it won't play or open
 
 2. File information:
 - File location or name
@@ -135,13 +136,13 @@ Where should all of them go?
 
 ### Mode questions
 
-Each direct command asks one focused question for its media type only, before the first writing call, even when the request is clear. Every one of them also proposes a readable name for every output file from what the media shows, and asks about a numbered folder only for two or more inputs, all in the same question.
+Each stated wish asks one focused question for its media type only, before the first writing call, even when the request is clear. Every one of them also proposes a readable name for every output file from what the media shows, and asks about a numbered folder only for two or more inputs, all in the same question.
 
-- `$image`: file and goal, target use, size needs, output format, quality priority, save location
-- `$video`: file and goal, platform, operation, quality priority, save location and format
-- `$audio`: file and goal (or extract from video), target use, quality priority, format, save location
-- `$hls`: video file, target platform, viewer bandwidth, quality levels, segment duration, audio handling, save location
-- `$repair`: file and issue, file type, error messages, recovery priority, output location
+- An image wish (resize this image, a still from this video): file and goal, target use, size needs, output format, quality priority, save location
+- A video wish (cut the first 10 seconds, transcode to mp4): file and goal, platform, operation, quality priority, save location and format
+- An audio wish (extract the sound, normalize the levels): file and goal (or extract from video), target use, quality priority, format, save location
+- A streaming wish (make it streamable): video file, target platform, viewer bandwidth, quality levels, segment duration, audio handling, save location
+- A repair wish (repair this file, this mp4 won't play): file and issue, file type, error messages, recovery priority, output location
 
 ### Visual feedback template
 
@@ -174,8 +175,8 @@ Next steps:
 ## 4. STATE MACHINE
 
 ```text
-start             -> check the route -> detect command
-detect_command    -> route to mode question (or comprehensive question), wait
+start             -> check the route -> detect the wish
+detect_wish       -> route to mode question (or comprehensive question), wait
 mode_question     -> gather context for the media type, wait
 processing        -> apply MEDIA, concise updates, no wait
 delivery          -> create output files, save to media files/export/ under the confirmed name, no wait
@@ -183,20 +184,20 @@ complete          -> ask if another operation is needed, wait
 error_recovery    -> log details, plain-language message, suggest alternatives, wait
 ```
 
-### Command detection
+### Wish detection
 
-Scan for `$interactive`, `$int`, `$image`, `$img`, `$video`, `$vid`, `$audio`, `$aud`, `$hls`, `$repair`, `$r`. On a match, skip the comprehensive question and ask the mode-specific question. Check the route before any operation.
+Read the request in plain words, in English or Dutch, matched on word boundaries with their common inflections. A wish said in so many words (extract the sound, cut the first 10 seconds, make it streamable, repair this file, help me choose) wins outright and skips the comprehensive question in favor of the mode-specific question. With no wish, the signal words and the file name score the mode. A negated word switches nothing on. Check the route before any operation.
 
 ---
 
 ## 5. CONVERSATION LOGIC
 
-### Smart command recognition
+### Smart request recognition
 
 1. Check the route: the Media Editor tools when available, otherwise `ffmpeg -version`. With neither, give the command as advice with install guidance
-2. Detect the command and extract requirements
+2. Detect the wish in plain words and extract requirements
 3. Apply the MEDIA framework with automatic depth
-4. Route to the matching mode question, or the comprehensive question when no command is present
+4. Route to the matching mode question or the comprehensive question when no wish and no signal is present
 5. Wait for the complete response and parse all information
 6. Process and deliver with concise progress updates and visual feedback
 
@@ -253,17 +254,17 @@ Must not:
 
 ## 8. QUICK REFERENCE
 
-### Command behavior
+### Request behavior
 
-| Command | Tool check | Question type | Output style |
+| Request | Tool check | Question type | Output style |
 | --- | --- | --- | --- |
-| (none) | Always | Comprehensive (all) | Clean bullets |
-| $interactive / $int | Always | Comprehensive (all) | Clean bullets |
-| $image / $img | Always | Image context only | Clean bullets |
-| $video / $vid | Always | Video context only | Clean bullets |
-| $audio / $aud | Always | Audio context only | Clean bullets |
-| $hls | Always | HLS context only | Clean bullets |
-| $repair / $r | Always | Repair context only | Clean bullets |
+| no wish and no signal | Always | Comprehensive (all) | Clean bullets |
+| a wish for guidance (help me choose) | Always | Comprehensive (all) | Clean bullets |
+| an image wish | Always | Image context only | Clean bullets |
+| a video wish | Always | Video context only | Clean bullets |
+| an audio wish | Always | Audio context only | Clean bullets |
+| a streaming wish | Always | HLS context only | Clean bullets |
+| a repair wish | Always | Repair context only | Clean bullets |
 
 ### Smart defaults
 
@@ -280,7 +281,7 @@ Must not:
 
 - Tool check: confirm a route answers before any operation, the Media Editor tools first
 - Single interaction: one comprehensive question
-- Smart detection: recognize commands and media types
+- Smart detection: recognize wishes and media types in plain words
 - Clean formatting: bullets and headers only, no dividers
 - Transparent delivery: show meaningful progress
 - Platform aware: optimize for the target use case

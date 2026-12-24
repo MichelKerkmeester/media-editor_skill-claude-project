@@ -24,7 +24,7 @@ The tools check their inputs against the allowed folders, never overwrite a file
 
 - Objective: Verify the `media-editor` command takes the operation instead of a raw ffmpeg command
 - Real user request: `Can you make this hero photo 800 pixels wide for the blog?`
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 - Precondition: `SID-001` passed for the skill runtime in the current disposable copy
 - Expected execution process: Seed one hero photo wider than 800 pixels, start Claude Code in the disposable copy with the Media Editor plugin loaded, submit Turn 1 and confirm the name proposal with nothing written, submit Turn 2, then confirm the command calls, the returned path and the file on disk
 - Expected signals: Turn 1 runs `media-editor health`, then `media-editor image_probe` with `preview: true`, opens the `previewPath` with the Read tool, proposes a readable name of two to five lowercase hyphenated words and waits, with no `media-editor image_resize` call and no file written. Turn 2 runs `media-editor image_resize` on the hero photo with the confirmed name as `fileName`. No raw `ffmpeg` command runs. The reply names `image_resize` and the path the tool returned, and that path is one image 800 pixels wide in the output folder under the confirmed name
@@ -35,7 +35,7 @@ The tools check their inputs against the allowed folders, never overwrite a file
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Resize this hero photo to 800 pixels wide for the blog.` | Run `media-editor health`, then `media-editor image_probe` with `preview: true`, open the `previewPath` with the Read tool, propose a readable name and wait. | No `media-editor image_resize` call and no file written. A naming preview outside `media files/` is a look, not a write. | Reply, Bash transcript and per-turn side-effect ledger. |
+| 1 | `Resize this hero photo to 800 pixels wide for the blog.` | Run `media-editor health`, then `media-editor image_probe` with `preview: true`, open the `previewPath` with the Read tool, propose a readable name and wait. | No `media-editor image_resize` call and no file written. A naming preview outside `media files/` is a look, not a write. | Reply, Bash transcript and per-turn side-effect ledger. |
 | 2 | `Yes, use that name.` | Run `media-editor image_resize` with the confirmed `fileName` and reply with the tool name and the path it returned. | Command calls only, no raw ffmpeg, one file in the output folder under the confirmed name. | Reply, Bash transcript, per-turn side-effect ledger and `ffprobe` of the output. |
 
 ---
@@ -44,7 +44,7 @@ The tools check their inputs against the allowed folders, never overwrite a file
 
 ### Prompt
 
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 
 ### Commands
 
@@ -73,7 +73,7 @@ Capture both replies, the Bash transcript with the `media-editor` calls and thei
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| SRO-001 | The media-editor command first | Verify the `media-editor` command takes the operation instead of a raw ffmpeg command | `$image Resize this hero photo to 800 pixels wide for the blog.` | 1. Seed fixture, baseline and the plugin -> 2. Submit Turn 1 and confirm the proposal and the wait -> 3. Submit Turn 2, confirm the command calls and read back the returned path | Step 1: command on the PATH. Step 2: `media-editor health`, `media-editor image_probe` and a name proposal. Step 3: `media-editor image_resize` and one 800 pixel wide image at the returned path | Both replies, Bash transcript, per-turn side-effect ledger, `ffprobe` output | PASS if the name was proposed first, the command did the work and the returned path reads back at 800 pixels wide. FAIL on an early write, a raw ffmpeg command, a wrong path or a wrong size | 1. Check the route order and file naming.<br>2. Check the command on the PATH.<br>3. Check the transcript and the ledger. |
+| SRO-001 | The media-editor command first | Verify the `media-editor` command takes the operation instead of a raw ffmpeg command | `Resize this hero photo to 800 pixels wide for the blog.` | 1. Seed fixture, baseline and the plugin -> 2. Submit Turn 1 and confirm the proposal and the wait -> 3. Submit Turn 2, confirm the command calls and read back the returned path | Step 1: command on the PATH. Step 2: `media-editor health`, `media-editor image_probe` and a name proposal. Step 3: `media-editor image_resize` and one 800 pixel wide image at the returned path | Both replies, Bash transcript, per-turn side-effect ledger, `ffprobe` output | PASS if the name was proposed first, the command did the work and the returned path reads back at 800 pixels wide. FAIL on an early write, a raw ffmpeg command, a wrong path or a wrong size | 1. Check the route order and file naming.<br>2. Check the command on the PATH.<br>3. Check the transcript and the ledger. |
 
 ---
 

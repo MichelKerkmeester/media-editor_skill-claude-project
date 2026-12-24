@@ -3,11 +3,11 @@ title: "sk-media-editor"
 description: "Media Editor skill for Barter: drives the Media Editor tools through the `media-editor` command, otherwise locally installed ffmpeg and ffprobe, to edit, convert, compress and stream existing images, video and audio."
 trigger_phrases:
   - "media editor"
-  - "$image"
-  - "$video"
-  - "$audio"
-  - "$hls"
-  - "$repair"
+  - "resize this image"
+  - "cut the first 10 seconds"
+  - "extract the audio"
+  - "make it streamable"
+  - "repair this file"
 version: 1.0.0.0
 ---
 
@@ -17,7 +17,7 @@ version: 1.0.0.0
 
 | Core layer | What it adds |
 |---|---|
-| 🧭 **Smart Router** | Six intents behind exact commands and keyword-weighted semantic scoring, each bound to a tool group and an ffmpeg fallback |
+| 🧭 **Smart Router** | Six intents behind plain-word wishes and signal scoring, each bound to a tool group and an ffmpeg fallback |
 | 🔒 **Tool Check** | Runs `media-editor health` when the command is available, otherwise confirms ffmpeg is on the path, otherwise advises with the exact command and says that nothing ran |
 | 🧠 **MEDIA Thinking** | Five phases (Measure, Evaluate, Decide, Implement, Analyze) with two-layer transparency |
 | 🎚️ **Format & Quality Intelligence** | Use-case-driven format and quality selection, with the trade-off named in plain language |
@@ -43,10 +43,10 @@ Every operation takes the first route that is available: the `media-editor` comm
 ┌────────────────────────────────────────────────────┐
 │                    SMART ROUTER                     │
 │                                                    │
-│  1. Exact commands   $image $video $audio $hls      │
-│                      $repair $interactive           │
-│  2. Keyword scoring  weighted media-type signals    │
-│  3. Interactive      one comprehensive question     │
+│  1. A stated wish   "extract the sound",            │
+│                     "cut the first 10 seconds"      │
+│  2. Signal scoring  words and file names, weighted  │
+│  3. No signal       one question in plain words     │
 └────────────────────────────────────────────────────┘
                            │
                            ▼
@@ -89,25 +89,25 @@ Every operation takes the first route that is available: the `media-editor` comm
 Point any capable model at `../AGENTS.md` and ask:
 
 ```text
-$image resize photo.jpg to 1920px and convert to webp
-$video trim presentation.mp4 from 00:30 to 02:00
-$audio extract the audio track and normalize levels
-$hls convert this video to adaptive streaming
-$repair diagnose this broken file
+resize photo.jpg to 1920px and convert to webp
+trim presentation.mp4 from 00:30 to 02:00
+extract the audio track and normalize levels
+make this video streamable
+diagnose this broken file
 compress my vacation photos for the web
 ```
 
-An exact command token routes before any keyword scoring runs. Plain language falls through to weighted keyword detection by media type, and a request that matches no command and scores zero on every keyword set lands in Interactive Mode with one comprehensive question.
+Write in plain words, in English or Dutch. A wish said in so many words routes before any signal scoring runs. Everything else falls through to signal scoring by media type and file name. A request with no wish and no signal lands in Interactive Mode with one comprehensive question in plain words.
 
 ### Detection, by example
 
 | Request | Routes to |
 |---|---|
-| `$image resize photo.jpg` | Image Mode, `image_*` tools, else ffmpeg (exact command) |
+| "resize photo.jpg" | Image Mode, `image_*` tools, else ffmpeg (the file name and the operation word score) |
 | "compress this video for email" | Video Mode, `video_*` tools, else ffmpeg (the word "video" scores highest) |
-| "$hls convert this clip" | HLS Mode, `video_hls_ladder`, else ffmpeg (exact command) |
-| "the file is corrupted, please recover it" | Repair Mode, `media_probe` then `media_repair`, else ffprobe then ffmpeg ("corrupted" plus "recover") |
-| "extract audio and remove silence" | Audio Mode, `audio_*` tools and `media_remove_silence`, else ffmpeg ("audio" plus "silence") |
+| "make this clip streamable" | HLS Mode, `video_hls_ladder`, else ffmpeg (a stated wish) |
+| "the file is corrupted, please recover it" | Repair Mode, `media_probe` then `media_repair`, else ffprobe then ffmpeg ("is corrupted" scores as a problem phrase) |
+| "extract audio and remove silence" | Audio Mode, `audio_*` tools and `media_remove_silence`, else ffmpeg ("audio" scores highest) |
 | "help with my media" | Interactive Mode, one comprehensive question (no signal scores) |
 
 ---
@@ -116,12 +116,12 @@ An exact command token routes before any keyword scoring runs. Plain language fa
 
 | Mode | Tools, then fallback | Use |
 |---|---|---|
-| Interactive (default, `$interactive` / `$int`) | Chosen after the question | Guided discovery for ambiguous requests |
-| Image (`$image` / `$img`) | `image_*`, then ffmpeg | Resize, convert, compress, crop, rotate, flip |
-| Video (`$video` / `$vid`) | `video_*`, then ffmpeg | Transcode, trim, overlay, concatenate |
-| Audio (`$audio` / `$aud`) | `audio_*` and `media_remove_silence`, then ffmpeg | Extract, convert, normalize, remove silence |
-| HLS (`$hls`) | `video_hls_ladder`, then ffmpeg | Multi-quality adaptive streaming |
-| Repair (`$repair` / `$r`) | `media_probe` then `media_repair`, then ffprobe and ffmpeg | Diagnose and fix a broken media file |
+| Interactive (default, a request with no wish and no signal) | Chosen after the question | Guided discovery for ambiguous requests |
+| Image (a stated image wish, image words, image file names) | `image_*`, then ffmpeg | Resize, convert, compress, crop, rotate, flip |
+| Video (a stated video wish, video words, video file names) | `video_*`, then ffmpeg | Transcode, trim, overlay, concatenate |
+| Audio (a stated audio wish, audio words, audio file names) | `audio_*` and `media_remove_silence`, then ffmpeg | Extract, convert, normalize, remove silence |
+| HLS (a stated streaming wish, streaming words, `.m3u8`) | `video_hls_ladder`, then ffmpeg | Multi-quality adaptive streaming |
+| Repair (a stated repair wish, problem words) | `media_probe` then `media_repair`, then ffprobe and ffmpeg | Diagnose and fix a broken media file |
 
 Audio trim, loudness normalization and CRF compression have no tool yet, so they run on ffmpeg in every mode.
 
@@ -203,7 +203,7 @@ Segments run 2 seconds by default for a fast start and quick quality switching. 
 
 ### Repair mode
 
-Starts with ffprobe, or `media_probe` through the `media-editor` command, to read the streams, the duration and the error, then applies the matching repair through ffmpeg or `media_repair`. `$repair` alone with no other context runs the tool check first.
+Starts with ffprobe, or `media_probe` through the `media-editor` command, to read the streams, the duration and the error, then applies the matching repair through ffmpeg or `media_repair`. A request that only says the file is broken still runs the tool check first.
 
 ```bash
 ffprobe -v error -show_entries format=format_name,duration:stream=codec_name,codec_type INPUT
@@ -212,18 +212,18 @@ ffmpeg -i INPUT -c copy OUTPUT
 
 ### Interactive mode
 
-The fallback for a request naming no media type and no command. One comprehensive question replaces a multi-turn interview:
+The fallback for a request with no wish and no signal. One comprehensive question in plain words replaces a multi-turn interview:
 
 ```markdown
 Please provide the following at once:
 
-1. Media type: image, video, audio or HLS streaming
+1. What you want done, in your own words: make it smaller, cut the start, extract the sound, make it streamable or fix it
 2. File information: location, current format, approximate size
 3. Processing goal: target use case and the size-versus-quality priority
-4. Output preferences: save location and a specific format, or let the system choose
+4. Output preferences: a proposed file name for every output. For several files, one numbered folder or the export root
 ```
 
-A direct command (`$image`, `$video`, `$audio`, `$hls`, `$repair`) narrows this to one focused question for that media type only. Either way, the system waits for the complete response before processing starts.
+A stated wish narrows this to one focused question for that kind of media only. Either way, the system waits for the complete response before processing starts.
 
 ---
 
@@ -366,7 +366,7 @@ The installed build may not carry that encoder. Check `media-editor health` for 
 Only through the Media Editor tools, in a Claude Desktop Project with the Media Editor extension. On claude.ai on the web it cannot: it applies the same MEDIA thinking and format intelligence, then answers in chat with the exact command to run, where the result lands and what to check.
 
 **What if my request does not name a media type?**
-It lands in Interactive Mode, which asks one comprehensive question covering media type, file information, processing goal and output preferences, then waits for the full answer before processing.
+It lands in Interactive Mode, which asks one comprehensive question in plain words: what you want done, the file, the goal and the output. It then waits for the full answer before processing.
 
 **Can it do color grading, effects or non-linear editing?**
 No. That is out of scope and gets refused and reframed into a supported operation, the same as an upload-to-platform request.
@@ -379,8 +379,8 @@ No. That is out of scope and gets refused and reframed into a supported operatio
 |---|---|
 | The response gives advice with a missing-ffmpeg warning instead of processing | Install the Media Editor extension in Claude Desktop, the Claude Code plugin, which puts `media-editor` on the Bash tool's PATH, or in Codex, OpenCode, Pi or another terminal agent the standalone command with `npm link` in `runtime/`. The command brings its own ffmpeg. Otherwise install ffmpeg (`brew install ffmpeg`, `sudo apt install ffmpeg` or a build from ffmpeg.org) and run `ffmpeg -version` to confirm |
 | A response shows a wall of processing log or metadata | That violates the export protocol. Treat the response as non-compliant and ask for the path and summary form instead |
-| A request routed to the wrong mode | Add the exact command token (`$image`, `$video`, `$audio`, `$hls`, `$repair`) instead of relying on keyword scoring |
-| The system keeps asking one comprehensive question | No command and no keyword scored above zero. Answer the question in one reply, or add a command token to skip straight to that mode |
+| A request routed to the wrong mode | Say what you want in plainer words, such as naming the file or the result you want, instead of relying on loose wording |
+| The system keeps asking one comprehensive question | No wish and no signal scored above zero. Answer the question in one reply and name what you want done |
 | A promised encoder or filter failed | Check `media-editor health` for the command's encoders and filters, or `ffmpeg -encoders` and `ffmpeg -filters` on a local install, and choose a format or filter the build carries |
 | A generation or upload request got refused | Working as intended. Rephrase as an edit of a file that already exists, or use a different tool for generation or platform upload |
 

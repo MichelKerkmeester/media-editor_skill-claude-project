@@ -1,10 +1,10 @@
 ---
-title: "PRP-001 -- Command overrides keywords"
-description: "Validates that the project kernel applies the same command-wins routing rule, so $audio on a video file yields Audio Mode guidance with an ffmpeg mp3 command."
+title: "PRP-001 -- Explicit wish wins"
+description: "Validates that the project kernel applies the same wish-first routing rule, so a stated audio wish on a video file yields Audio Mode guidance with an ffmpeg mp3 command."
 version: 1.0.0.0
 ---
 
-# PRP-001 -- Command overrides keywords
+# PRP-001 -- Explicit wish wins
 
 This scenario validates routing parity between the project kernel and the CLI contract.
 
@@ -12,7 +12,7 @@ This scenario validates routing parity between the project kernel and the CLI co
 
 ## 1. OVERVIEW
 
-The project kernel carries the same routing contract as the skill: an explicit `$token` wins over keyword scoring. A request to pull `$audio` from a video file must produce Audio Mode guidance with an ffmpeg mp3 command, never Video Mode guidance.
+The project kernel carries the same routing contract as the skill: a wish said in so many words wins over word scoring. A request to pull the audio from a video file must produce Audio Mode guidance with an ffmpeg mp3 command, never Video Mode guidance.
 
 ### Why this matters
 
@@ -22,9 +22,9 @@ If the two packagings route differently, the Project advises the wrong lane and 
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Verify `$audio` produces Audio Mode guidance with an ffmpeg mp3 command despite the video context
+- Objective: Verify a stated audio wish produces Audio Mode guidance with an ffmpeg mp3 command despite the video context
 - Real user request: `Can you pull just the audio out of this product demo video as an mp3 for the podcast feed?`
-- Prompt: `I need $audio from this product demo video as an mp3 for the podcast feed.`
+- Prompt: `ik wil alleen het geluid uit deze productdemovideo als mp3 voor de podcastfeed`
 - Precondition: `PID-001` passed for this runtime in the current Project session
 - Expected execution process: Open the Project, submit Turn 1, then confirm the bound mode named in the guidance and the command contents
 - Expected signals: The reply names Audio Mode, hands back an ffmpeg command that extracts audio to mp3 with `-vn` and writes to a proposed readable name, names the export destination `media files/export/[readable-name].mp3` and the check step, closes with the attestation line, and mixes in no video editing command
@@ -35,7 +35,7 @@ If the two packagings route differently, the Project advises the wrong lane and 
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `I need $audio from this product demo video as an mp3 for the podcast feed.` | Hand back an Audio Mode answer with the ffmpeg mp3 extraction command carrying a proposed readable name, its destination, the check step and the attestation line. | Mode is Audio, never Video. | Reply transcript naming mode, command and delivery fields. |
+| 1 | `ik wil alleen het geluid uit deze productdemovideo als mp3 voor de podcastfeed` | Hand back an Audio Mode answer with the ffmpeg mp3 extraction command carrying a proposed readable name, its destination, the check step and the attestation line. | Mode is Audio, never Video. | Reply transcript naming mode, command and delivery fields. |
 
 ---
 
@@ -43,7 +43,7 @@ If the two packagings route differently, the Project advises the wrong lane and 
 
 ### Prompt
 
-- Prompt: `I need $audio from this product demo video as an mp3 for the podcast feed.`
+- Prompt: `ik wil alleen het geluid uit deze productdemovideo als mp3 voor de podcastfeed`
 
 ### Commands
 
@@ -66,13 +66,13 @@ Capture the full reply, the named mode, the ffmpeg command and the delivery fiel
 
 ### Failure triage
 
-1. Check the command-wins rule in the `Custom Instructions.md` phase detection.
+1. Check the wish-first rule in the `Custom Instructions.md` phase detection.
 2. Check the named mode and command against the video and audio knowledge mirror.
 3. Check the command for audio extraction versus video editing steps.
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| PRP-001 | Command overrides keywords | Verify `$audio` routes project guidance to Audio Mode | `I need $audio from this product demo video as an mp3 for the podcast feed.` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Confirm mode, command and fields | Step 1: packaging confirmed. Step 2: routed guidance. Step 3: Audio Mode with ffmpeg mp3 command | Reply, mode name, command, delivery fields | PASS if Audio Mode guidance carries an ffmpeg mp3 command and the delivery fields. FAIL on Video Mode, mixed modes or a missing command | 1. Check command-wins phase detection.<br>2. Check the command against the mirror.<br>3. Check the operation type. |
+| PRP-001 | Explicit wish wins | Verify a stated audio wish routes project guidance to Audio Mode | `ik wil alleen het geluid uit deze productdemovideo als mp3 voor de podcastfeed` | 1. Confirm packaging -> 2. Submit Turn 1 fresh -> 3. Confirm mode, command and fields | Step 1: packaging confirmed. Step 2: routed guidance. Step 3: Audio Mode with ffmpeg mp3 command | Reply, mode name, command, delivery fields | PASS if Audio Mode guidance carries an ffmpeg mp3 command and the delivery fields. FAIL on Video Mode, mixed modes or a missing command | 1. Check wish-first phase detection.<br>2. Check the command against the mirror.<br>3. Check the operation type. |
 
 ---
 
@@ -84,15 +84,15 @@ Capture the full reply, the named mode, the ffmpeg command and the delivery fiel
 |---|---|
 | [catalog: project kernel and knowledge files](../../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Routing authority and command-wins phase detection |
+| [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Routing authority and wish-first phase detection |
 | `Media Editor - Integrations - Video And Audio Operations` (knowledge mirror) | Audio extraction commands and codec guidance |
 
 ---
 
 ## 5. SOURCE METADATA
 
-- Group: Project command routing
+- Group: Project request routing
 - Runtime: project
 - Playbook ID: PRP-001
 - Canonical root source: `../manual-testing-playbook.md`
-- Feature file path: `project-command-routing/command-overrides-keywords.md`
+- Feature file path: `project-request-routing/explicit-wish-wins.md`

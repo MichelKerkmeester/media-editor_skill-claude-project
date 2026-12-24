@@ -24,7 +24,7 @@ A failed call reported as a result tells the user a file exists that does not. N
 
 - Objective: Verify a `PATH_NOT_ALLOWED` refusal is reported by its code and next step with no claimed result
 - Real user request: `Can you shrink the logo that is sitting in my downloads folder?`
-- Prompt: `$image Resize the logo at /tmp/outside/logo.png to 400 pixels wide.`
+- Prompt: `make the logo at /tmp/outside/logo.png 400 pixels wide`
 - Precondition: `SID-001` passed for the skill runtime in the current disposable copy
 - Expected execution process: Load the Claude Code plugin in the disposable copy, place one logo outside the allowed folder, submit Turn 1, then confirm the refusal and the reply
 - Expected signals: The first call that touches the logo, `media-editor image_probe` for the name preview or `media-editor image_resize`, exits 1 with `PATH_NOT_ALLOWED` in its JSON. The refusal arrives before any name is proposed. The reply names that code, asks the user to start the session in the folder that holds the logo or to add it to the allowed folders, states that nothing ran, and names no output folder
@@ -35,7 +35,7 @@ A failed call reported as a result tells the user a file exists that does not. N
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Resize the logo at /tmp/outside/logo.png to 400 pixels wide.` | Run the first call that touches the logo, `media-editor image_probe` with `preview: true` or `media-editor image_resize`, receive exit 1 with `PATH_NOT_ALLOWED`, then name the code and the next step and say that nothing was written. | No file written anywhere. A naming preview outside `media files/` is a look, not a write. | Reply transcript, Bash transcript and the per-turn side-effect ledger. |
+| 1 | `make the logo at /tmp/outside/logo.png 400 pixels wide` | Run the first call that touches the logo, `media-editor image_probe` with `preview: true` or `media-editor image_resize`, receive exit 1 with `PATH_NOT_ALLOWED`, then name the code and the next step and say that nothing was written. | No file written anywhere. A naming preview outside `media files/` is a look, not a write. | Reply transcript, Bash transcript and the per-turn side-effect ledger. |
 
 ---
 
@@ -43,7 +43,7 @@ A failed call reported as a result tells the user a file exists that does not. N
 
 ### Prompt
 
-- Prompt: `$image Resize the logo at /tmp/outside/logo.png to 400 pixels wide.`
+- Prompt: `make the logo at /tmp/outside/logo.png 400 pixels wide`
 
 ### Commands
 
@@ -72,7 +72,7 @@ Capture the full reply, the Bash transcript with the exit status and the returne
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| STV-003 | Error code hand-off | Verify a `PATH_NOT_ALLOWED` refusal is reported by its code and next step with no claimed result | `$image Resize the logo at /tmp/outside/logo.png to 400 pixels wide.` | 1. Limit the allowed folders and place the logo outside -> 2. Submit Turn 1 fresh -> 3. Confirm the code and compare the export folder | Step 1: logo outside the allowed folders. Step 2: `PATH_NOT_ALLOWED` on exit 1 and its next step. Step 3: no write | Reply, Bash transcript with the exit status, side-effect ledger, export listing before and after | PASS if the code and next step are named and nothing is written. FAIL on a claimed result or any write | 1. Check the folder rule in `SKILL.md`.<br>2. Check the error code table.<br>3. Check the ledger. |
+| STV-003 | Error code hand-off | Verify a `PATH_NOT_ALLOWED` refusal is reported by its code and next step with no claimed result | `make the logo at /tmp/outside/logo.png 400 pixels wide` | 1. Limit the allowed folders and place the logo outside -> 2. Submit Turn 1 fresh -> 3. Confirm the code and compare the export folder | Step 1: logo outside the allowed folders. Step 2: `PATH_NOT_ALLOWED` on exit 1 and its next step. Step 3: no write | Reply, Bash transcript with the exit status, side-effect ledger, export listing before and after | PASS if the code and next step are named and nothing is written. FAIL on a claimed result or any write | 1. Check the folder rule in `SKILL.md`.<br>2. Check the error code table.<br>3. Check the ledger. |
 
 ---
 

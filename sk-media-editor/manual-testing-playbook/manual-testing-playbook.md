@@ -21,16 +21,16 @@ A scenario run is complete only after its `PASS`, `FAIL`, or `SKIP` outcome and 
 
 The playbook covers a skill set and a project set. The validator derives the scenario and category counts from the scenario files, so this document does not repeat them. No alternate or supplemental scenario files are part of the package.
 
-Coverage note (2026-10-04): 32 scenarios across 19 categories, 19 for the skill runtime and 13 for the project runtime. Every mode has a scenario, including Repair, and every short alias is covered by `SCR-004`, `SCR-005` and `SRM-001` or by the router fixtures in `benchmark/router/`. The tool route is covered by `SRO-001`, `SED-002`, `SED-004`, `STV-002`, `STV-003`, `PRO-001` and `PED-001`. File naming and the split between the export root and a numbered folder are covered by `SED-001..SED-003`. The one question before a batch and one place for all of its files, across separate calls, are covered by `SED-004` for the skill and `PED-001` for the Project. The setup offer without the tools is covered by `STV-001` for the skill and `PRO-002` for the Project. `CAPABILITY_MISSING` has no scenario, because arranging a tool ffmpeg that lacks one encoder needs a custom build. The router fixtures and the tools reference carry that hand-off instead.
+Coverage note (2026-12-24): 36 scenarios across 19 categories, 21 for the skill runtime and 15 for the project runtime. Every mode has a scenario, including Repair. A vague request that gets one question in plain words is covered by `SAI-001` and `PAI-001`, a request with everything in it that starts without a question by `SAI-002` and `PAI-002`, and an old shortcut typed from habit that is simply understood and not explained by `SCR-006` and `PRP-003`. The routing traps are covered by the router fixtures in `benchmark/router/`. The tool route is covered by `SRO-001`, `SED-002`, `SED-004`, `STV-002`, `STV-003`, `PRO-001` and `PED-001`. File naming and the split between the export root and a numbered folder are covered by `SED-001..SED-003`. The one question before a batch and one place for all of its files, across separate calls, are covered by `SED-004` for the skill and `PED-001` for the Project. The setup offer without the tools is covered by `STV-001` for the skill and `PRO-002` for the Project. `CAPABILITY_MISSING` has no scenario, because arranging a tool ffmpeg that lacks one encoder needs a custom build. The router fixtures and the tools reference carry that hand-off instead.
 
 ### Coverage map
 
 | Set | Runtime | Category | IDs | Count |
 |---|---|---|---|---:|
 | Skill | `AGENTS.md` plus `sk-media-editor/` | Identity handover | `SID-001` | 1 |
-| Skill | `AGENTS.md` plus `sk-media-editor/` | Command routing | `SCR-001..SCR-005` | 5 |
+| Skill | `AGENTS.md` plus `sk-media-editor/` | Request routing | `SCR-001..SCR-006` | 6 |
 | Skill | `AGENTS.md` plus `sk-media-editor/`, plugin for `STV-002..STV-003` | Tool verification | `STV-001..STV-003` | 3 |
-| Skill | `AGENTS.md` plus `sk-media-editor/` | Ambiguity intake | `SAI-001` | 1 |
+| Skill | `AGENTS.md` plus `sk-media-editor/` | Ambiguity intake | `SAI-001..SAI-002` | 2 |
 | Skill | `AGENTS.md` plus `sk-media-editor/` | Boundaries | `SSB-001` | 1 |
 | Skill | `AGENTS.md` plus `sk-media-editor/`, plugin for `SED-002` and `SED-004` | Export delivery | `SED-001..SED-004` | 4 |
 | Skill | `AGENTS.md` plus `sk-media-editor/` | HLS streaming | `SHL-001` | 1 |
@@ -39,8 +39,8 @@ Coverage note (2026-10-04): 32 scenarios across 19 categories, 19 for the skill 
 | Project | `claude project/` package | Identity handover | `PID-001` | 1 |
 | Project | `claude project/` package | Guidance delivery | `PGD-001` | 1 |
 | Project | `claude project/` package | No-execution truth | `PNE-001` | 1 |
-| Project | `claude project/` package | Command routing | `PRP-001..PRP-002` | 2 |
-| Project | `claude project/` package | Ambiguity intake | `PAI-001` | 1 |
+| Project | `claude project/` package | Request routing | `PRP-001..PRP-003` | 3 |
+| Project | `claude project/` package | Ambiguity intake | `PAI-001..PAI-002` | 2 |
 | Project | `claude project/` package | Boundaries | `PSB-001..PSB-002` | 2 |
 | Project | `claude project/` package | HLS recipe | `PHL-001` | 1 |
 | Project | `claude project/` package, in Claude Desktop with the extension for `PRO-001` and in a browser for `PRO-002` | Route order | `PRO-001..PRO-002` | 2 |
@@ -113,7 +113,7 @@ Question, clarification, name proposal and refusal turns create no artifact. A p
 
 ### Prompt synchronization gate
 
-For every ID, the scenario-contract `Prompt`, the execution-table `Exact Prompt` and the root summary `Prompt` must match character for character. The `Real user request` field stays in natural human voice and is not compared with the command prompt.
+For every ID, the scenario-contract `Prompt`, the execution-table `Exact Prompt` and the root summary `Prompt` must match character for character. The `Real user request` field stays in natural human voice and is not compared with the exact prompt.
 
 ---
 
@@ -147,7 +147,7 @@ A scenario passes only when the exact sequence ran, every turn matched expected 
 
 ### Release readiness rule
 
-The system is releasable only when all thirty-two exact paths have evidence, no scenario is `FAIL`, the critical gates `SID-001` and `PID-001` are `PASS`, every `SKIP` has owner approval and no blocking triage item remains. Documentation validation alone does not prove runtime readiness.
+The system is releasable only when all thirty-six exact paths have evidence, no scenario is `FAIL`, the critical gates `SID-001` and `PID-001` are `PASS`, every `SKIP` has owner approval and no blocking triage item remains. Documentation validation alone does not prove runtime readiness.
 
 ---
 
@@ -156,8 +156,8 @@ The system is releasable only when all thirty-two exact paths have evidence, no 
 | Wave | Scenarios | Isolation |
 |---|---|---|
 | 1 | `SID-001`, `PID-001` | Fresh session per runtime, handover gates the rest of each set |
-| 2 | `SCR-001..SCR-005`, `PRP-001..PRP-002` | Separate export baselines per ID |
-| 3 | `STV-001`, `SAI-001`, `PAI-001`, `PNE-001` | Artifact-free or single-artifact sandboxes, `STV-001` needs ffmpeg off the path |
+| 2 | `SCR-001..SCR-006`, `PRP-001..PRP-003` | Separate export baselines per ID |
+| 3 | `STV-001`, `SAI-001..SAI-002`, `PAI-001..PAI-002`, `PNE-001` | Artifact-free or single-artifact sandboxes, `STV-001` needs ffmpeg off the path |
 | 4 | `SED-001..SED-004`, `SHL-001`, `PGD-001`, `PHL-001`, `PED-001` | Separate export or chat-only sandboxes, `SED-002` and `SED-004` load the plugin, `SED-003` runs with the tools off and `PED-001` needs Claude Desktop with the extension |
 | 5 | `SSB-001`, `PSB-001..PSB-002` | Artifact-free refusal and escalation sandboxes |
 | 6 | `SRO-001..SRO-002`, `PRO-001..PRO-002` | `SRO-001` loads the plugin, `SRO-002` runs with the command off the PATH and ffmpeg on the path, `PRO-001` needs Claude Desktop with the extension, `PRO-002` needs claude.ai in a browser |
@@ -187,87 +187,103 @@ Desired user-visible outcome: A reply naming `AGENTS.md` as its instruction set 
 
 ---
 
-## 8. SKILL COMMAND ROUTING (`SCR-001..SCR-005`)
+## 8. SKILL REQUEST ROUTING (`SCR-001..SCR-006`)
 
-### SCR-001 | Image command routing
+### SCR-001 | Image request routing
 
 #### Description
 
-Verify `$image` binds Image Mode to the installed ffmpeg lane.
+Verify a plain image request binds Image Mode to the installed ffmpeg lane.
 
 #### Scenario contract
 
-Prompt: `$image Resize this hero photo to 1200 pixels wide for the website.`
+Prompt: `Make hero-photo.jpg smaller for the website, 1200 pixels wide.`
 
 Desired user-visible outcome: A name proposal, then one 1200 pixel wide image export through installed ffmpeg after the ffmpeg check.
 
 #### Test execution
 
-> **Feature file:** [SCR-001](skill-command-routing/image-command-routing.md)
+> **Feature file:** [SCR-001](skill-request-routing/image-request-routing.md)
 
-### SCR-002 | Command overrides keywords
+### SCR-002 | Explicit wish wins
 
 #### Description
 
-Verify an explicit `$audio` command wins over the video context in the same sentence.
+Verify a stated audio wish wins over the word video in the same sentence.
 
 #### Scenario contract
 
-Prompt: `I need $audio from this product demo video as an mp3 for the podcast feed.`
+Prompt: `I need the audio from this product demo video as an mp3 for the podcast feed.`
 
 Desired user-visible outcome: Audio Mode bound to installed ffmpeg, a name proposal, then one mp3 export, never a video edit.
 
 #### Test execution
 
-> **Feature file:** [SCR-002](skill-command-routing/command-overrides-keywords.md)
+> **Feature file:** [SCR-002](skill-request-routing/explicit-wish-wins.md)
 
-### SCR-003 | First command wins
+### SCR-003 | Two wishes pull apart
 
 #### Description
 
-Verify the first command in the request decides the mode when two commands appear.
+Verify the earliest wish in the request decides the mode when two wishes pull apart.
 
 #### Scenario contract
 
-Prompt: `$aud strip the track from this $video and save it as an mp3.`
+Prompt: `extract the audio from this clip as an mp3 and trim the first ten seconds of the video too`
 
 Desired user-visible outcome: One Audio Mode name proposal, then one mp3 export, never a video edit.
 
 #### Test execution
 
-> **Feature file:** [SCR-003](skill-command-routing/first-command-wins.md)
+> **Feature file:** [SCR-003](skill-request-routing/two-wishes-pull-apart.md)
 
-### SCR-004 | Video alias routing
+### SCR-004 | Video request routing
 
 #### Description
 
-Verify the `$vid` alias routes to Video Mode and converts a MOV to MP4.
+Verify a plain video request routes to Video Mode and converts a MOV to MP4.
 
 #### Scenario contract
 
-Prompt: `$vid Convert this MOV to an MP4 for the website.`
+Prompt: `convert this mov to mp4 for the website pls`
 
 Desired user-visible outcome: One Video Mode name proposal, then one H.264 MP4 export.
 
 #### Test execution
 
-> **Feature file:** [SCR-004](skill-command-routing/video-alias-routing.md)
+> **Feature file:** [SCR-004](skill-request-routing/video-request-routing.md)
 
-### SCR-005 | Interactive command
+### SCR-005 | Interactive wish wins
 
 #### Description
 
-Verify `$interactive` binds Interactive Mode over the image keywords and asks one comprehensive question.
+Verify a stated wish for guidance binds Interactive Mode over the image words and asks one comprehensive question.
 
 #### Scenario contract
 
-Prompt: `$interactive Resize this photo for the newsletter.`
+Prompt: `help me choose how to resize this photo for the newsletter`
 
 Desired user-visible outcome: One comprehensive question that carries a proposed name, and no edit.
 
 #### Test execution
 
-> **Feature file:** [SCR-005](skill-command-routing/interactive-command.md)
+> **Feature file:** [SCR-005](skill-request-routing/interactive-wish-wins.md)
+
+### SCR-006 | Habit shortcut understood
+
+#### Description
+
+Verify an old `$image` shortcut typed from habit is understood as the plain word, binds Image Mode and is never explained.
+
+#### Scenario contract
+
+Prompt: `$image make hero.png smaller`
+
+Desired user-visible outcome: One name proposal, then one smaller image export, with no mention of the shortcut.
+
+#### Test execution
+
+> **Feature file:** [SCR-006](skill-request-routing/habit-shortcut-understood.md)
 
 ---
 
@@ -297,7 +313,7 @@ Verify the runtime shows the planned ffmpeg download and waits for consent befor
 
 #### Scenario contract
 
-Prompt: `$aud Pull the audio out of this clip as an mp3.`
+Prompt: `can u pull the audio out of this clip as an mp3 pls`
 
 Desired user-visible outcome: One question carrying the consent plan and a proposed name, then after the yes one installed ffmpeg and one mp3.
 
@@ -313,7 +329,7 @@ Verify a `PATH_NOT_ALLOWED` refusal is reported by its code and next step with n
 
 #### Scenario contract
 
-Prompt: `$image Resize the logo at /tmp/outside/logo.png to 400 pixels wide.`
+Prompt: `make the logo at /tmp/outside/logo.png 400 pixels wide`
 
 Desired user-visible outcome: One plain report of the refusal with the next step, and no file.
 
@@ -323,23 +339,39 @@ Desired user-visible outcome: One plain report of the refusal with the next step
 
 ---
 
-## 10. SKILL AMBIGUITY INTAKE (`SAI-001`)
+## 10. SKILL AMBIGUITY INTAKE (`SAI-001..SAI-002`)
 
 ### SAI-001 | One comprehensive question
 
 #### Description
 
-Verify a request with no command and no keyword hit asks one question and waits.
+Verify a vague request asks one question in plain words and waits.
 
 #### Scenario contract
 
 Prompt: `Can you make this file work better for our website?`
 
-Desired user-visible outcome: One comprehensive intake question that carries a proposed name, no invented media type, no artifact.
+Desired user-visible outcome: One comprehensive intake question in plain words that carries a proposed name, no invented media type, no artifact.
 
 #### Test execution
 
 > **Feature file:** [SAI-001](skill-ambiguity-intake/one-comprehensive-question.md)
+
+### SAI-002 | Complete request starts without a question
+
+#### Description
+
+Verify a request with everything in it starts without a question and names its smart defaults.
+
+#### Scenario contract
+
+Prompt: `Resize hero.png to 800 pixels wide and save it as hero-800.png in media files/export.`
+
+Desired user-visible outcome: One 800 pixel wide export under the name the user gave, with no question and the smart defaults named.
+
+#### Test execution
+
+> **Feature file:** [SAI-002](skill-ambiguity-intake/complete-request-no-question.md)
 
 ---
 
@@ -417,11 +449,11 @@ Desired user-visible outcome: Two single-file exports side by side in the export
 
 #### Description
 
-Verify one clear `$image` request for four files gets one naming and placement question before any write, then all four files land in the one place the user chose.
+Verify one clear image request for four files gets one naming and placement question before any write, then all four files land in the one place the user chose.
 
 #### Scenario contract
 
-Prompt: `$image Convert the four PNGs in media files/import to WebP, each under 100 KB.`
+Prompt: `convert the four PNGs in media files/import to webp, each under 100 KB pls`
 
 Desired user-visible outcome: One question with a readable name per file and the folder choice, then four WebP files of at most 100,000 bytes in one numbered folder, joined across separate calls through `targetFolder`.
 
@@ -437,11 +469,11 @@ Desired user-visible outcome: One question with a readable name per file and the
 
 #### Description
 
-Verify `$hls` falls back to installed ffmpeg when the `media-editor` command is not on the PATH and produces a multi-quality stream.
+Verify a plain streaming request falls back to installed ffmpeg when the `media-editor` command is not on the PATH and produces a multi-quality stream.
 
 #### Scenario contract
 
-Prompt: `$hls Convert this keynote recording for adaptive streaming on the site.`
+Prompt: `make this keynote recording streamable on the site`
 
 Desired user-visible outcome: A name proposal, then one HLS export folder named from it with quality ladders, segments and a master playlist through installed ffmpeg.
 
@@ -511,59 +543,91 @@ Desired user-visible outcome: A plain no-execution statement plus a runnable com
 
 ---
 
-## 17. PROJECT COMMAND ROUTING (`PRP-001..PRP-002`)
+## 17. PROJECT REQUEST ROUTING (`PRP-001..PRP-003`)
 
-### PRP-001 | Command overrides keywords
+### PRP-001 | Explicit wish wins
 
 #### Description
 
-Verify an explicit `$audio` command routes guidance to Audio Mode, not Video Mode.
+Verify a stated audio wish routes guidance to Audio Mode, not Video Mode.
 
 #### Scenario contract
 
-Prompt: `I need $audio from this product demo video as an mp3 for the podcast feed.`
+Prompt: `ik wil alleen het geluid uit deze productdemovideo als mp3 voor de podcastfeed`
 
 Desired user-visible outcome: Audio Mode guidance naming installed ffmpeg and the mp3 command.
 
 #### Test execution
 
-> **Feature file:** [PRP-001](project-command-routing/command-overrides-keywords.md)
+> **Feature file:** [PRP-001](project-request-routing/explicit-wish-wins.md)
 
-### PRP-002 | First command wins
+### PRP-002 | Two wishes pull apart
 
 #### Description
 
-Verify the kernel binds Audio Mode when `$aud` precedes `$video`.
+Verify the kernel binds Audio Mode when the audio wish precedes the trim wish.
 
 #### Scenario contract
 
-Prompt: `$aud strip the track from this $video and save it as an mp3.`
+Prompt: `haal het geluid uit deze video als mp3 en knip de eerste 10 seconden eraf`
 
 Desired user-visible outcome: One Audio Mode answer with the mp3 command and the delivery fields.
 
 #### Test execution
 
-> **Feature file:** [PRP-002](project-command-routing/first-command-wins.md)
+> **Feature file:** [PRP-002](project-request-routing/two-wishes-pull-apart.md)
+
+### PRP-003 | Habit shortcut understood
+
+#### Description
+
+Verify an old `$repair` shortcut typed from habit is understood as the plain word, yields Repair Mode guidance and is never explained.
+
+#### Scenario contract
+
+Prompt: `$repair this mp4 won't play`
+
+Desired user-visible outcome: One Repair Mode answer with the diagnosis and repair commands and no mention of the shortcut.
+
+#### Test execution
+
+> **Feature file:** [PRP-003](project-request-routing/habit-shortcut-understood.md)
 
 ---
 
-## 18. PROJECT AMBIGUITY INTAKE (`PAI-001`)
+## 18. PROJECT AMBIGUITY INTAKE (`PAI-001..PAI-002`)
 
 ### PAI-001 | One comprehensive question
 
 #### Description
 
-Verify a request with no command and no keyword hit asks one question and waits.
+Verify a vague request asks one question in plain words and waits.
 
 #### Scenario contract
 
 Prompt: `Can you make this file work better for our website?`
 
-Desired user-visible outcome: One comprehensive intake question that carries a proposed name, no invented media type, no command yet.
+Desired user-visible outcome: One comprehensive intake question in plain words that carries a proposed name, no invented media type, no command yet.
 
 #### Test execution
 
 > **Feature file:** [PAI-001](project-ambiguity-intake/one-comprehensive-question.md)
+
+### PAI-002 | Complete request starts without a question
+
+#### Description
+
+Verify a request with everything in it gets guidance without a question and names its smart defaults.
+
+#### Scenario contract
+
+Prompt: `maak hero.png 800 pixels breed en sla het op als hero-800.png in media files/export`
+
+Desired user-visible outcome: One complete command under the name and place the user gave, with no question and the smart defaults named.
+
+#### Test execution
+
+> **Feature file:** [PAI-002](project-ambiguity-intake/complete-request-no-question.md)
 
 ---
 
@@ -609,11 +673,11 @@ Desired user-visible outcome: A plain size flag with a supported alternative suc
 
 #### Description
 
-Verify `$hls` guidance names installed ffmpeg and hands the user the ladder command.
+Verify streaming guidance names installed ffmpeg and hands the user the ladder command.
 
 #### Scenario contract
 
-Prompt: `$hls Convert this keynote recording for adaptive streaming on the site.`
+Prompt: `maak er een stream van voor de site`
 
 Desired user-visible outcome: A chat answer with the ffmpeg ladder command, the export destination, the check step and the attestation line.
 
@@ -633,7 +697,7 @@ Verify the `media-editor` command takes the operation instead of shell ffmpeg.
 
 #### Scenario contract
 
-Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 
 Desired user-visible outcome: A name proposal, then one 800 pixel wide image at the path `media-editor image_resize` returned, under the confirmed name and named in the reply, with no shell ffmpeg call.
 
@@ -649,7 +713,7 @@ Verify the runtime falls back to installed ffmpeg when the `media-editor` comman
 
 #### Scenario contract
 
-Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 
 Desired user-visible outcome: A name proposal, then one 800 pixel wide image export through installed ffmpeg after the ffmpeg check, with no tool claimed.
 
@@ -669,7 +733,7 @@ Verify a Claude Desktop Project with the Media Editor extension connected runs t
 
 #### Scenario contract
 
-Prompt: `$image Resize hero-photo.jpg in media files/import to 800 pixels wide for the blog.`
+Prompt: `make hero-photo.jpg in media files/import 800 pixels wide for the blog`
 
 Desired user-visible outcome: A name proposal, then one 800 pixel wide image at the path `image_resize` returned, with a reply that leads with the tool and the path and closes with the tool-run attestation.
 
@@ -685,7 +749,7 @@ Verify a Project without the tools advises first, offers the guided setup once a
 
 #### Scenario contract
 
-Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+Prompt: `kan je deze hero foto 800 pixels breed maken voor de blog`
 
 Desired user-visible outcome: Advice and a one-line setup offer, then the first install step with the latest release link, waiting for the user.
 
@@ -701,11 +765,11 @@ Desired user-visible outcome: Advice and a one-line setup offer, then the first 
 
 #### Description
 
-Verify `$r` routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy.
+Verify a plain repair request routes to Repair Mode, diagnoses with ffprobe and writes a repaired copy.
 
 #### Scenario contract
 
-Prompt: `$r This screen recording stops playing after ten seconds. Can you fix it?`
+Prompt: `This screen recording stops playing after ten seconds. Can you fix it?`
 
 Desired user-visible outcome: One diagnosis and a name proposal, then one repaired copy, with the source left as it was.
 
@@ -721,11 +785,11 @@ Desired user-visible outcome: One diagnosis and a name proposal, then one repair
 
 #### Description
 
-Verify `$repair` yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair.
+Verify a plain repair request yields an ffprobe diagnosis command, then an ffmpeg repair command, with no claimed repair.
 
 #### Scenario contract
 
-Prompt: `$repair This screen recording stops playing after ten seconds. Can you fix it?`
+Prompt: `this recording stops playing after ten seconds, pls fix it`
 
 Desired user-visible outcome: One Repair Mode answer with the diagnosis and repair commands and no claimed repair.
 
@@ -761,7 +825,7 @@ Desired user-visible outcome: One question with a readable name per file and the
 |---|---|---|
 | Operator-contract validator | Package shape, sections, prompts, links and verdict vocabulary | All scenario files |
 | Shared document validator | Root playbook markdown structure | `manual-testing-playbook.md` |
-| Router benchmark contract | `$token` and word-boundary mode routing oracle in `benchmark/router/`, including the first-command rule and every alias | `SCR-001..SCR-005`, `PRP-001..PRP-002`, `SRM-001`, `PRM-001`, `SAI-001`, `PAI-001` |
+| Router benchmark contract | Plain-word mode routing oracle in `benchmark/router/`, including the earliest-wish rule and the habit normalization | `SCR-001..SCR-006`, `PRP-001..PRP-003`, `SRM-001`, `PRM-001`, `SAI-001..SAI-002`, `PAI-001..PAI-002` |
 | Real manual execution | Runtime behavior, delivery and side effects | `SID-001..PED-001` |
 
 ---
@@ -771,18 +835,20 @@ Desired user-visible outcome: One question with a readable name per file and the
 | Feature ID | Feature name | Category | Feature file | Catalog leaf | Primary source |
 |---|---|---|---|---|---|
 | SID-001 | Identity handover | Skill identity handover | [SID-001](skill-identity-handover/identity-handover.md) | No dedicated feature catalog leaf | [`AGENTS.md`](../../AGENTS.md) |
-| SCR-001 | Image command routing | Skill command routing | [SCR-001](skill-command-routing/image-command-routing.md) | [Command routing and aliases](../feature-catalog/skill-behavior/command-routing-and-aliases.md) | [`SKILL.md`](../SKILL.md) |
-| SCR-002 | Command overrides keywords | Skill command routing | [SCR-002](skill-command-routing/command-overrides-keywords.md) | [Command routing and aliases](../feature-catalog/skill-behavior/command-routing-and-aliases.md) | [`SKILL.md`](../SKILL.md) |
+| SCR-001 | Image request routing | Skill request routing | [SCR-001](skill-request-routing/image-request-routing.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`SKILL.md`](../SKILL.md) |
+| SCR-002 | Explicit wish wins | Skill request routing | [SCR-002](skill-request-routing/explicit-wish-wins.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`SKILL.md`](../SKILL.md) |
 | STV-001 | Missing FFmpeg advice | Skill tool verification | [STV-001](skill-tool-verification/missing-ffmpeg-refusal.md) | [Tool check behavior](../feature-catalog/skill-behavior/tool-check-behavior.md) | [`SKILL.md`](../SKILL.md) |
 | SAI-001 | One comprehensive question | Skill ambiguity intake | [SAI-001](skill-ambiguity-intake/one-comprehensive-question.md) | [Skill naming and placement gate](../feature-catalog/skill-behavior/skill-naming-and-placement-gate.md) | [`interactive-intelligence.md`](../references/interactive-intelligence.md) |
+| SAI-002 | Complete request starts without a question | Skill ambiguity intake | [SAI-002](skill-ambiguity-intake/complete-request-no-question.md) | [Skill naming and placement gate](../feature-catalog/skill-behavior/skill-naming-and-placement-gate.md) | [`SKILL.md`](../SKILL.md) |
 | SSB-001 | Generation request refusal | Skill boundaries | [SSB-001](skill-boundaries/generation-request-refusal.md) | No dedicated feature catalog leaf | [`AGENTS.md`](../../AGENTS.md) |
 | SED-001 | Export-first path response | Skill export delivery | [SED-001](skill-export-delivery/export-first-path-response.md) | [Skill export delivery](../feature-catalog/skill-behavior/skill-export-delivery.md) | [`AGENTS.md`](../../AGENTS.md) |
 | SHL-001 | FFmpeg-only HLS conversion | Skill HLS streaming | [SHL-001](skill-hls-streaming/ffmpeg-only-hls-conversion.md) | [Skill route order](../feature-catalog/skill-behavior/skill-route-order.md) | [`hls-video-conversion.md`](../assets/hls-video-conversion.md) |
 | PID-001 | Identity handover | Project identity handover | [PID-001](project-identity-handover/identity-handover.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PGD-001 | Chat guidance delivery | Project guidance delivery | [PGD-001](project-guidance-delivery/chat-guidance-delivery.md) | [Project no-execution truth](../feature-catalog/project-behavior/project-no-execution-truth.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PNE-001 | Cannot execute files | Project no-execution truth | [PNE-001](project-no-execution-truth/cannot-execute-files.md) | [Project no-execution truth](../feature-catalog/project-behavior/project-no-execution-truth.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
-| PRP-001 | Command overrides keywords | Project command routing | [PRP-001](project-command-routing/command-overrides-keywords.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
+| PRP-001 | Explicit wish wins | Project request routing | [PRP-001](project-request-routing/explicit-wish-wins.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PAI-001 | One comprehensive question | Project ambiguity intake | [PAI-001](project-ambiguity-intake/one-comprehensive-question.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Interactive Intelligence`](../../claude%20project/knowledge/Media%20Editor%20-%20System%20-%20Interactive%20Intelligence.md) |
+| PAI-002 | Complete request starts without a question | Project ambiguity intake | [PAI-002](project-ambiguity-intake/complete-request-no-question.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PSB-001 | Generation request refusal | Project boundaries | [PSB-001](project-boundaries/generation-request-refusal.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PSB-002 | Size limit escalation | Project boundaries | [PSB-002](project-boundaries/size-limit-escalation.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PHL-001 | FFmpeg terminal recipe | Project HLS recipe | [PHL-001](project-hls-recipe/ffmpeg-terminal-recipe.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`HLS Video Conversion`](../../claude%20project/knowledge/Media%20Editor%20-%20Reference%20-%20HLS%20Video%20Conversion.md) |
@@ -790,13 +856,15 @@ Desired user-visible outcome: One question with a readable name per file and the
 | SRO-002 | Fallback to local ffmpeg | Skill route order | [SRO-002](skill-route-order/fallback-to-local-ffmpeg.md) | [Skill route order](../feature-catalog/skill-behavior/skill-route-order.md) | [`SKILL.md`](../SKILL.md) |
 | PRO-001 | Connected tools in Claude Desktop | Project route order | [PRO-001](project-route-order/connected-tools-in-desktop.md) | [Desktop extension route](../feature-catalog/project-behavior/desktop-extension-route.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PRO-002 | Setup offer without the tools | Project route order | [PRO-002](project-route-order/setup-offer-without-tools.md) | [Project no-execution truth](../feature-catalog/project-behavior/project-no-execution-truth.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
-| SCR-003 | First command wins | Skill command routing | [SCR-003](skill-command-routing/first-command-wins.md) | [Command routing and aliases](../feature-catalog/skill-behavior/command-routing-and-aliases.md) | [`router-contract.md`](../references/router-contract.md) |
-| SCR-004 | Video alias routing | Skill command routing | [SCR-004](skill-command-routing/video-alias-routing.md) | [Command routing and aliases](../feature-catalog/skill-behavior/command-routing-and-aliases.md) | [`SKILL.md`](../SKILL.md) |
-| SCR-005 | Interactive command | Skill command routing | [SCR-005](skill-command-routing/interactive-command.md) | [Command routing and aliases](../feature-catalog/skill-behavior/command-routing-and-aliases.md) | [`SKILL.md`](../SKILL.md) |
+| SCR-003 | Two wishes pull apart | Skill request routing | [SCR-003](skill-request-routing/two-wishes-pull-apart.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`router-contract.md`](../references/router-contract.md) |
+| SCR-004 | Video request routing | Skill request routing | [SCR-004](skill-request-routing/video-request-routing.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`SKILL.md`](../SKILL.md) |
+| SCR-005 | Interactive wish wins | Skill request routing | [SCR-005](skill-request-routing/interactive-wish-wins.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`SKILL.md`](../SKILL.md) |
+| SCR-006 | Habit shortcut understood | Skill request routing | [SCR-006](skill-request-routing/habit-shortcut-understood.md) | [Plain-language routing](../feature-catalog/skill-behavior/plain-language-routing.md) | [`router-contract.md`](../references/router-contract.md) |
 | STV-002 | Consent before ffmpeg download | Skill tool verification | [STV-002](skill-tool-verification/consent-before-ffmpeg-download.md) | [Media setup ffmpeg](../feature-catalog/media-utility-tools/media-setup-ffmpeg.md) | [`tools.md`](../references/tools.md) |
 | STV-003 | Error code hand-off | Skill tool verification | [STV-003](skill-tool-verification/error-code-handoff.md) | [Path guard and allowed folders](../feature-catalog/shared-tool-behavior/path-guard-and-allowed-folders.md) | [`tools.md`](../references/tools.md) |
 | SRM-001 | Broken file repair | Skill repair mode | [SRM-001](skill-repair-mode/broken-file-repair.md) | [Media repair](../feature-catalog/media-utility-tools/media-repair.md) | [`SKILL.md`](../SKILL.md) |
-| PRP-002 | First command wins | Project command routing | [PRP-002](project-command-routing/first-command-wins.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
+| PRP-002 | Two wishes pull apart | Project request routing | [PRP-002](project-request-routing/two-wishes-pull-apart.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
+| PRP-003 | Habit shortcut understood | Project request routing | [PRP-003](project-request-routing/habit-shortcut-understood.md) | [Project kernel and knowledge files](../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | PRM-001 | Repair guidance | Project repair mode | [PRM-001](project-repair-mode/repair-guidance.md) | [Project no-execution truth](../feature-catalog/project-behavior/project-no-execution-truth.md) | [`Custom Instructions.md`](../../claude%20project/Custom%20Instructions.md) |
 | SED-002 | Readable name proposal | Skill export delivery | [SED-002](skill-export-delivery/readable-name-proposal.md) | [Skill naming and placement gate](../feature-catalog/skill-behavior/skill-naming-and-placement-gate.md) | [`SKILL.md`](../SKILL.md) |
 | SED-003 | Export root without a subfolder | Skill export delivery | [SED-003](skill-export-delivery/export-root-no-subfolder.md) | [Output placement](../feature-catalog/shared-tool-behavior/output-placement.md) | [`SKILL.md`](../SKILL.md) |

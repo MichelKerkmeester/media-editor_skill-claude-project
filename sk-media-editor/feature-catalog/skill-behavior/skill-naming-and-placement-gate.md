@@ -55,4 +55,4 @@ The gate confirms the output name or names and whether files go in the export ro
 
 Related references:
 - [Tool check behavior](tool-check-behavior.md) - Neighboring skill behavior entry.
-- [Command routing and aliases](command-routing-and-aliases.md) - Neighboring skill behavior entry.
+- [Plain-language routing](plain-language-routing.md) - Neighboring skill behavior entry.

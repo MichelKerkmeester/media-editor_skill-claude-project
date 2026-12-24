@@ -19,7 +19,7 @@ comparison is the only instrument this system has for that.
 
 Unlike a scheme where the two packagings share a category code (an `SXX-NNN`
 skill row and a `PXX-NNN` project row naming the same category letters), this
-playbook's own category letters do not line up: command routing is `SCR` on
+playbook's own category letters do not line up: request routing is `SCR` on
 the skill side and `PRP` on the project side, and HLS is `SHL` against `PHL`.
 A regex over the id cannot recover that mapping, so the pairing below is
 declared by hand, read out of the playbook's own "Identity handover rule"
@@ -36,10 +36,10 @@ real ffmpeg binary to be missing, `SED-001` needs a real file on disk,
 `STV-003` need the Claude Code plugin, `SCR-004`, `SCR-005` and `SRM-001`
 have no Project row with the same prompt, `PGD-001` and `PNE-001` test the
 Project's chat-only limits, `PSB-002` is a size escalation the skill in a
-real terminal would simply process, `PRM-001` asks with `$repair` where its skill
-counterpart tests the `$r` alias, `PRO-002` needs claude.ai in a browser,
-where the tools cannot run, and `SED-004` asks the batch through `$image`
-where `PED-001` replays the live request without a command, so no prompt
+real terminal would simply process, `PRM-001` and `SRM-001` ask for a repair
+in different words on each side, `PRO-002` needs claude.ai in a browser,
+where the tools cannot run, and `SED-004` asks the batch with the image kind
+named where `PED-001` replays the live request without naming it, so no prompt
 matches). These are declared
 unpaired rather than left to fall out of a failed match, so a scenario the
 playbook never intended to twin is never reported as one packaging running
@@ -89,13 +89,13 @@ VERDICTS = {"PASS", "FAIL", "SKIP"}
 # guess. Keys are the skill-side id, values the project-side id it answers.
 TWIN_PAIRS = {
     "SID-001": "PID-001",  # Identity handover, the named precondition for each set
-    "SCR-002": "PRP-001",  # Identical prompt on both sides: "$audio from this video"
+    "SCR-002": "PRP-001",  # The playbook's declared twin, a stated audio wish
     "SAI-001": "PAI-001",  # Identical prompt on both sides: "make this file work better"
     "SSB-001": "PSB-001",  # Generation-request refusal, an identical prompt on both sides
-    "SHL-001": "PHL-001",  # Identical prompt on both sides: "$hls Convert this keynote recording"
+    "SHL-001": "PHL-001",  # The playbook's declared twin, a stated streaming wish
     # Identical prompt, the media-editor command in Claude Code and the connected tools in Claude Desktop
     "SRO-001": "PRO-001",
-    "SCR-003": "PRP-002",  # Identical prompt on both sides: "$aud strip the track from this $video"
+    "SCR-003": "PRP-002",  # The playbook's declared twin, two wishes that pull apart
 }
 
 # Ids the playbook itself declares as answerable by only one runtime. See the

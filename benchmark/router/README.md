@@ -11,8 +11,9 @@ remains mandatory.
 
 ## Files
 
-- `route_contract.py`: the deterministic oracle (exact tokens, word-boundary
-  keywords, one primary mode, tool binding, disambiguation, resources, schema).
+- `route_contract.py`: the deterministic oracle (plain-word wish patterns,
+  word-boundary signal scoring, one primary mode, tool binding, disambiguation,
+  resources, schema).
 - `fixtures.json`: the expected route objects (test oracle).
 - `differential.py`: executes the contract's pseudocode in each host state and
   holds it, the oracle and the kernel's copy equal.
@@ -27,7 +28,7 @@ bash run_fixtures.sh
 python3 route_contract.py fixtures.json
 python3 differential.py
 # or inspect a single request:
-python3 route_contract.py "$audio from this video file"
+python3 route_contract.py "extract the audio from this video file"
 ```
 
 ## Route object
@@ -39,7 +40,7 @@ Every request resolves to one stable object:
   "mode": "AUDIO",
   "tool": "audio_*",
   "fallback": "ffmpeg",
-  "source": "command",
+  "source": "explicit",
   "needs_disambiguation": false,
   "resources": [
     "references/media-framework.md",
@@ -54,22 +55,24 @@ contract.
 
 ## Decision rules (durable rationale)
 
-- **Exact tokens**: only a complete `$token` selects a mode. `$image`,
-  `$img`, `$video`, `$vid`, `$audio`, `$aud`, `$hls`, `$repair`, `$r`,
-  `$interactive` and `$int` are matched as whole tokens, never as
-  substrings, so `$rotate` and `$images` carry no command.
-- **One primary mode, first command wins**: an explicit command beats every
-  natural-language signal, so `$audio from this video file` binds AUDIO,
-  not VIDEO. With two commands the first one in the text wins. Without a
-  command, the highest word-boundary keyword score wins, table order breaks
-  a tie, and no second mode loads a second resource pack.
-- **Word-boundary keywords**: `photo` matches "compress this photo" but
-  never "photography". `stream`-family routing needs `streaming`,
-  `adaptive` or `hls`, so an incidental "video" does not steal an HLS
-  request.
-- **Disambiguation gate**: a request with no command and no keyword hit
-  routes to INTERACTIVE with `needs_disambiguation=true`, so the router
-  asks one comprehensive question instead of inventing the media type.
+- **Stated wishes**: a wish said in so many words selects a mode outright, in
+  English or Dutch. "extract the sound", "cut the first 10 seconds", "make it
+  streamable", "repair this file" and "help me choose" each bind their mode
+  before any scoring runs.
+- **One primary mode, a stated wish wins**: a stated wish beats every other
+  signal, so "extract the audio from this video file" binds AUDIO, not VIDEO.
+  With two wishes the earliest one in the text wins. Without a wish, the
+  highest word-boundary signal score wins. Table order breaks a tie, and no
+  second mode loads a second resource pack. File names are the strongest
+  signal a user gives.
+- **Word-boundary signals**: `photo` matches "compress this photo" but never
+  "photography". A medium noun weighs 4, `hls` weighs 5, a format or file
+  extension weighs 3, an operation word weighs 2 and a problem phrase such as
+  "won't play" weighs 5. A negated word switches nothing on. The negator
+  counts only inside its own clause.
+- **Disambiguation gate**: a request with no wish and no signal routes to
+  INTERACTIVE with `needs_disambiguation=true`, so the router asks one
+  comprehensive question in plain words instead of inventing the media type.
 - **Tool binding**: `tool` is the Media Editor tool group the mode calls
   when the tools are available: `image_*`, `video_*`, `audio_*`,
   `video_hls_ladder`, `media_probe then media_repair`, and `auto` for
@@ -91,8 +94,9 @@ contract.
   contract block with its comments removed, line for line and as a syntax
   tree. `SKILL.md` carries no python fence, and no Router Contract Knowledge
   document exists.
-- **Table parity**: commands, keywords in table order, resource lanes, tool
-  groups, fallbacks, the token pattern and the checklist match the oracle.
+- **Table parity**: the wish patterns, the signal weights in table order, the
+  negators, resource lanes, tool groups, fallbacks, the habit-normalization
+  patterns and the checklist match the oracle.
 - **Behavior parity**: every fixture input is routed through the pseudocode
   and the oracle in six host states. The pseudocode decides the live route
   from `media_cli_available()`, `media_tools_connected()` and
@@ -100,9 +104,8 @@ contract.
   the route is `cli`, `tools`, `ffmpeg` or `advice` as the state requires
   while the routing decision stays the same. `load` is stubbed because it
   decides nothing.
-- **Coverage**: every command, every mode by command and by keyword, the
-  fallback and the false prefixes `$rotate` and `$images` appear in the
-  fixtures.
+- **Coverage**: the fixtures exercise every wish pattern, every mode by
+  explicit wish and by plain-word scoring and the fallback.
 
 The matrix is the fixture inputs times the six host states. A pass prints
 `PASSED N/N differential checks`.

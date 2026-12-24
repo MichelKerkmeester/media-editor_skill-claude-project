@@ -1,11 +1,11 @@
 [
   {
-    "input": "$image resize this to 800px wide",
+    "input": "resize this image to 800px wide",
     "expect": {
       "mode": "IMAGE",
       "tool": "image_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -14,12 +14,12 @@
     }
   },
   {
-    "input": "$img convert to webp",
+    "input": "convert this image to webp",
     "expect": {
       "mode": "IMAGE",
       "tool": "image_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -28,12 +28,12 @@
     }
   },
   {
-    "input": "$video trim the first ten seconds",
+    "input": "trim the first ten seconds of this video",
     "expect": {
       "mode": "VIDEO",
       "tool": "video_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -42,12 +42,12 @@
     }
   },
   {
-    "input": "$vid transcode to mp4",
+    "input": "transcode this video to mp4",
     "expect": {
       "mode": "VIDEO",
       "tool": "video_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -56,12 +56,12 @@
     }
   },
   {
-    "input": "$audio extract the track from this file",
+    "input": "extract the track from this file",
     "expect": {
       "mode": "AUDIO",
       "tool": "audio_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -70,12 +70,12 @@
     }
   },
   {
-    "input": "$aud normalize the levels",
+    "input": "normalize the audio levels",
     "expect": {
       "mode": "AUDIO",
       "tool": "audio_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -84,12 +84,12 @@
     }
   },
   {
-    "input": "$hls build an adaptive ladder from this master",
+    "input": "build an adaptive hls ladder from this master",
     "expect": {
       "mode": "HLS",
       "tool": "video_hls_ladder",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -98,12 +98,12 @@
     }
   },
   {
-    "input": "$repair this broken mp4",
+    "input": "repair this broken mp4",
     "expect": {
       "mode": "REPAIR",
       "tool": "media_probe then media_repair",
       "fallback": "ffprobe then ffmpeg",
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -112,12 +112,12 @@
     }
   },
   {
-    "input": "$int",
+    "input": "help me choose",
     "expect": {
       "mode": "INTERACTIVE",
       "tool": "auto",
       "fallback": null,
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": true,
       "resources": [
         "references/media-framework.md",
@@ -196,12 +196,12 @@
     }
   },
   {
-    "input": "$audio from this video file",
+    "input": "extract the audio from this video file",
     "expect": {
       "mode": "AUDIO",
       "tool": "audio_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -238,12 +238,12 @@
     }
   },
   {
-    "input": "$aud strip the track from this $video",
+    "input": "strip the audio track from this video",
     "expect": {
       "mode": "AUDIO",
       "tool": "audio_*",
       "fallback": "ffmpeg",
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -252,12 +252,12 @@
     }
   },
   {
-    "input": "$interactive help me pick a format",
+    "input": "help me pick a format",
     "expect": {
       "mode": "INTERACTIVE",
       "tool": "auto",
       "fallback": null,
-      "source": "command",
+      "source": "explicit",
       "needs_disambiguation": true,
       "resources": [
         "references/media-framework.md",
@@ -266,12 +266,12 @@
     }
   },
   {
-    "input": "$r this clip stops playing at 0:12",
+    "input": "this clip stops playing at 0:12",
     "expect": {
       "mode": "REPAIR",
       "tool": "media_probe then media_repair",
       "fallback": "ffprobe then ffmpeg",
-      "source": "command",
+      "source": "semantic",
       "needs_disambiguation": false,
       "resources": [
         "references/media-framework.md",
@@ -280,7 +280,189 @@
     }
   },
   {
-    "input": "$rotate the logo",
+    "input": "rotate the logo",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "images for the deck, resize them",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "make clip.mov smaller",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "extract the audio from talk.mp4",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "talk.mp4 won't open",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "a still from talk.mp4",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "compress hero.png",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "cut the first 10 seconds",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "extract the sound",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "haal het geluid uit deze video",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "make it streamable",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "this mp4 won't play",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "repareer dit bestand",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "make this smaller",
     "expect": {
       "mode": "INTERACTIVE",
       "tool": "auto",
@@ -294,7 +476,1127 @@
     }
   },
   {
-    "input": "$images for the deck, resize them",
+    "input": "comprimeer deze foto voor het web",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "maak deze video streamable",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "deze mp4 werkt niet",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "help me kiezen",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "knip de eerste 10 seconden van deze clip",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "comprimeer de video over kapotte fietsen",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "ik weet niet welk formaat",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "extract a frame from this video",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "I'm not sure what format to use",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "can you help with this media file",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "convert this file to mp3",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "optimize this video for the web",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "move the soundtrack to a new folder",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "no audio please, just compress the clip",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "the file is not corrupted, convert it to mp4",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "het bestand is niet kapot, maak het kleiner",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "this file is not broken, just compress it",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "don't repair this file",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "a still from our broken helicopter footage",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "compress the video about repairing bikes",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "the repair shop video needs compressing",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "$image compress hero.png",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "$video cut the first 10 seconds",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "$audio extract the sound",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "$hls make it streamable",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "$repair this video",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "$int help me choose",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "$q make this smaller",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "compress hero.png with a $49 budget",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "I need the audio out of this video",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "extract audio from this video",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "get the sound out of this video",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "Extract the music from this video file",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "this video is broken",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "video is kapot",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "rotate img_4821.mov 90 degrees",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "hls this video pls",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "I want to turn this video into an HLS stream for my website",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "Can you help me? I don't know which format to use",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "convert this webm to mp3",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "knip er 10 sec af",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "deze video speelt niet meer af",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "is holiday.mp4 streamable?",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "stream this video for me",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "verwijder het geluid uit deze video",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "het geluid uit deze video halen",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "overlay this png on the mp4",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "zet deze foto op de video",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "put this image into the video",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "fix de helderheid van deze video",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "grab a thumbnail from this holiday clip",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "maak een screenshot van deze video",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "can you compress this vid for mail",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "resize this pic for the web",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "maak deze img kleiner",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "this video doesn’t play",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "don’t repair this file",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "fallback",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "pls compress this pic asap",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "this mp4 wont play",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "why won't my clip play",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "my video is laggy",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "dit bestand opent niet",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "deze clip stopt er mee",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "pls fix de kleuren van deze foto",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "i dont know which format to pick",
+    "expect": {
+      "mode": "INTERACTIVE",
+      "tool": "auto",
+      "fallback": null,
+      "source": "explicit",
+      "needs_disambiguation": true,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "the audio no longer works",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "the intro clip won't load",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "deze opname gaat niet open",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "maak deze video klaar voor streaming",
+    "expect": {
+      "mode": "HLS",
+      "tool": "video_hls_ladder",
+      "fallback": "ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "assets/hls-video-conversion.md"
+      ]
+    }
+  },
+  {
+    "input": "delete the music from this mp4",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "take away the sound from this clip",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "fix het contrast van deze foto",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "fix the exposure on this heic",
+    "expect": {
+      "mode": "IMAGE",
+      "tool": "image_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/image-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "fix the levels on this wav",
+    "expect": {
+      "mode": "AUDIO",
+      "tool": "audio_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "please fix this mp4 for me",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "this wav sounds damaged",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "mijn opname klinkt beschadigd",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "niet nodig, repareer dit bestand",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "not now, please fix this mp4",
+    "expect": {
+      "mode": "REPAIR",
+      "tool": "media_probe then media_repair",
+      "fallback": "ffprobe then ffmpeg",
+      "source": "explicit",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/interactive-intelligence.md"
+      ]
+    }
+  },
+  {
+    "input": "niet kapot, de video is te groot",
+    "expect": {
+      "mode": "VIDEO",
+      "tool": "video_*",
+      "fallback": "ffmpeg",
+      "source": "semantic",
+      "needs_disambiguation": false,
+      "resources": [
+        "references/media-framework.md",
+        "references/video-and-audio-operations.md"
+      ]
+    }
+  },
+  {
+    "input": "not broken, the photo is just too large",
     "expect": {
       "mode": "IMAGE",
       "tool": "image_*",

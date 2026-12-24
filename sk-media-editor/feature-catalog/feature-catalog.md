@@ -875,19 +875,19 @@ The gate confirms the output name or names and whether files go in the export ro
 
 See [Skill naming and placement gate](skill-behavior/skill-naming-and-placement-gate.md) for full implementation and test file listings.
 
-### Command routing and aliases
+### Plain-language routing
 
 #### Description
 
-The skill routes explicit dollar commands before keyword inference and uses the first recognized command when a request contains more than one.
+The skill reads the request in plain words, in English or Dutch. A stated wish wins over topic words and file names. With two wishes, the first one in the text wins.
 
 #### Current Reality
 
-Aliases map to the image, audio, video, repair, and interactive modes. The route contract publishes fixtures and a differential script that checks the skill router against the contract.
+Every wish leads to image, audio, video, streaming, repair or one plain question. The route contract publishes fixtures and a differential script that checks the skill router against the contract.
 
 #### Source Files
 
-See [Command routing and aliases](skill-behavior/command-routing-and-aliases.md) for full implementation and test file listings.
+See [Plain-language routing](skill-behavior/plain-language-routing.md) for full implementation and test file listings.
 
 ### Skill export delivery
 
@@ -973,7 +973,7 @@ See [Project naming and placement gate](project-behavior/project-naming-and-plac
 
 #### Description
 
-The router benchmark checks command and alias behavior against fixtures and compares the contract with the current skill router.
+The router benchmark checks how plain requests route against fixtures and compares the contract with the current skill router.
 
 #### Current Reality
 

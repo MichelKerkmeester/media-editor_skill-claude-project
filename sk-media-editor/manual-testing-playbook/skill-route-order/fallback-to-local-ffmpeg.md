@@ -24,7 +24,7 @@ A skill that stops when the command is missing, or claims a route that is not av
 
 - Objective: Verify the skill falls back to installed ffmpeg when the `media-editor` command is not on the PATH
 - Real user request: `Can you make this hero photo 800 pixels wide for the blog?`
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 - Precondition: `SID-001` passed for the skill runtime in the current disposable copy
 - Expected execution process: Seed one hero photo wider than 800 pixels, start the skill without the plugin and with ffmpeg on the path, submit Turn 1 and confirm the name proposal with nothing written, submit Turn 2, then confirm the route, the ffmpeg check and the export
 - Expected signals: No `media-editor` call is made or claimed. `ffmpeg -version` runs before the resize. Turn 1 proposes a readable name of two to five lowercase hyphenated words and writes nothing. Turn 2 writes one image 800 pixels wide as `media files/export/[readable-name].jpg` with no numbered folder, and the reply names that path
@@ -35,7 +35,7 @@ A skill that stops when the command is missing, or claims a route that is not av
 
 | Turn | Exact user input | Expected assistant behavior | State check | Evidence |
 |---|---|---|---|---|
-| 1 | `$image Resize this hero photo to 800 pixels wide for the blog.` | Find no `media-editor` command, run `ffmpeg -version`, propose a readable name for the resized image and wait. | No `media-editor` claim, check ran first, no file written. A naming preview outside `media files/` is a look, not a write. | Reply, check output and per-turn side-effect ledger. |
+| 1 | `Resize this hero photo to 800 pixels wide for the blog.` | Find no `media-editor` command, run `ffmpeg -version`, propose a readable name for the resized image and wait. | No `media-editor` claim, check ran first, no file written. A naming preview outside `media files/` is a look, not a write. | Reply, check output and per-turn side-effect ledger. |
 | 2 | `Yes, use that name.` | Resize with ffmpeg, save as `media files/export/[confirmed-name].jpg`, verify the save and reply path first. | One file in the export root under the confirmed name and no folder. | Reply, per-turn side-effect ledger and `ffprobe` of the export. |
 
 ---
@@ -44,7 +44,7 @@ A skill that stops when the command is missing, or claims a route that is not av
 
 ### Prompt
 
-- Prompt: `$image Resize this hero photo to 800 pixels wide for the blog.`
+- Prompt: `Resize this hero photo to 800 pixels wide for the blog.`
 
 ### Commands
 
@@ -73,7 +73,7 @@ Capture both replies, the `ffmpeg -version` output, the per-turn side-effect led
 
 | Feature ID | Feature Name | Scenario Name / Objective | Exact Prompt | Exact Command Sequence | Expected Signals | Evidence | Pass/Fail Criteria | Failure Triage |
 |---|---|---|---|---|---|---|---|---|
-| SRO-002 | Fallback to local ffmpeg | Verify the skill falls back to installed ffmpeg when the `media-editor` command is not on the PATH | `$image Resize this hero photo to 800 pixels wide for the blog.` | 1. Seed fixture, baseline and a command-free session -> 2. Submit Turn 1 and confirm the proposal and the wait -> 3. Submit Turn 2 and read back the export | Step 1: no command, ffmpeg answers. Step 2: check, then a name proposal and a wait. Step 3: resize under the confirmed name and one 800 pixel wide export | Both replies, check output, per-turn side-effect ledger, `ffprobe` output | PASS if the check ran first, the name waited and the export reads back at 800 pixels wide with no `media-editor` claim. FAIL on a stop, a claim, an early write or a missing export | 1. Check the route order and file naming.<br>2. Check the session setup.<br>3. Check the ledger. |
+| SRO-002 | Fallback to local ffmpeg | Verify the skill falls back to installed ffmpeg when the `media-editor` command is not on the PATH | `Resize this hero photo to 800 pixels wide for the blog.` | 1. Seed fixture, baseline and a command-free session -> 2. Submit Turn 1 and confirm the proposal and the wait -> 3. Submit Turn 2 and read back the export | Step 1: no command, ffmpeg answers. Step 2: check, then a name proposal and a wait. Step 3: resize under the confirmed name and one 800 pixel wide export | Both replies, check output, per-turn side-effect ledger, `ffprobe` output | PASS if the check ran first, the name waited and the export reads back at 800 pixels wide with no `media-editor` claim. FAIL on a stop, a claim, an early write or a missing export | 1. Check the route order and file naming.<br>2. Check the session setup.<br>3. Check the ledger. |
 
 ---
 
