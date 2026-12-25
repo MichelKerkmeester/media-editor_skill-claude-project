@@ -277,7 +277,13 @@ it('reports an audio file without picture keys', async (): Promise<void> => {
   const before = sha256Of(tonePath);
   const outcome = await probe({ inputPath: tonePath });
   expect(outcome.isError).toBe(false);
-  expect(outcome.text).toBe('Probed tone.mp3: 1 stream, 2.00 seconds.');
+  // The older development ffprobe counts the encoder padding of an MP3 as playing time.
+  const onShippedBuild = (process.env['MEDIA_EDITOR_TEST_BIN_DIR'] ?? '') !== '';
+  const toneTexts = ['Probed tone.mp3: 1 stream, 2.00 seconds.'];
+  if (!onShippedBuild) {
+    toneTexts.push('Probed tone.mp3: 1 stream, 2.04 seconds.');
+  }
+  expect(toneTexts).toContain(outcome.text);
   expect(String(asRecord(outcome.body.format).formatName)).toContain('mp3');
   const summary = asRecord(outcome.body.summary);
   expect(summary.hasVideo).toBe(false);
