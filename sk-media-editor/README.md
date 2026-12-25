@@ -391,7 +391,7 @@ No. That is out of scope and gets refused and reframed into a supported operatio
 | Document | Purpose |
 |---|---|
 | [`SKILL.md`](./SKILL.md) | Executable identity, routing rules, MEDIA methodology, rules and integration points |
-| [`../AGENTS.md`](../AGENTS.md) | CLI bootstrap, context override and the manual-load DAG |
+| [`../AGENTS.md`](../AGENTS.md) | CLI bootstrap, role and boundaries and the manual-load DAG |
 | [`../SYNC.md`](../SYNC.md) | Hand-authored parity note for the Claude Project package |
 | [`references/media-framework.md`](./references/media-framework.md) | MEDIA methodology, RICCE validation and quality gates |
 | [`references/interactive-intelligence.md`](./references/interactive-intelligence.md) | Conversation flow, state machine and response templates |

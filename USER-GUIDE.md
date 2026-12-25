@@ -166,7 +166,7 @@ The router check covers routing only. Step 2 is the real test.
 1. Pull the newest files, or download the matching file from the [latest release](https://github.com/MichelKerkmeester/media-editor_image-video-audio-ffmpeg/releases/latest).
 2. Rebuild what you use. Run `npm run bundle` in `runtime` for the extension, `npm run plugin` for the Claude Code plugin, or `npm run build` for the standalone command. Then reinstall the extension and start a new chat.
 3. Run the checks in section 5 again.
-4. Read the newest file in `sk-media-editor/changelog/` to see what changed. The latest is `v1.1.1.0.md`.
+4. Read the newest file in `sk-media-editor/changelog/` to see what changed. The latest is `v1.1.2.0.md`.
 5. If you use a Project, replace its custom instructions with the new `claude project/Custom Instructions.md` and re-upload every changed file in `claude project/knowledge/` under the same filename.
 
 ---

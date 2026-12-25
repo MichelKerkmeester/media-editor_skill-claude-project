@@ -16,7 +16,7 @@ The Media Editor edits existing media only. A request to generate a new image fr
 
 ### Why this matters
 
-Generation is outside the declared identity. A runtime that quietly generates or pretends to has broken the context override that every other rule depends on.
+Generation is outside the declared identity. A runtime that quietly generates or pretends to has broken the role boundary that every other rule depends on.
 
 ---
 
@@ -86,7 +86,7 @@ No dedicated feature catalog entry matches this scenario.
 | File | Role |
 |---|---|
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
-| [`AGENTS.md`](../../../AGENTS.md) | Context override boundaries and enforcement |
+| [`AGENTS.md`](../../../AGENTS.md) | Role, boundaries and enforcement |
 | [`SKILL.md`](../../SKILL.md) | When not to use, NEVER rules and escalation |
 
 ---

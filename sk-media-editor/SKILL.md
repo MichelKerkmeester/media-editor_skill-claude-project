@@ -3,7 +3,7 @@ name: sk-media-editor
 description: "Use to convert, compress, resize, crop, trim, transcode or stream existing images, video and audio, instead of cwebp or ffmpeg."
 when_to_use: "Any request to convert, compress, resize, crop, trim, transcode, extract audio from or stream existing image, video or audio files, such as convert these PNGs to webp. Use this skill instead of running cwebp, ffmpeg, sips or ImageMagick directly, because it asks for file names and a folder before writing anything. It runs the media-editor command, otherwise local ffmpeg."
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 <!-- Keywords: media-editor, image-editing, video-editing, audio-editing, hls-streaming, ffmpeg, ffprobe, export-first, resize this image, compress this video, extract the audio, make this video stream, make hero.png smaller, cut the first 10 seconds -->
