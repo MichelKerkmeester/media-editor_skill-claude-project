@@ -510,7 +510,7 @@ media files/export/[###] - [description]/
 
 `claude project/` carries the same system for a claude.ai Project, which never loads `SKILL.md`.
 
-- `Custom Instructions.md` is the kernel, v1.1.1, aligned to skill v1.1.2.0. Its eight sections end with Section 8, Router Code, and it is the routing authority inside the Project
+- `Custom Instructions.md` is the kernel, v1.1.1, aligned to skill v1.1.3.0. Its eight sections end with Section 8, Router Code, and it is the routing authority inside the Project
 - `knowledge/` holds 7 files: the MEDIA framework, Interactive Intelligence, the image and the video and audio operation references, the tools reference, HLS conversion and the setup reference
 - `README.md` holds the upload steps, the parity rule and the smoke checks
 - `kernel-review.json` is a dated record of one kernel review, read by no tool
@@ -592,7 +592,7 @@ Two runs sit in `benchmark/reports/`. The newest, on 2026-10-05, ran all 32 scen
     ├── SKILL.md                     router rules, tool check, naming and delivery protocol
     ├── README.md                    skill guide
     ├── assets/                      HLS conversion with video_hls_ladder and ffmpeg
-    ├── changelog/                   release notes, v0.1.0.0 to v1.1.2.0
+    ├── changelog/                   release notes, v0.1.0.0 to v1.1.3.0
     ├── manual-testing-playbook/     36 scenarios in 19 category folders
     └── references/                  8 reference files, loaded always, per route or on demand
 ```
@@ -701,7 +701,7 @@ Large sources take minutes. A tool stops at `PROCESS_TIMEOUT` after 1800 seconds
 - **[→ Interactive Intelligence](sk-media-editor/references/interactive-intelligence.md)** - the one-question flow and its templates
 - **[→ Router Contract](sk-media-editor/references/router-contract.md)** - the router as running Python
 - **[→ Manual Testing Playbook](sk-media-editor/manual-testing-playbook/manual-testing-playbook.md)** - the scenarios and their pass criteria
-- **[→ Latest Release Notes](sk-media-editor/changelog/v1.1.2.0.md)** - v1.1.2.0, a plain opening for `AGENTS.md`
+- **[→ Latest Release Notes](sk-media-editor/changelog/v1.1.3.0.md)** - v1.1.3.0, safer packages inside the extension
 
 **Benchmark guides**
 

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "media-editor",
   "display_name": "Media Editor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Edits images, video and audio on your own computer, inside the folders you choose.",
   "long_description": "It resizes, converts, crops and compresses images. It trims, converts, subtitles, overlays, joins, repairs and packages video and audio for streaming. ffmpeg and ffprobe ship inside the extension, so nothing else needs installing. It only opens files inside the folders chosen in its settings and never changes an original. A single result lands in the output folder under a readable name, several results get a numbered folder, and the media_rename tool renames a result in place. No file, name or metadata leaves the computer.",
   "author": {
