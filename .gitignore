@@ -28,3 +28,11 @@ specs/**/containment/
 # Third-party projects kept on disk as research reference: never shipped, installed or redistributed here
 /specs/system/003-media-editor-extension/context/imagician-main/
 /specs/system/003-media-editor-extension/context/video-audio-mcp-main/
+
+# Local links to the Skilled agent tooling on this machine, never part of the repository
+/.claude
+/.codex
+/.opencode
+/.pi
+/.skilled
+/.vibe
