@@ -83,7 +83,7 @@ Capture both replies, the `ffmpeg -version` output, the per-turn side-effect led
 
 | File | Role |
 |---|---|
-| [catalog: skill route order](../../feature-catalog/skill-behavior/skill-route-order.md) | Matching feature catalog entry |
+| [catalog: skill route order](../../references/feature-catalog/command-line-distribution-and-skill.md#skill-route-order) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | The route order, the tool check and file naming |
 | [`image-operations.md`](../../references/image-operations.md) | The route order and the resize recipe |

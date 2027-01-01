@@ -123,14 +123,12 @@ it('leaves the feature catalog out of the copied skill', (): void => {
   const base = makeTempDir('unshipped');
   const source = path.join(base, 'source');
   const destination = path.join(base, 'copy');
-  mkdirSync(path.join(source, 'feature-catalog', 'tools'), { recursive: true });
-  mkdirSync(path.join(source, 'references'), { recursive: true });
+  mkdirSync(path.join(source, 'references', 'feature-catalog'), { recursive: true });
   writeFileSync(path.join(source, 'SKILL.md'), 'skill');
   writeFileSync(path.join(source, 'references', 'cli.md'), 'cli');
-  writeFileSync(path.join(source, 'feature-catalog', 'feature-catalog.md'), 'root');
-  writeFileSync(path.join(source, 'feature-catalog', 'tools', 'leaf.md'), 'leaf');
+  writeFileSync(path.join(source, 'references', 'feature-catalog', 'feature-catalog.md'), 'root');
+  writeFileSync(path.join(source, 'references', 'feature-catalog', 'tools.md'), 'leaf');
   expect(copySkill(source, destination)).toEqual([]);
-  expect(existsSync(path.join(destination, 'feature-catalog'))).toBe(false);
   expect([...hashTree(destination).keys()]).toEqual(['SKILL.md', 'references/cli.md']);
 });
 

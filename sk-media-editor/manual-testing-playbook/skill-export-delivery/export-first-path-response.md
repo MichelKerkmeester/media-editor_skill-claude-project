@@ -83,7 +83,7 @@ Capture both replies, the per-turn side-effect ledger, the ffmpeg check, the exp
 
 | File | Role |
 |---|---|
-| [catalog: skill export delivery](../../feature-catalog/skill-behavior/skill-export-delivery.md) | Matching feature catalog entry |
+| [catalog: skill export delivery](../../references/feature-catalog/command-line-distribution-and-skill.md#skill-export-delivery) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`AGENTS.md`](../../../AGENTS.md) | Deliverable export protocol and prohibited response shapes |
 | [`SKILL.md`](../../SKILL.md) | Export protocol, Video Mode and the ffmpeg check |

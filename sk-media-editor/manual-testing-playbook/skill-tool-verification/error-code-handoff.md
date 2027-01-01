@@ -82,7 +82,7 @@ Capture the full reply, the Bash transcript with the exit status and the returne
 
 | File | Role |
 |---|---|
-| [catalog: path guard and allowed folders](../../feature-catalog/shared-tool-behavior/path-guard-and-allowed-folders.md) | Matching feature catalog entry |
+| [catalog: path guard and allowed folders](../../references/feature-catalog/project-shared-behavior-and-quality.md#path-guard-and-allowed-folders) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | The folder rule for `CONFIG_MISSING` and `PATH_NOT_ALLOWED` |
 | [`tools.md`](../../references/tools.md) | The error code table and what to do |

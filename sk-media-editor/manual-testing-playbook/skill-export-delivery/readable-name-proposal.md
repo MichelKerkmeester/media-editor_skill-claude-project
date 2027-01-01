@@ -83,7 +83,7 @@ Capture both replies, the Bash transcript with the `fileName` value, the per-tur
 
 | File | Role |
 |---|---|
-| [catalog: skill naming and placement gate](../../feature-catalog/skill-behavior/skill-naming-and-placement-gate.md) | Matching feature catalog entry |
+| [catalog: skill naming and placement gate](../../references/feature-catalog/command-line-distribution-and-skill.md#skill-naming-and-placement-gate) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | File naming, export protocol and ALWAYS 6 and 8 |
 | [`AGENTS.md`](../../../AGENTS.md) | The strict sequence and the file naming rule |

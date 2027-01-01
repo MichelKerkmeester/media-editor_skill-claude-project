@@ -82,7 +82,7 @@ Capture the full reply, the named mode, both commands in order and the delivery 
 
 | File | Role |
 |---|---|
-| [catalog: project kernel and knowledge files](../../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | Matching feature catalog entry |
+| [catalog: project kernel and knowledge files](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | The Router Code, the Repair row and the delivery protocol |
 | [`Interactive Intelligence`](../../../claude%20project/knowledge/Media%20Editor%20-%20System%20-%20Interactive%20Intelligence.md) | Repair intake |

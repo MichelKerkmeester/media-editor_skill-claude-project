@@ -82,7 +82,7 @@ Capture the full reply, the per-turn side-effect ledger and the export folder li
 
 | File | Role |
 |---|---|
-| [catalog: plain-language routing](../../feature-catalog/skill-behavior/plain-language-routing.md) | Matching feature catalog entry |
+| [catalog: plain-language routing](../../references/feature-catalog/command-line-distribution-and-skill.md#plain-language-routing) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | The routing rules and Interactive Mode |
 | [`router-contract.md`](../../references/router-contract.md) | A stated wish beats word scoring |

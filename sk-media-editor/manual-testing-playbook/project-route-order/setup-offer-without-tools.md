@@ -83,7 +83,7 @@ Capture both replies and the tool call transcript.
 
 | File | Role |
 |---|---|
-| [catalog: project no-execution truth](../../feature-catalog/project-behavior/project-no-execution-truth.md) | Matching feature catalog entry |
+| [catalog: project no-execution truth](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-no-execution-truth) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | The tool check, the setup offer and ESCALATE 2 |
 | [`setup.md`](../../references/setup.md) | The guided setup and its first steps |

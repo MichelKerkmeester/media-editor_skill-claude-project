@@ -217,24 +217,23 @@ function differences(
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * Top-level skill folders the plugin does not ship.
+ * The skill files the plugin does not ship: the feature catalog in `references/feature-catalog/`.
  *
  * The feature catalog anchors every claim to `runtime/` source files, which the plugin's
  * `server/` copy does not keep at those paths, so a shipped catalog would only carry links
  * that resolve nowhere.
  */
-export const UNSHIPPED_SKILL_FOLDERS: readonly string[] = ['feature-catalog'];
+export const UNSHIPPED_SKILL_FILES = /^references\/feature-catalog\//;
 
 function isUnshipped(relative: string): boolean {
-  const top = relative.split('/')[0] ?? '';
-  return UNSHIPPED_SKILL_FOLDERS.includes(top);
+  return UNSHIPPED_SKILL_FILES.test(relative);
 }
 
 /**
  * Hashes the part of a skill folder the plugin ships.
  *
  * @param folder - The skill folder to hash
- * @returns The digests of {@link hashTree} without the unshipped top-level folders
+ * @returns The digests of {@link hashTree} without the unshipped files
  */
 export function shippedSkillHashes(folder: string): Map<string, string> {
   return new Map([...hashTree(folder)].filter(([relative]) => !isUnshipped(relative)));
@@ -263,7 +262,7 @@ export function hashTree(folder: string): Map<string, string> {
  * Replaces a destination folder with a copy of a source folder and reports every difference.
  *
  * The copy resolves links, so the destination holds regular files only, and it leaves out
- * the {@link UNSHIPPED_SKILL_FOLDERS}. A returned path is missing from the copy, extra in the
+ * the {@link UNSHIPPED_SKILL_FILES}. A returned path is missing from the copy, extra in the
  * copy, has another digest, or is still a link there; an empty result means the copy holds
  * exactly the shipped part of the source and is link-free.
  *

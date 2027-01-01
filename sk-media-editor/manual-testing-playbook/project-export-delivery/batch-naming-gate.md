@@ -83,7 +83,7 @@ Capture both replies, the tool call transcript with every placement value, the p
 
 | File | Role |
 |---|---|
-| [catalog: project naming and placement gate](../../feature-catalog/project-behavior/project-naming-and-placement-gate.md) | Matching feature catalog entry |
+| [catalog: project naming and placement gate](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-naming-and-placement-gate) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | File naming, the export protocol, ALWAYS 9, ESCALATE 1 and the strict sequence |
 | [`tools.md`](../../references/tools.md) | `targetFolder`, `subfolder`, `fileName` and `maxBytes` |

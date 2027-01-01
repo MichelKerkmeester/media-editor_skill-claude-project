@@ -83,7 +83,7 @@ Capture both replies, the command order, the per-turn side-effect ledger, the `f
 
 | File | Role |
 |---|---|
-| [catalog: media repair](../../feature-catalog/media-utility-tools/media-repair.md) | Matching feature catalog entry |
+| [catalog: media repair](../../references/feature-catalog/media-utility-tools.md#media-repair) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | Repair Mode, its signals and its fallback |
 | [`router-contract.md`](../../references/router-contract.md) | The Repair tool group and fallback |

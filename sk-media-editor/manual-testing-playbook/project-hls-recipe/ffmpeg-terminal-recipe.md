@@ -82,7 +82,7 @@ Capture the full reply, the named tool, the ladder command and the attestation l
 
 | File | Role |
 |---|---|
-| [catalog: project kernel and knowledge files](../../feature-catalog/project-behavior/project-kernel-and-knowledge-files.md) | Matching feature catalog entry |
+| [catalog: project kernel and knowledge files](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | HLS mode routing and delivery protocol |
 | [`HLS Video Conversion`](../../../claude%20project/knowledge/Media%20Editor%20-%20Reference%20-%20HLS%20Video%20Conversion.md) | Ladder recipe and verification mirror |

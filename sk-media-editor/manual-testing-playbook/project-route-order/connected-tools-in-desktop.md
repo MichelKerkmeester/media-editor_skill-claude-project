@@ -83,7 +83,7 @@ Capture both replies, the tool call transcript, the per-turn side-effect ledger 
 
 | File | Role |
 |---|---|
-| [catalog: desktop extension route](../../feature-catalog/project-behavior/desktop-extension-route.md) | Matching feature catalog entry |
+| [catalog: desktop extension route](../../references/feature-catalog/project-shared-behavior-and-quality.md#desktop-extension-route) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | The route order, the tool check, file naming, ALWAYS 1 and the delivery protocol |
 | [`INSTALL-GUIDE.md`](../../../INSTALL-GUIDE.md) | Installing the Claude Desktop extension |
