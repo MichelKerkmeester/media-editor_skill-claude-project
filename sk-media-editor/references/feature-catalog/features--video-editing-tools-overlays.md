@@ -1,6 +1,6 @@
 ---
-title: "Media Editor: VIDEO EDITING TOOLS"
-description: "Feature catalog for the VIDEO EDITING TOOLS category of the sk-media-editor skill."
+title: "Media Editor: Video editing tools, overlays"
+description: "Feature catalog for the video editing tools category of the sk-media-editor skill."
 version: 1.0.0.0
 importance_tier: "normal"
 contextType: "general"
@@ -19,23 +19,26 @@ trigger_phrases:
   - "video_add_b_roll"
 ---
 
-# Media Editor: VIDEO EDITING TOOLS
+# Media Editor: Video editing tools, overlays
+
+[All features](feature-catalog.md) · [Video add subtitles](#video-add-subtitles) · [Video add text overlay](#video-add-text-overlay) · [Video add image overlay](#video-add-image-overlay) · [Video add b roll](#video-add-b-roll)
+
+---
 
 ## Video add subtitles
 
-**Video add subtitles (video_add_subtitles)**
+Use this when you want captions permanently visible in the picture. It burns one SubRip subtitle file into the video with the subtitles filter and the font folder that ships with the server.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Burns one SubRip subtitle file into one video, using the subtitles filter and the font folder that ships with the server. It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input. The picture is re-encoded, so run time grows with file size: seconds under 100 MB, up to a few minutes from 100 MB to 1 GB, and minutes to tens of minutes above 1 GB. The call returns when the work ends or when the timeout stops it, and splitting the file is a suggestion for the caller rather than something the server does on its own.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_subtitles. The input must contain a video stream. The subtitle file must resolve inside an allowed root and be readable as a supported subtitle input. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- It never changes the input.
+- The picture is re-encoded, so run time grows with file size.
+- That means seconds under 100 MB, up to a few minutes from 100 MB to 1 GB and minutes to tens of minutes above 1 GB.
+- The call returns when the work ends or when the timeout stops it. Splitting the file is a suggestion for the caller rather than something the server does on its own.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_subtitles.
+- The Inputs table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the semantic checks in Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -58,49 +61,47 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `UNSUPPORTED_FORMAT`.
+- The input must contain a video stream.
+- The subtitle file must resolve inside an allowed root and be readable as a supported subtitle input.
+- The handler declares these MediaError codes: `UNSUPPORTED_FORMAT`.
+- Shared path, capability, process and output failures use the codes in the error reference.
+- Common output naming and placement limits are defined in the linked shared entries.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/add-subtitles.ts](../../../runtime/src/tools/video/add-subtitles.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/composition/add-subtitles.vitest.ts](../../../runtime/tests/tools/composition/add-subtitles.vitest.ts) | Vitest | Exercises video_add_subtitles behavior through the test suite. |
+| [src/tools/video/add-subtitles.ts](../../../runtime/src/tools/video/add-subtitles.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Runs the ffmpeg work in a temp folder and copies the kept file into the destination folder. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Parses the probe output into stream properties and checks that the required streams are present. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/composition/add-subtitles.vitest.ts](../../../runtime/tests/tools/composition/add-subtitles.vitest.ts) | Test | Exercises video_add_subtitles behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video add text overlay
 
-**Video add text overlay (video_add_text_overlay)**
+Use this when you want words on the picture of a video during chosen spans. It draws one or more timed text overlays, one drawtext filter per element.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Draws one or more timed text overlays over a video, one drawtext filter per element. It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input. The picture is re-encoded, so run time grows with file size: seconds under 100 MB, up to a few minutes from 100 MB to 1 GB, and minutes to tens of minutes above 1 GB. The call returns when the work ends or when the timeout stops it, and splitting the file is a suggestion for the caller rather than something the server does on its own.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_text_overlay. The input must contain a video stream. End time must follow start time. A requested font path must be allowed, and the selected font must exist. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- It never changes the input.
+- The picture is re-encoded, so run time grows with file size.
+- That means seconds under 100 MB, up to a few minutes from 100 MB to 1 GB and minutes to tens of minutes above 1 GB.
+- The call returns when the work ends or when the timeout stops it. Splitting the file is a suggestion for the caller rather than something the server does on its own.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_text_overlay.
+- The Inputs table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the semantic checks in Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -122,52 +123,52 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
+- The input must contain a video stream.
+- End time must follow start time.
+- A requested font path must be allowed and the selected font must exist.
+- Common output naming and placement limits are defined in the linked shared entries.
+- The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `end-not-after-start` | The overlay end time does not follow its start time. |
 | `INTERNAL` | `missing-font` | The source records this handler reason. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/add-text-overlay.ts](../../../runtime/src/tools/video/add-text-overlay.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/composition/add-text-overlay.vitest.ts](../../../runtime/tests/tools/composition/add-text-overlay.vitest.ts) | Vitest | Exercises video_add_text_overlay behavior through the test suite. |
+| [src/tools/video/add-text-overlay.ts](../../../runtime/src/tools/video/add-text-overlay.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Runs the ffmpeg work in a temp folder and copies the kept file into the destination folder. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Parses the probe output into stream properties and checks that the required streams are present. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/composition/add-text-overlay.vitest.ts](../../../runtime/tests/tools/composition/add-text-overlay.vitest.ts) | Test | Exercises video_add_text_overlay behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video add image overlay
 
-**Video add image overlay (video_add_image_overlay)**
+Use this when you want an image on the picture of a video for part of the playback. It places one scaled image at a chosen position and with an optional opacity.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Places one scaled image over a video for a time span, at a chosen position and with an optional opacity. It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input. The picture is re-encoded, so run time grows with file size: seconds under 100 MB, up to a few minutes from 100 MB to 1 GB, and minutes to tens of minutes above 1 GB. The call returns when the work ends or when the timeout stops it, and splitting the file is a suggestion for the caller rather than something the server does on its own.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_image_overlay. The video and overlay image must resolve inside allowed roots. End time, when supplied with start time, must be later. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- It never changes the input.
+- The picture is re-encoded, so run time grows with file size.
+- That means seconds under 100 MB, up to a few minutes from 100 MB to 1 GB and minutes to tens of minutes above 1 GB.
+- The call returns when the work ends or when the timeout stops it. Splitting the file is a suggestion for the caller rather than something the server does on its own.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_image_overlay.
+- The Inputs table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the semantic checks in Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -184,51 +185,50 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The video and overlay image must resolve inside allowed roots.
+- End time, when supplied with start time, must be later.
+- Common output naming and placement limits are defined in the linked shared entries.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `end-not-after-start` | The overlay end time does not follow its start time. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/add-image-overlay.ts](../../../runtime/src/tools/video/add-image-overlay.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/composition/add-image-overlay.vitest.ts](../../../runtime/tests/tools/composition/add-image-overlay.vitest.ts) | Vitest | Exercises video_add_image_overlay behavior through the test suite. |
+| [src/tools/video/add-image-overlay.ts](../../../runtime/src/tools/video/add-image-overlay.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Runs the ffmpeg work in a temp folder and copies the kept file into the destination folder. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Parses the probe output into stream properties and checks that the required streams are present. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/composition/add-image-overlay.vitest.ts](../../../runtime/tests/tools/composition/add-image-overlay.vitest.ts) | Test | Exercises video_add_image_overlay behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video add b roll
 
-**Video add b roll (video_add_b_roll)**
+Use this when you want other clips to appear over a main video. It overlays one or more clips as timed overlays, each at its own position and shown length, with optional fades. Every clip starts from its first frame when its window opens.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Overlays one or more clips onto a main video as timed overlays, each at its own position and shown length, with optional fades. Every clip starts from its first frame when its window opens. It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes an input. The picture is re-encoded, so run time grows with file size: seconds under 100 MB, up to a few minutes from 100 MB to 1 GB, and minutes to tens of minutes above 1 GB. The call returns when the work ends or when the timeout stops it.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_b_roll. The schema permits up to fifty clips, but the handler rejects an empty list. Each insert point must precede the main video's end, each clip must have usable duration, and fullscreen clips cannot specify scale. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It writes one new MP4 file into the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- It never changes an input.
+- The picture is re-encoded, so run time grows with file size.
+- That means seconds under 100 MB, up to a few minutes from 100 MB to 1 GB and minutes to tens of minutes above 1 GB.
+- The call returns when the work ends or when the timeout stops it.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_add_b_roll.
+- The Inputs table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the semantic checks in Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -247,9 +247,14 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
+- The schema permits up to fifty clips, but the handler rejects an empty list.
+- Each insert point must precede the main video's end.
+- Each clip must have usable duration.
+- Fullscreen clips cannot specify scale.
+- Common output naming and placement limits are defined in the linked shared entries.
+- The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
@@ -258,22 +263,17 @@ The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
 | `INVALID_INPUT` | `past-end` | A b-roll clip starts at or after the main video ends. |
 | `INVALID_INPUT` | `duration-unavailable` | A b-roll clip has no usable duration. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/add-b-roll.ts](../../../runtime/src/tools/video/add-b-roll.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/composition/add-b-roll.vitest.ts](../../../runtime/tests/tools/composition/add-b-roll.vitest.ts) | Vitest | Exercises video_add_b_roll behavior through the test suite. |
+| [src/tools/video/add-b-roll.ts](../../../runtime/src/tools/video/add-b-roll.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Runs the ffmpeg work in a temp folder and copies the kept file into the destination folder. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Parses the probe output into stream properties and checks that the required streams are present. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/composition/add-b-roll.vitest.ts](../../../runtime/tests/tools/composition/add-b-roll.vitest.ts) | Test | Exercises video_add_b_roll behavior through the test suite. |
 
 ### Related
 

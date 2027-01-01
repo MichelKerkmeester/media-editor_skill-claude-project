@@ -1,6 +1,6 @@
 ---
-title: "Media Editor: IMAGE TOOLS"
-description: "Feature catalog for the IMAGE TOOLS category of the sk-media-editor skill."
+title: "Media Editor: Image tools"
+description: "Feature catalog for the image tools category of the sk-media-editor skill."
 version: 1.0.0.0
 importance_tier: "normal"
 contextType: "general"
@@ -31,23 +31,26 @@ trigger_phrases:
   - "image_batch_resize"
 ---
 
-# Media Editor: IMAGE TOOLS
+# Media Editor: Image tools
+
+[All features](feature-catalog.md) · [Image resize](#image-resize) · [Image convert](#image-convert) · [Image crop](#image-crop) · [Image compress](#image-compress) · [Image rotate](#image-rotate) · [Image flip](#image-flip) · [Image probe](#image-probe) · [Image batch resize](#image-batch-resize)
+
+---
 
 ## Image resize
 
-**Image resize (image_resize)**
+Resize one image to a width, a height, or both. The original file stays untouched.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+**Example:** `media-editor image_resize --args '{"inputPath":"/abs/path/shot.png","outputName":"web","width":800}'`
 
-Resizes one image to a width, a height, or both. It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+### How it works
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_resize. The schema permits either dimension to be omitted, but the handler rejects a call with neither width nor height. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_resize`.
+- The schema permits either dimension to be omitted, but the handler rejects a call with neither width nor height.
+- It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -61,50 +64,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `dimension-required` | Neither resize dimension was supplied. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/resize.ts](../../../runtime/src/tools/image/resize.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/resize.vitest.ts](../../../runtime/tests/tools/image/resize.vitest.ts) | Vitest | Exercises image_resize behavior through the test suite. |
+| [src/tools/image/resize.ts](../../../runtime/src/tools/image/resize.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/resize.vitest.ts](../../../runtime/tests/tools/image/resize.vitest.ts) | Test | Exercises image_resize behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image convert
 
-**Image convert (image_convert)**
+Turn one image into a jpeg, png, webp, or avif file. Set the quality and cap the file size in bytes when you need a smaller file.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+**Example:** `media-editor image_convert --args '{"inputPath":"/abs/path/shot.png","outputName":"web","format":"webp","maxBytes":100000}'`
 
-Converts one image to jpeg, png, webp, or avif. Quality from 1 to 100 is visual quality for jpeg, webp, and avif, and the palette colour target for png. maxBytes caps the file size for jpeg, webp, and avif by lowering quality, never by resizing. It writes one re-encoded file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+### How it works
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_convert. The maxBytes option is limited to JPEG, WebP, and AVIF. The handler rejects maxBytes with PNG, and refuses before writing if quality reduction to 1 still cannot meet the byte ceiling. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_convert`.
+- It writes one re-encoded file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -117,51 +115,46 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The maxBytes option is limited to JPEG, WebP and AVIF. The handler rejects maxBytes with PNG.
+- The handler refuses before writing if quality reduction to 1 still cannot meet the byte ceiling.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `max-bytes-unreachable` | The output still exceeds maxBytes at the minimum quality. |
 | `INVALID_INPUT` | `max-bytes-format` | maxBytes was paired with a format the handler does not size-cap. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/convert.ts](../../../runtime/src/tools/image/convert.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/convert.vitest.ts](../../../runtime/tests/tools/image/convert.vitest.ts) | Vitest | Exercises image_convert behavior through the test suite. |
+| [src/tools/image/convert.ts](../../../runtime/src/tools/image/convert.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/convert.vitest.ts](../../../runtime/tests/tools/image/convert.vitest.ts) | Test | Exercises image_convert behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image crop
 
-**Image crop (image_crop)**
+Take one rectangular piece out of an image. You give where the piece starts and how big it is.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Crops one rectangular region from an image. The region must fit inside the image. It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_crop. The requested rectangle must fit inside the decoded image. A region outside the source bounds is rejected. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_crop`.
+- It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -175,52 +168,47 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The requested rectangle must fit inside the decoded image. A region outside the source bounds is rejected.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `region-exceeds-image` | The crop region does not fit inside the image. |
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/crop.ts](../../../runtime/src/tools/image/crop.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/crop.vitest.ts](../../../runtime/tests/tools/image/crop.vitest.ts) | Vitest | Exercises image_crop behavior through the test suite. |
+| [src/tools/image/crop.ts](../../../runtime/src/tools/image/crop.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/crop.vitest.ts](../../../runtime/tests/tools/image/crop.vitest.ts) | Test | Exercises image_crop behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image compress
 
-**Image compress (image_compress)**
+Make one jpeg, png, webp, or avif image smaller while it keeps its own format.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Compresses one jpeg, png, webp, or avif image in its own format. Quality from 1 to 100 is visual quality for jpeg, webp, and avif, and the palette colour target for png. Progressive applies to jpeg only. It writes one re-encoded file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_compress. The handler accepts supported image inputs and preserves their source format. An unsupported image format is refused. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_compress`.
+- The handler accepts supported image inputs and preserves their source format.
+- It writes one re-encoded file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -232,48 +220,42 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `UNSUPPORTED_FORMAT`.
+- An unsupported image format is refused.
+- The handler declares these MediaError codes: `UNSUPPORTED_FORMAT`.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/compress.ts](../../../runtime/src/tools/image/compress.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/compress.vitest.ts](../../../runtime/tests/tools/image/compress.vitest.ts) | Vitest | Exercises image_compress behavior through the test suite. |
+| [src/tools/image/compress.ts](../../../runtime/src/tools/image/compress.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/compress.vitest.ts](../../../runtime/tests/tools/image/compress.vitest.ts) | Test | Exercises image_compress behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image rotate
 
-**Image rotate (image_rotate)**
+Turn a picture by any angle in degrees. Turns that are not a multiple of 90 enlarge the canvas and fill the new corners with the background colour.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Rotates one image by an angle in degrees. A turn that is not a multiple of 90 enlarges the canvas and fills the new corners with the background colour. It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_rotate. The handler uses the supplied angle and fills expanded corners with the requested background color. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_rotate`.
+- The handler uses the supplied angle and fills expanded corners with the requested background color.
+- It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -285,48 +267,40 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/rotate.ts](../../../runtime/src/tools/image/rotate.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/rotate.vitest.ts](../../../runtime/tests/tools/image/rotate.vitest.ts) | Vitest | Exercises image_rotate behavior through the test suite. |
+| [src/tools/image/rotate.ts](../../../runtime/src/tools/image/rotate.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/rotate.vitest.ts](../../../runtime/tests/tools/image/rotate.vitest.ts) | Test | Exercises image_rotate behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image flip
 
-**Image flip (image_flip)**
+Mirror a picture left to right, top to bottom, or both. The width and height stay the same.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Mirrors one image horizontally, vertically, or both ways. The width and height stay the same. It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_flip. The direction must match one of the three schema enum values. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_flip`.
+- It writes one file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -337,95 +311,84 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The direction must match one of the three schema enum values.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/flip.ts](../../../runtime/src/tools/image/flip.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/flip.vitest.ts](../../../runtime/tests/tools/image/flip.vitest.ts) | Vitest | Exercises image_flip behavior through the test suite. |
+| [src/tools/image/flip.ts](../../../runtime/src/tools/image/flip.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/flip.vitest.ts](../../../runtime/tests/tools/image/flip.vitest.ts) | Test | Exercises image_flip behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image probe
 
-**Image probe (image_probe)**
+Look up the properties of one image. With preview you also get a small JPEG of the picture, to name the file by what it shows. It writes no file and never changes the input.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+**Example:** `media-editor image_probe --args '{"inputPath":"/abs/path/shot.png","preview":true}'`
 
-Reads the format, pixel size, channels, bit depth, colour space, density, alpha and byte size of one image. With preview it also returns a small JPEG of the picture, to name the file by what it shows. It writes no file and never changes the input.
+### How it works
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_probe. The probe accepts image files. With preview enabled, it adds a JPEG preview when decoding succeeds and reports preview failure as a warning.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It reads the format, pixel size, channels, bit depth, colour space, density, alpha and byte size of one image.
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_probe`.
+- The probe accepts image files.
+- With preview enabled, it adds a JPEG preview when decoding succeeds and reports preview failure as a warning.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
 | inputPath | Required string, at least 1 characters | Absolute media path inside an allowed root. |
 | preview | Optional boolean | true also returns a small JPEG of the content, at most 512 pixels on the longest side, so the picture can be seen before naming the file. A video gives one frame. Audio has no picture. Defaults to false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/probe.ts](../../../runtime/src/tools/image/probe.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/tools/media/preview.ts](../../../runtime/src/tools/media/preview.ts) | Shared | Shared behavior directly used by this handler. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/probe.vitest.ts](../../../runtime/tests/tools/image/probe.vitest.ts) | Vitest | Exercises image_probe behavior through the test suite. |
-| [runtime/tests/tools/media/preview.vitest.ts](../../../runtime/tests/tools/media/preview.vitest.ts) | Vitest | Exercises image_probe behavior through the test suite. |
+| [src/tools/image/probe.ts](../../../runtime/src/tools/image/probe.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/tools/media/preview.ts](../../../runtime/src/tools/media/preview.ts) | Code | Shared behavior directly used by this handler. |
+| [runtime/tests/tools/image/probe.vitest.ts](../../../runtime/tests/tools/image/probe.vitest.ts) | Test | Exercises image_probe behavior through the test suite. |
+| [runtime/tests/tools/media/preview.vitest.ts](../../../runtime/tests/tools/media/preview.vitest.ts) | Test | Exercises image_probe behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Image batch resize
 
-**Image batch resize (image_batch_resize)**
+Make every listed size of one image in a single call.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Resizes one image into each listed size. It writes one file per size, all in one new numbered folder unless subfolder is false, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe image_batch_resize. The schema allows one to twenty entries. The handler rejects repeated output suffixes before writing. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- The handler is registered in the runtime tool registry. Its published schema is available through `media-editor describe image_batch_resize`.
+- The schema allows one to twenty entries.
+- It writes one file per size, all in one new numbered folder unless subfolder is false, or in the existing folder named by targetFolder. It never changes the input.
+- The inputs table lists the required and optional inputs, their limits, defaults and accepted values. The handler applies its semantic checks before processing.
+- Common output naming and placement limits are defined in the linked shared entries.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -440,29 +403,25 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The handler rejects repeated output suffixes before writing.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `duplicate-suffix` | Two batch entries use the same suffix. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/image/batch-resize.ts](../../../runtime/src/tools/image/batch-resize.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/image/batch-resize.vitest.ts](../../../runtime/tests/tools/image/batch-resize.vitest.ts) | Vitest | Exercises image_batch_resize behavior through the test suite. |
+| [src/tools/image/batch-resize.ts](../../../runtime/src/tools/image/batch-resize.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/image/sharp-output.ts](../../../runtime/src/tools/image/sharp-output.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/image/batch-resize.vitest.ts](../../../runtime/tests/tools/image/batch-resize.vitest.ts) | Test | Exercises image_batch_resize behavior through the test suite. |
 
 ### Related
 

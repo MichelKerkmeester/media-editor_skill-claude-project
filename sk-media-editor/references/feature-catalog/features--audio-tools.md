@@ -1,6 +1,6 @@
 ---
-title: "Media Editor: AUDIO TOOLS"
-description: "Feature catalog for the AUDIO TOOLS category of the sk-media-editor skill."
+title: "Media Editor: Audio tools"
+description: "Feature catalog for the audio tools category of the sk-media-editor skill."
 version: 1.0.0.0
 importance_tier: "normal"
 contextType: "general"
@@ -25,23 +25,26 @@ trigger_phrases:
   - "audio_set_channels"
 ---
 
-# Media Editor: AUDIO TOOLS
+# Media Editor: Audio tools
+
+[All features](feature-catalog.md) · [Audio extract](#audio-extract) · [Audio convert](#audio-convert) · [Audio convert properties](#audio-convert-properties) · [Audio set bitrate](#audio-set-bitrate) · [Audio set sample rate](#audio-set-sample-rate) · [Audio set channels](#audio-set-channels)
+
+---
 
 ## Audio extract
 
-**Audio extract (audio_extract)**
+Use this when you want the sound of a video or audio file in a file of its own. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Extracts the audio track from a video or audio file into a file of its own. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_extract.
+- A video input contributes its audio track.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_extract. The input must contain an audio stream. A video input contributes its audio track. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -52,49 +55,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/extract.ts](../../../runtime/src/tools/audio/extract.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/extract.vitest.ts](../../../runtime/tests/tools/audio/extract.vitest.ts) | Vitest | Exercises audio_extract behavior through the test suite. |
+| [src/tools/audio/extract.ts](../../../runtime/src/tools/audio/extract.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/extract.vitest.ts](../../../runtime/tests/tools/audio/extract.vitest.ts) | Test | Exercises audio_extract behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Audio convert
 
-**Audio convert (audio_convert)**
+Use this when you want one audio file in a different container. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Changes the container of one audio file. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_convert.
+- A video input keeps its audio and drops its picture.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_convert. The input must contain an audio stream. A video input keeps its audio and drops its picture. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -105,49 +104,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/convert.ts](../../../runtime/src/tools/audio/convert.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/convert.vitest.ts](../../../runtime/tests/tools/audio/convert.vitest.ts) | Vitest | Exercises audio_convert behavior through the test suite. |
+| [src/tools/audio/convert.ts](../../../runtime/src/tools/audio/convert.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/convert.vitest.ts](../../../runtime/tests/tools/audio/convert.vitest.ts) | Test | Exercises audio_convert behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Audio convert properties
 
-**Audio convert properties (audio_convert_properties)**
+Use this to change the container of one audio file. It can also set the bitrate, sample rate or channel count. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Changes an audio file's container and can set its bitrate, sample rate, and channel count. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_convert_properties.
+- A video input keeps its audio and drops its picture.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_convert_properties. The input must contain an audio stream. A video input keeps its audio and drops its picture. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -161,49 +156,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/convert-properties.ts](../../../runtime/src/tools/audio/convert-properties.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/convert-properties.vitest.ts](../../../runtime/tests/tools/audio/convert-properties.vitest.ts) | Vitest | Exercises audio_convert_properties behavior through the test suite. |
+| [src/tools/audio/convert-properties.ts](../../../runtime/src/tools/audio/convert-properties.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/convert-properties.vitest.ts](../../../runtime/tests/tools/audio/convert-properties.vitest.ts) | Test | Exercises audio_convert_properties behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Audio set bitrate
 
-**Audio set bitrate (audio_set_bitrate)**
+Use this when you want one audio file re-encoded at a target bitrate. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes one audio file at a target bitrate. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_set_bitrate.
+- A video input keeps its audio and drops its picture.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_set_bitrate. The input must contain an audio stream. A video input keeps its audio and drops its picture. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -214,49 +205,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/set-bitrate.ts](../../../runtime/src/tools/audio/set-bitrate.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/set-bitrate.vitest.ts](../../../runtime/tests/tools/audio/set-bitrate.vitest.ts) | Vitest | Exercises audio_set_bitrate behavior through the test suite. |
+| [src/tools/audio/set-bitrate.ts](../../../runtime/src/tools/audio/set-bitrate.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/set-bitrate.vitest.ts](../../../runtime/tests/tools/audio/set-bitrate.vitest.ts) | Test | Exercises audio_set_bitrate behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Audio set sample rate
 
-**Audio set sample rate (audio_set_sample_rate)**
+Use this when you want one audio file re-encoded at a target sample rate. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes one audio file at a target sample rate. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_set_sample_rate.
+- A video input keeps its audio and drops its picture.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_set_sample_rate. The input must contain an audio stream. A video input keeps its audio and drops its picture. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -267,49 +254,45 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/set-sample-rate.ts](../../../runtime/src/tools/audio/set-sample-rate.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/set-sample-rate.vitest.ts](../../../runtime/tests/tools/audio/set-sample-rate.vitest.ts) | Vitest | Exercises audio_set_sample_rate behavior through the test suite. |
+| [src/tools/audio/set-sample-rate.ts](../../../runtime/src/tools/audio/set-sample-rate.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/set-sample-rate.vitest.ts](../../../runtime/tests/tools/audio/set-sample-rate.vitest.ts) | Test | Exercises audio_set_sample_rate behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Audio set channels
 
-**Audio set channels (audio_set_channels)**
+Use this when you want one audio file re-encoded at a target channel count. The input file stays unchanged.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes one audio file at a target channel count. It writes that file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
+- It writes the result in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder.
+- The handler is registered in the runtime tool registry.
+- Its published schema is available through media-editor describe audio_set_channels.
+- A video input keeps its audio and drops its picture.
+- The handler applies the checks listed under Limits before processing.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe audio_set_channels. The input must contain an audio stream. A video input keeps its audio and drops its picture. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+The inputs table lists the required and optional inputs, their limits, defaults and accepted values.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -320,28 +303,23 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain an audio stream.
+- The handler does not declare an operation-specific MediaError code.
+- Shared path, capability, process and output failures use the codes in the error reference.
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/audio/set-channels.ts](../../../runtime/src/tools/audio/set-channels.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/audio/set-channels.vitest.ts](../../../runtime/tests/tools/audio/set-channels.vitest.ts) | Vitest | Exercises audio_set_channels behavior through the test suite. |
+| [src/tools/audio/set-channels.ts](../../../runtime/src/tools/audio/set-channels.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/process-runner.ts](../../../runtime/src/core/process-runner.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/audio/set-channels.vitest.ts](../../../runtime/tests/tools/audio/set-channels.vitest.ts) | Test | Exercises audio_set_channels behavior through the test suite. |
 
 ### Related
 

@@ -1,6 +1,6 @@
 ---
-title: "Media Editor: VIDEO FORMAT TOOLS"
-description: "Feature catalog for the VIDEO FORMAT TOOLS category of the sk-media-editor skill."
+title: "Media Editor: Video format tools, video properties"
+description: "Feature catalog for the video format tools category of the sk-media-editor skill."
 version: 1.0.0.0
 importance_tier: "normal"
 contextType: "general"
@@ -25,23 +25,25 @@ trigger_phrases:
   - "video_set_aspect_ratio"
 ---
 
-# Media Editor: VIDEO FORMAT TOOLS
+# Media Editor: Video format tools, video properties
+
+[All features](feature-catalog.md) · [Video convert](#video-convert) · [Video set resolution](#video-set-resolution) · [Video set codec](#video-set-codec) · [Video set bitrate](#video-set-bitrate) · [Video set frame rate](#video-set-frame-rate) · [Video set aspect ratio](#video-set-aspect-ratio)
+
+---
 
 ## Video convert
 
-**Video convert (video_convert)**
+Use this to change the container of one video.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Changes the container of one video. A stream copy is tried first, and both streams are re-encoded only when the new container rejects that copy. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_convert. The input must contain a video stream. Requested container and codec combinations are checked before output. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- A stream copy is tried first. Both streams are re-encoded only when the new container rejects that copy.
+- Requested container and codec combinations are checked before output.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_convert.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -52,49 +54,43 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain a video stream.
+- The handler does not declare an operation-specific MediaError code.
+- Operation-specific refusal conditions are summarized above. Shared path, capability, process and output failures use the codes in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape).
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/convert.ts](../../../runtime/src/tools/video/convert.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/convert.vitest.ts](../../../runtime/tests/tools/video/convert.vitest.ts) | Vitest | Exercises video_convert behavior through the test suite. |
+| [src/tools/video/convert.ts](../../../runtime/src/tools/video/convert.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/convert.vitest.ts](../../../runtime/tests/tools/video/convert.vitest.ts) | Test | Exercises video_convert behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video set resolution
 
-**Video set resolution (video_set_resolution)**
+Use this to scale one video to a target picture size.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Scales one video to a target picture size. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_resolution. The input must contain a video stream. The handler rejects a requested dimension outside the supported range. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It scales the picture to the requested size.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_resolution.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -105,51 +101,47 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`.
+- The input must contain a video stream.
+- The handler rejects a requested dimension outside the supported range.
+- The handler declares these MediaError codes: `INVALID_INPUT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `out-of-range` | A parsed media value is outside its supported range. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/set-resolution.ts](../../../runtime/src/tools/video/set-resolution.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/set-resolution.vitest.ts](../../../runtime/tests/tools/video/set-resolution.vitest.ts) | Vitest | Exercises video_set_resolution behavior through the test suite. |
+| [src/tools/video/set-resolution.ts](../../../runtime/src/tools/video/set-resolution.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/set-resolution.vitest.ts](../../../runtime/tests/tools/video/set-resolution.vitest.ts) | Test | Exercises video_set_resolution behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video set codec
 
-**Video set codec (video_set_codec)**
+Use this to re-encode the picture of one video with another codec.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes the picture of one video as libx264, libx265, or libvpx-vp9. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_codec. The input must contain a video stream. The chosen codec must be supported by the runtime and the installed ffmpeg build. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It re-encodes the picture of one video as libx264, libx265 or libvpx-vp9.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_codec.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -160,49 +152,44 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain a video stream.
+- The chosen codec must be supported by the runtime and the installed ffmpeg build.
+- The handler does not declare an operation-specific MediaError code.
+- Operation-specific refusal conditions are summarized above. Shared path, capability, process and output failures use the codes in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape).
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/set-codec.ts](../../../runtime/src/tools/video/set-codec.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/set-codec.vitest.ts](../../../runtime/tests/tools/video/set-codec.vitest.ts) | Vitest | Exercises video_set_codec behavior through the test suite. |
+| [src/tools/video/set-codec.ts](../../../runtime/src/tools/video/set-codec.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/set-codec.vitest.ts](../../../runtime/tests/tools/video/set-codec.vitest.ts) | Test | Exercises video_set_codec behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video set bitrate
 
-**Video set bitrate (video_set_bitrate)**
+Use this to re-encode the picture of one video at a target bitrate.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes the picture of one video at a target bitrate. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_bitrate. The input must contain a video stream. The requested bitrate must be valid and the encoder available. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It re-encodes the picture of one video at a target bitrate.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_bitrate.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -213,49 +200,44 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain a video stream.
+- The requested bitrate must be valid and the encoder available.
+- The handler does not declare an operation-specific MediaError code.
+- Operation-specific refusal conditions are summarized above. Shared path, capability, process and output failures use the codes in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape).
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/set-bitrate.ts](../../../runtime/src/tools/video/set-bitrate.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/set-bitrate.vitest.ts](../../../runtime/tests/tools/video/set-bitrate.vitest.ts) | Vitest | Exercises video_set_bitrate behavior through the test suite. |
+| [src/tools/video/set-bitrate.ts](../../../runtime/src/tools/video/set-bitrate.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/set-bitrate.vitest.ts](../../../runtime/tests/tools/video/set-bitrate.vitest.ts) | Test | Exercises video_set_bitrate behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video set frame rate
 
-**Video set frame rate (video_set_frame_rate)**
+Use this to re-encode the picture of one video at a target frame rate.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Re-encodes the picture of one video at a target frame rate. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_frame_rate. The input must contain a video stream. The frame rate is bounded by the schema and capability checks. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It re-encodes the picture of one video at a target frame rate.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_frame_rate.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -266,49 +248,44 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler does not declare an operation-specific MediaError code.
+- The input must contain a video stream.
+- The frame rate is bounded by the schema and capability checks.
+- The handler does not declare an operation-specific MediaError code.
+- Operation-specific refusal conditions are summarized above. Shared path, capability, process and output failures use the codes in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape).
 
-Operation-specific refusal conditions are summarized in the overview above. Shared path, capability, process, and output failures use the codes in the error reference.
-
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/set-frame-rate.ts](../../../runtime/src/tools/video/set-frame-rate.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/set-frame-rate.vitest.ts](../../../runtime/tests/tools/video/set-frame-rate.vitest.ts) | Vitest | Exercises video_set_frame_rate behavior through the test suite. |
+| [src/tools/video/set-frame-rate.ts](../../../runtime/src/tools/video/set-frame-rate.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/set-frame-rate.vitest.ts](../../../runtime/tests/tools/video/set-frame-rate.vitest.ts) | Test | Exercises video_set_frame_rate behavior through the test suite. |
 
 ### Related
 
 - [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
 - [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
+---
+
 ## Video set aspect ratio
 
-**Video set aspect ratio (video_set_aspect_ratio)**
+Use this to fit one video to a target aspect ratio, by adding a border or by cutting the overflow.
 
-<!-- sk-doc-template: skill_asset_feature_catalog -->
+### How it works
 
-Fits one video to a target aspect ratio by padding it or by cropping it. It writes the file in the export root, in a new numbered folder when subfolder is true, or in the existing folder named by targetFolder, and never changes the input.
-
-The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_aspect_ratio. The input must contain a video stream. The ratio must parse as a valid width-to-height pair, and the selected crop or pad mode must be supported. Common output naming and placement limits are defined in the linked shared entries.
-
-### How It Works
-
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
-
-#### Inputs
+- It fits one video to a target aspect ratio by padding it or by cropping it.
+- It writes the file in the export root, in a new numbered folder when subfolder is true or in the existing folder named by targetFolder. It never changes the input.
+- The handler is registered in the runtime tool registry. Its published schema is available through media-editor describe video_set_aspect_ratio.
+- Shared path, placement, result, capability and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming) and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
+- Common output naming and placement limits are defined in the linked shared entries.
+- The schema table below lists the required and optional inputs, their limits, defaults and accepted values. The handler applies the checks listed for this tool before processing.
 
 | Input | Schema limit | Role |
 |---|---|---|
@@ -321,30 +298,27 @@ The schema table lists the required and optional inputs, their limits, defaults,
 | subfolder | Optional boolean | Optional placement flag. true creates a numbered folder. false uses the export root. |
 | targetFolder | Optional string, 1 to 80 characters | Optional existing numbered folder. 1 to 80 characters. Cannot pair with subfolder false. |
 
-#### Error conditions
+### Limits
 
-The handler declares these MediaError codes: `INVALID_INPUT`, `UNSUPPORTED_FORMAT`.
+- The input must contain a video stream.
+- The ratio must parse as a valid width-to-height pair. The selected crop or pad mode must be supported.
+- The handler declares these MediaError codes: `INVALID_INPUT`, `UNSUPPORTED_FORMAT`.
 
 | Code | Reason | Condition |
 |---|---|---|
 | `INVALID_INPUT` | `aspect-ratio` | The requested aspect ratio is invalid. |
 
-### Implementation
-
-| File | Layer | Role |
-|---|---|---|
-| [src/tools/video/set-aspect-ratio.ts](../../../runtime/src/tools/video/set-aspect-ratio.ts) | Handler | Registers the tool schema and executes its operation. |
-| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Shared | Shared processing behavior used by this tool family. |
-| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Shared | Defines shared output naming and placement inputs where used. |
-| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Shared | Allocates or validates the destination and writes without replacement. |
-| [src/core/result.ts](../../../runtime/src/core/result.ts) | Shared | Builds the structured result and reads back written outputs. |
-
-### Validation And Tests
+### Source
 
 | File | Type | Role |
 |---|---|---|
-| [runtime/tests/tools/video/set-aspect-ratio.vitest.ts](../../../runtime/tests/tools/video/set-aspect-ratio.vitest.ts) | Vitest | Exercises video_set_aspect_ratio behavior through the test suite. |
+| [src/tools/video/set-aspect-ratio.ts](../../../runtime/src/tools/video/set-aspect-ratio.ts) | Code | Registers the tool schema and executes its operation. |
+| [src/tools/video/copy-then-encode.ts](../../../runtime/src/tools/video/copy-then-encode.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/core/media-properties.ts](../../../runtime/src/core/media-properties.ts) | Code | Shared processing behavior used by this tool family. |
+| [src/server/field-schemas.ts](../../../runtime/src/server/field-schemas.ts) | Code | Defines shared output naming and placement inputs where used. |
+| [src/core/output-folder.ts](../../../runtime/src/core/output-folder.ts) | Code | Allocates or validates the destination and writes without replacement. |
+| [src/core/result.ts](../../../runtime/src/core/result.ts) | Code | Builds the structured result and reads back written outputs. |
+| [runtime/tests/tools/video/set-aspect-ratio.vitest.ts](../../../runtime/tests/tools/video/set-aspect-ratio.vitest.ts) | Test | Exercises video_set_aspect_ratio behavior through the test suite. |
 
 ### Related
 
