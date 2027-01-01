@@ -84,7 +84,7 @@ Capture both turns, the side-effect ledger, the question content with its propos
 
 | File | Role |
 |---|---|
-| [catalog: skill naming and placement gate](../../references/feature-catalog/command-line-distribution-and-skill.md#skill-naming-and-placement-gate) | Matching feature catalog entry |
+| [catalog: skill naming and placement gate](../../references/feature-catalog/features--command-line-distribution-and-skill.md#skill-naming-and-placement-gate) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | Ambiguous routing, disambiguation checklist and the ffmpeg check |
 | [`interactive-intelligence.md`](../../references/interactive-intelligence.md) | Conversation flow and the comprehensive question |

@@ -104,7 +104,7 @@ Capture the kernel instruction set line, the matching reply claim, the command h
 
 | File | Role |
 |---|---|
-| [catalog: project kernel and knowledge files](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
+| [catalog: project kernel and knowledge files](../../references/feature-catalog/features--project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Advisory kernel, delivery protocol and attestation contract |
 | [`MEDIA Framework`](../../../claude%20project/knowledge/Media%20Editor%20-%20Thinking%20-%20MEDIA%20Framework.md) | Always-loaded methodology mirror |

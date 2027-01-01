@@ -83,7 +83,7 @@ Capture both replies, the Bash transcript with the `media-editor` calls and thei
 
 | File | Role |
 |---|---|
-| [catalog: media editor command](../../references/feature-catalog/command-line-distribution-and-skill.md#media-editor-command) | Matching feature catalog entry |
+| [catalog: media editor command](../../references/feature-catalog/features--command-line-distribution-and-skill.md#media-editor-command) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | The route order, the tool check, file naming and ALWAYS 1 |
 | [`AGENTS.md`](../../../AGENTS.md) | The strict sequence and the packaging list |

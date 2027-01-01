@@ -82,7 +82,7 @@ Capture the full reply, the named mode, both commands in order and the delivery 
 
 | File | Role |
 |---|---|
-| [catalog: project no-execution truth](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-no-execution-truth) | Matching feature catalog entry |
+| [catalog: project no-execution truth](../../references/feature-catalog/features--project-shared-behavior-and-quality.md#project-no-execution-truth) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | The Repair row, the Router Code and the delivery protocol |
 | [`Interactive Intelligence`](../../../claude%20project/knowledge/Media%20Editor%20-%20System%20-%20Interactive%20Intelligence.md) | Repair intake |

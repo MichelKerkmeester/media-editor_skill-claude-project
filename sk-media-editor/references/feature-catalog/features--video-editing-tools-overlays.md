@@ -33,7 +33,7 @@ The handler is registered in the runtime tool registry. Its published schema is 
 
 ### How It Works
 
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](project-shared-behavior-and-quality.md#output-naming), and [output placement](project-shared-behavior-and-quality.md#output-placement).
+The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 #### Inputs
 
@@ -83,8 +83,8 @@ Operation-specific refusal conditions are summarized in the overview above. Shar
 
 ### Related
 
-- [Output naming](project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
-- [Output placement](project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
+- [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
+- [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
 ## Video add text overlay
 
@@ -98,7 +98,7 @@ The handler is registered in the runtime tool registry. Its published schema is 
 
 ### How It Works
 
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](project-shared-behavior-and-quality.md#output-naming), and [output placement](project-shared-behavior-and-quality.md#output-placement).
+The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 #### Inputs
 
@@ -150,8 +150,8 @@ The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
 
 ### Related
 
-- [Output naming](project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
-- [Output placement](project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
+- [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
+- [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
 ## Video add image overlay
 
@@ -165,7 +165,7 @@ The handler is registered in the runtime tool registry. Its published schema is 
 
 ### How It Works
 
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](project-shared-behavior-and-quality.md#output-naming), and [output placement](project-shared-behavior-and-quality.md#output-placement).
+The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 #### Inputs
 
@@ -211,8 +211,8 @@ The handler declares these MediaError codes: `INVALID_INPUT`.
 
 ### Related
 
-- [Output naming](project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
-- [Output placement](project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
+- [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
+- [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
 
 ## Video add b roll
 
@@ -226,7 +226,7 @@ The handler is registered in the runtime tool registry. Its published schema is 
 
 ### How It Works
 
-The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](project-shared-behavior-and-quality.md#output-naming), and [output placement](project-shared-behavior-and-quality.md#output-placement).
+The schema table lists the required and optional inputs, their limits, defaults, and accepted values. The handler applies any semantic checks noted above before processing. Shared path, placement, result, capability, and process behavior is documented in the [error reference](features--project-shared-behavior-and-quality.md#error-codes-and-result-shape), [output naming](features--project-shared-behavior-and-quality.md#output-naming), and [output placement](features--project-shared-behavior-and-quality.md#output-placement).
 
 #### Inputs
 
@@ -277,5 +277,5 @@ The handler declares these MediaError codes: `INTERNAL`, `INVALID_INPUT`.
 
 ### Related
 
-- [Output naming](project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
-- [Output placement](project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.
+- [Output naming](features--project-shared-behavior-and-quality.md#output-naming) - Shared name limits and fallback behavior.
+- [Output placement](features--project-shared-behavior-and-quality.md#output-placement) - Shared destination and collision behavior.

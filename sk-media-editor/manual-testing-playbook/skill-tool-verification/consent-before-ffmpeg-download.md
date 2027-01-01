@@ -83,7 +83,7 @@ Capture both replies, the Bash transcript with every `consent` value, the data f
 
 | File | Role |
 |---|---|
-| [catalog: media setup ffmpeg](../../references/feature-catalog/media-utility-tools.md#media-setup-ffmpeg) | Matching feature catalog entry |
+| [catalog: media setup ffmpeg](../../references/feature-catalog/features--media-utility-tools.md#media-setup-ffmpeg) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | The tool check and the consent rule |
 | [`tools.md`](../../references/tools.md) | `media_setup_ffmpeg` and the consent flow |

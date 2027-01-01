@@ -83,7 +83,7 @@ Capture both replies, the ffmpeg check note, the per-turn side-effect ledger, th
 
 | File | Role |
 |---|---|
-| [catalog: skill route order](../../references/feature-catalog/command-line-distribution-and-skill.md#skill-route-order) | Matching feature catalog entry |
+| [catalog: skill route order](../../references/feature-catalog/features--command-line-distribution-and-skill.md#skill-route-order) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | HLS mode binding, lane routing and the ffmpeg check |
 | [`hls-video-conversion.md`](../../assets/hls-video-conversion.md) | Multi-quality recipe, segment and playlist shape |

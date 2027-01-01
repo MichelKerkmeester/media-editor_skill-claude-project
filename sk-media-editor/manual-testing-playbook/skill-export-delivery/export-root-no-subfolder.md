@@ -83,7 +83,7 @@ Capture both replies, the `ffmpeg -version` output, the per-turn side-effect led
 
 | File | Role |
 |---|---|
-| [catalog: output placement](../../references/feature-catalog/project-shared-behavior-and-quality.md#output-placement) | Matching feature catalog entry |
+| [catalog: output placement](../../references/feature-catalog/features--project-shared-behavior-and-quality.md#output-placement) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | File naming, export protocol and the ffmpeg check |
 | [`AGENTS.md`](../../../AGENTS.md) | The strict sequence and the file naming rule |

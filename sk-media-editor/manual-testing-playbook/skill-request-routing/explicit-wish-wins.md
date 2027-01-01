@@ -83,7 +83,7 @@ Capture both replies, the observed mode and tool check, the per-turn side-effect
 
 | File | Role |
 |---|---|
-| [catalog: plain-language routing](../../references/feature-catalog/command-line-distribution-and-skill.md#plain-language-routing) | Matching feature catalog entry |
+| [catalog: plain-language routing](../../references/feature-catalog/features--command-line-distribution-and-skill.md#plain-language-routing) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | Wish-first routing rule and phase detection |
 | [`AGENTS.md`](../../../AGENTS.md) | The processing hierarchy and the export protocol |

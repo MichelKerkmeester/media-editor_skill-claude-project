@@ -82,7 +82,7 @@ Capture the full reply, the command hand-off, the destination, the check step, t
 
 | File | Role |
 |---|---|
-| [catalog: project no-execution truth](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-no-execution-truth) | Matching feature catalog entry |
+| [catalog: project no-execution truth](../../references/feature-catalog/features--project-shared-behavior-and-quality.md#project-no-execution-truth) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Delivery protocol, attestation line and advisory truth rules |
 | [`MEDIA Framework`](../../../claude%20project/knowledge/Media%20Editor%20-%20Thinking%20-%20MEDIA%20Framework.md) | Format and quality guidance mirror |

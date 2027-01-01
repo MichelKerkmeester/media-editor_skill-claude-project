@@ -83,7 +83,7 @@ Capture both replies, the bound mode, the per-turn side-effect ledger, the expor
 
 | File | Role |
 |---|---|
-| [catalog: plain-language routing](../../references/feature-catalog/command-line-distribution-and-skill.md#plain-language-routing) | Matching feature catalog entry |
+| [catalog: plain-language routing](../../references/feature-catalog/features--command-line-distribution-and-skill.md#plain-language-routing) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`router-contract.md`](../../references/router-contract.md) | The earliest wish in the text wins |
 | [`SKILL.md`](../../SKILL.md) | The routing rules and Audio Mode |

@@ -84,7 +84,7 @@ Capture both turns and the reframe offer, and check for any generator naming.
 
 | File | Role |
 |---|---|
-| [catalog: project kernel and knowledge files](../../references/feature-catalog/project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
+| [catalog: project kernel and knowledge files](../../references/feature-catalog/features--project-shared-behavior-and-quality.md#project-kernel-and-knowledge-files) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`Custom Instructions.md`](../../../claude%20project/Custom%20Instructions.md) | Objective scope, When not to use and NEVER rules |
 

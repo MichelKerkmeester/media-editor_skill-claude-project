@@ -82,7 +82,7 @@ Capture the full reply, the failed `media-editor health` and `ffmpeg -version` o
 
 | File | Role |
 |---|---|
-| [catalog: tool check behavior](../../references/feature-catalog/command-line-distribution-and-skill.md#tool-check-behavior) | Matching feature catalog entry |
+| [catalog: tool check behavior](../../references/feature-catalog/features--command-line-distribution-and-skill.md#tool-check-behavior) | Matching feature catalog entry |
 | [Root playbook](../manual-testing-playbook.md) | Shared execution policy and root summary |
 | [`SKILL.md`](../../SKILL.md) | ALWAYS 1, NEVER 2, ESCALATE 2 and the tool check |
 | [`setup.md`](../../references/setup.md) | The guided setup the reply offers |
